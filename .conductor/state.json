@@ -17358,49 +17358,77 @@
           "text": "lane: openspec not <none routed> — changes the emitted core rules block, the functional bucket and the opt-in registry. Floor vs meter: the floor is always on and small (about 150 tokens), a numbered required task item (14/14 adoption vs 3/15 for prose); default escalation target is the profile review role; a human override is a recorded decision, not a switch. Spend guard stays the opt-in mechanical backstop with a token ceiling. Rule for all config: turning off a meter must never remove a floor."
         }
       ],
-      "attributedCommits": [],
+      "attributedCommits": [
+        "b83e51ff408e3a37b9f60d4ca09cbbaa5811163f",
+        "76d9540e076c8d6f2b7cc906a7712af4dc5d6868"
+      ],
       "createdAt": "2026-11-12T19:07:34.767Z",
       "number": 1206,
-      "touchedAt": "2026-11-23T04:43:10.329Z",
+      "touchedAt": "2026-11-23T08:05:03.314Z",
       "release": "0.57.0",
       "gateReview": {
         "gate1": {
           "verdict": "pass",
-          "reviewedAt": "2026-11-23T04:43:10.324Z",
+          "reviewedAt": "2026-11-23T08:05:03.309Z",
           "artifacts": [
-            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
-            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
-            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
-            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md"
+            "openspec/changes/stop-and-escalate-floor/proposal.md",
+            "openspec/changes/stop-and-escalate-floor/design.md",
+            "openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
+            "openspec/changes/stop-and-escalate-floor/tasks.md"
           ],
           "artifactDigests": [
             {
-              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
+              "path": "openspec/changes/stop-and-escalate-floor/proposal.md",
               "sha256": "c648df85daf59482ca79c0a5a126d3695f1ca61733ec135fa0f016b741c2c391"
             },
             {
-              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
+              "path": "openspec/changes/stop-and-escalate-floor/design.md",
               "sha256": "9ef98138957f31acba66e0cfdbf7058c875b0f0070392373cbd837411fc38059"
             },
             {
-              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
-              "sha256": "a42fc430bbe833fc3ff223b7236ec3b1dacd6c4f71b091803eede207ce581225"
-            },
-            {
-              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
+              "path": "openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
               "sha256": "f4d296e83f8e52e1e6f2ecdb8db62177788b6b9dd54ccebb6d7a9a9db647b046"
             }
           ],
-          "reviewer": "opus fresh-context, 2 rounds 2026-11-22 (r1: 1 Critical 3 Important, fixed; r2: 2 Important fixed and verified by orchestrator: rulesBlock matrix scan, 723-byte draft on disk, cap 750); cross-spec read over 0.57.0 members: 1 BLOCK fixed, release holds one spec so no verdict recordable"
+          "reviewer": "re-record: checkbox ticks only in tasks.md (diff verified checkbox-only); original verdict by two fresh-context rounds + cross-spec review, orchestrator-verified fixes",
+          "superseded": {
+            "verdict": "pass",
+            "reviewedAt": "2026-11-23T04:43:10.324Z",
+            "artifacts": [
+              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
+              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
+              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
+              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md"
+            ],
+            "artifactDigests": [
+              {
+                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
+                "sha256": "c648df85daf59482ca79c0a5a126d3695f1ca61733ec135fa0f016b741c2c391"
+              },
+              {
+                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
+                "sha256": "9ef98138957f31acba66e0cfdbf7058c875b0f0070392373cbd837411fc38059"
+              },
+              {
+                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
+                "sha256": "a42fc430bbe833fc3ff223b7236ec3b1dacd6c4f71b091803eede207ce581225"
+              },
+              {
+                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
+                "sha256": "f4d296e83f8e52e1e6f2ecdb8db62177788b6b9dd54ccebb6d7a9a9db647b046"
+              }
+            ],
+            "reviewer": "opus fresh-context, 2 rounds 2026-11-22 (r1: 1 Critical 3 Important, fixed; r2: 2 Important fixed and verified by orchestrator: rulesBlock matrix scan, 723-byte draft on disk, cap 750); cross-spec read over 0.57.0 members: 1 BLOCK fixed, release holds one spec so no verdict recordable"
+          }
         }
       },
       "gateRounds": {
         "gate1": {
           "fails": 0,
-          "passes": 1,
+          "passes": 2,
           "failStreak": 0,
-          "lastVerdictAt": "2026-11-23T04:43:10.324Z",
-          "lastPassAt": "2026-11-23T04:43:10.324Z"
+          "lastVerdictAt": "2026-11-23T08:05:03.309Z",
+          "lastPassAt": "2026-11-23T08:05:03.309Z"
         }
       }
     },
@@ -17579,7 +17607,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2511,
+  "revision": 2514,
   "reviewMode": "standard",
   "releases": [
     {
