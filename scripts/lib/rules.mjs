@@ -468,6 +468,27 @@ export const GATE_PROCEDURE_ITEMS = [
       "   starts. The `mutation-pass` skill carries the method.",
     ],
   },
+  {
+    // stop-and-escalate-floor (failure-floor). The ALWAYS-ON floor: the spend guard is optional and only counts
+    // recorded gate verdicts and tokens, so with it off nothing stopped a fix loop. Emitted for every platform and
+    // every setting; no flag, verb or autonomy grant removes it (design D5). The target is named by ROLE so the text
+    // stays static while `profile` supplies the model. The per-change tick (state each stop, or "none") is what
+    // makes a per-action habit a gate obligation (design D1). 750-byte cap, held by unit/stop-and-escalate-floor.test.mjs.
+    title: "Stop and escalate at the second failure.",
+    mustSay: ["One retry is iteration", "the second failure of the same kind", "`certify` included",
+      "the `review` role resolves to", "default `opus`", "the advisor tool", "Already at that tier: ask the user",
+      "No switch or autonomy grant covers continuing", "`record-decision`", "floor override: <what/why/who>",
+      "escalate once, to the stricter target", "each stop that fired, or \"none\""],
+    lines: [
+      "One retry is iteration; the second failure of the same kind (same test, finding or error, any role,",
+      "   `certify` included) is a STOP. Stop same-tier retries, hand the evidence (output, what was tried,",
+      "   diff) to the model the `review` role resolves to (`profile`; default `opus`; the advisor tool if",
+      "   present) and ask what is wrong. Already at that tier: ask the user. No switch or autonomy grant",
+      "   covers continuing; note a person's go-ahead (`record-decision`, or `update-epic <id> --notes \"floor",
+      "   override: <what/why/who>\"` while tracking is off). A `spend-guard` STOP too: escalate once, to the",
+      "   stricter target. At closeout state each stop that fired, or \"none\".",
+    ],
+  },
 ];
 
 /** The items, rendered as a numbered markdown list, in the PLATFORM's command form.

@@ -1,0 +1,29 @@
+✖ 2.3 the item names the override record for both tracking states, and one escalation on a joint STOP (0.890291ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.089833
+
+✖ failing tests:
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 2.3 the item names the override record for both tracking states, and one escalation on a joint STOP (0.890291ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs]
+  AssertionError [ERR_ASSERTION]: no numbered item 0. **Stop and escalate at the second failure.** found
+      at itemBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:35:10)
+      at floorText (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:41:33)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:138:18
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

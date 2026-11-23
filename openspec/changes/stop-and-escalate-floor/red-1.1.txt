@@ -1,0 +1,70 @@
+✖ 1.1 the floor is item 9, numbered after the existing eight (0.903042ms)
+✖ 1.1 the rendered item carries every declared claim, on every platform (0.230167ms)
+✖ 1.1 the item declares every claim in mustSay, so a mirror cannot drop it (0.083208ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.7845
+
+✖ failing tests:
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 1.1 the floor is item 9, numbered after the existing eight (0.903042ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs]
+  AssertionError [ERR_ASSERTION]: the floor must be the NINTH item, appended (tests and docs cite 1-8 by number)
+  
+  0 !== 9
+  
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:46:10
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 1.1 the rendered item carries every declared claim, on every platform (0.230167ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs]
+  AssertionError [ERR_ASSERTION]: no numbered item 0. **Stop and escalate at the second failure.** found
+      at itemBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:35:10)
+      at floorText (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:41:33)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:52:23
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 1.1 the item declares every claim in mustSay, so a mirror cannot drop it (0.083208ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs]
+  AssertionError [ERR_ASSERTION]: the floor item must exist before its claims can be checked
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:61:10
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

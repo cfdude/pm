@@ -1,0 +1,47 @@
+✖ 2.1a the floor text is present in the full rules block in EVERY cell of the settings matrix (2.271834ms)
+✖ 2.1a unsetting a configured spend limit leaves the item byte-identical (1.198875ms)
+✔ 2.1b no flag in the registry and no OPT_INS id names a floor switch (0.147458ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.1305
+
+✖ failing tests:
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 2.1a the floor text is present in the full rules block in EVERY cell of the settings matrix (2.271834ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs]
+  Error: conductor: model 'sonnet' needs an effort, one of low|medium|high|xhigh|max|ultracode (write sonnet:<effort>)
+  
+      at run (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:74:17)
+      at profileWithReviewOverride (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:86:3)
+      at cells (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:91:27)
+      at cells.next (<anonymous>)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:101:14
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13) {
+    status: 1,
+    stdout: '',
+    stderr: "conductor: model 'sonnet' needs an effort, one of low|medium|high|xhigh|max|ultracode (write sonnet:<effort>)\n"
+  }
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 2.1a unsetting a configured spend limit leaves the item byte-identical (1.198875ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs]
+  AssertionError [ERR_ASSERTION]: no numbered item 9. **Stop and escalate at the second failure.** found
+      at itemBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:35:10)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/stop-and-escalate-floor.test.mjs:117:18
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

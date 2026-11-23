@@ -390,12 +390,12 @@ first and then exit 1, ending pm's dormancy in a repo whose init had failed.
 
 For an OpenSpec-lane epic the emitted rules (under "Re-read the source before an epic becomes the work") direct the agent to confirm planning is complete before applying: every artifact the project's OpenSpec schema requires exists and they agree. It states the obligation and names no OpenSpec command; `/pm:upgrade` refreshes the block.
 
-The rules block carries a **gate procedure of eight numbered, required task items** — the call-site
+The rules block carries a **gate procedure of nine numbered, required task items** — the call-site
 completeness sweep (which since 0.40.0 also obliges the INVERSE of every operation the change
 adds), commit-based verification, the lifecycle-marker declaration, commit attribution, the
 release-scope cross-spec review, ending work by recording a disposition, routing what the work
 taught you, and proving every guard the change adds can fail (a mutation pass saved as
-`mutation-evidence.txt`, with RED notes written task-relative). They are numbered items rather than prose bullets on purpose: measured across an audit
+`mutation-evidence.txt`, with RED notes written task-relative), and an always-on floor: stop at the second failure of the same kind and escalate, whatever the spend settings. They are numbered items rather than prose bullets on purpose: measured across an audit
 of 8 repositories, a rule carried by a mandatory task section reached **14/14** adoption in
 subsequent changes, and the same rule as a prose bullet reached **3/15**.
 
@@ -1867,7 +1867,7 @@ turn them on. Spend tracking adds its own cost, listed below: `set-spend-trackin
 | --- | --- | --- | --- |
 | `rules:pm-conductor` | core | ~1,485 tokens | no switch: the detour, reconcile and state-of-record rules |
 | `rules:getting-help-with-pm` | core | ~181 tokens | no switch: below the threshold |
-| `rules:the-gate-procedure` | core | ~3,006 tokens | no switch: the required gate items are a record-integrity rule |
+| `rules:the-gate-procedure` | core | ~3,187 tokens | no switch: the required gate items are a record-integrity rule |
 | `rules:intake` | core | ~834 tokens | no switch: below the threshold after the shrink (it was ~1,006), and held under 900 by a test |
 | `rules:reporting` | core | ~714 tokens | no switch: below the threshold, and it forbids dropping a recorded fact |
 | `rules:epic-level-autonomy` | core | ~785 tokens, emitted only while a non-archived epic has an autonomy record | no switch: below the threshold, and it holds the safety stops; absent (not switched) while unused |

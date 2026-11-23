@@ -1113,3 +1113,12 @@ bullet reached 3/15.
    task-relative ("fails after 2.4"), never a bare "fails today"; re-run it when its own task
    starts, because a RED note written against the release baseline goes stale as its own change
    lands. The `mutation-pass` skill carries the method and a worked example.
+9. **Stop and escalate at the second failure.** One retry is iteration; the second failure of the same
+   kind (the same test, reviewer finding or error after a fix aimed at it, in any role, `certify` included)
+   is a STOP. Stop same-tier retries, hand the evidence (output, what was tried, the diff) to the model the
+   `review` role resolves to (`profile` prints it; default `opus`; the advisor tool if the platform has one)
+   and ask what is wrong and how to resolve it. Already at that tier: ask the user. No switch or autonomy
+   grant covers continuing; note a person's go-ahead with `record-decision`, or with
+   `update-epic <id> --notes "floor override: <what/why/who>"` while tracking is off. A `spend-guard` STOP
+   too: escalate once, to the stricter target (the user outranks a model tier). At closeout state each
+   stop that fired, or "none".
