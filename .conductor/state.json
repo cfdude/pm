@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "gh-cfdude-pm-262",
+  "active": null,
   "epics": [
     {
       "id": "pm-fix-link-flag-validation-and-update",
@@ -16585,7 +16585,7 @@
       "id": "gh-cfdude-pm-262",
       "title": "pm hand-edits OpenSpec's generated instruction files, and openspec update silently erases the edit",
       "priority": "P1",
-      "status": "active",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -16610,7 +16610,7 @@
         "5108da7ece11607fb9552698ad130e6da9952fce"
       ],
       "createdAt": "2026-11-03T16:08:19.430Z",
-      "touchedAt": "2026-11-23T04:40:19.606Z",
+      "touchedAt": "2026-11-23T23:56:04.246Z",
       "number": 262,
       "notes": [
         {
@@ -16624,11 +16624,10 @@
       "planPath": "docs/superpowers/plans/2026-11-12-openspec-addenda-no-generated-file-edits.md",
       "trackerRefresh": {
         "verdict": "unchanged",
-        "recordedAt": "2026-11-16T18:11:19.262Z",
+        "recordedAt": "2026-11-23T23:54:57.562Z",
         "externalUpdatedAt": "2026-10-30T00:55:53Z"
       },
       "startedAt": "2026-11-16T18:11:20.404Z",
-      "trackerRefreshNeeded": true,
       "gateReview": {
         "gate2": {
           "verdict": "pass",
@@ -16646,7 +16645,24 @@
           "lastVerdictAt": "2026-11-17T01:31:45.988Z",
           "lastPassAt": "2026-11-17T01:31:45.988Z"
         }
-      }
+      },
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-11-23T23:56:04.241Z",
+        "reason": "Built and Gate 2 passed (41e67c11..5108da7e): OpenSpec addenda section in the managed block, residual/missing check, upgrade order doc, softened HOLD, dogfood cleanup. Plan checkboxes were never ticked; reconciled against commits b36a37cc, c30e59e4, 77d3869b, bd7cc1da, 5108da7e. Mintlify pass carried to the 0.57.0 cut; the #266 HOLD slice is left to #266.",
+        "carriedTo": "release-0-57-0-cut"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-11-23T23:56:04.240Z",
+        "deferrals": [
+          {
+            "epic": "gh-cfdude-pm-266",
+            "section": "plan task 8, HOLD names only started changes"
+          }
+        ],
+        "declined": []
+      },
+      "completedAt": "2026-11-23T23:56:04.241Z"
     },
     {
       "id": "gh-cfdude-pm-261",
@@ -17647,7 +17663,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2520,
+  "revision": 2522,
   "reviewMode": "standard",
   "releases": [
     {
