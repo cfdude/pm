@@ -17365,7 +17365,7 @@
       ],
       "createdAt": "2026-11-12T19:07:34.767Z",
       "number": 1206,
-      "touchedAt": "2026-11-23T08:16:45.201Z",
+      "touchedAt": "2026-11-23T08:17:51.195Z",
       "release": "0.57.0",
       "gateReview": {
         "gate1": {
@@ -17421,6 +17421,13 @@
             ],
             "reviewer": "opus fresh-context, 2 rounds 2026-11-22 (r1: 1 Critical 3 Important, fixed; r2: 2 Important fixed and verified by orchestrator: rulesBlock matrix scan, 723-byte draft on disk, cap 750); cross-spec read over 0.57.0 members: 1 BLOCK fixed, release holds one spec so no verdict recordable"
           }
+        },
+        "gate2": {
+          "verdict": "pass",
+          "reviewedAt": "2026-11-23T08:17:51.189Z",
+          "baseSha": "a2d26fe4d99a35add2118cbb535457d003ba0aba",
+          "headSha": "1e870636e4a3896a26d319d4559b4ad42d97a26c",
+          "reviewer": "opus fresh-context, standard, 1 round: 0 Critical, 2 Important (user-outranks-tier text; escalated-to exemption too broad), both fixed in 981d7661 and verified by orchestrator (748-byte item, 3038/3038, sweeps 25/25, functional 1366/1366); 5 Minor declined/logged; 0 Twin-Unchanged trailers read"
         }
       },
       "gateRounds": {
@@ -17430,6 +17437,13 @@
           "failStreak": 0,
           "lastVerdictAt": "2026-11-23T08:05:03.309Z",
           "lastPassAt": "2026-11-23T08:05:03.309Z"
+        },
+        "gate2": {
+          "fails": 0,
+          "passes": 1,
+          "failStreak": 0,
+          "lastVerdictAt": "2026-11-23T08:17:51.189Z",
+          "lastPassAt": "2026-11-23T08:17:51.189Z"
         }
       }
     },
@@ -17608,7 +17622,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2515,
+  "revision": 2516,
   "reviewMode": "standard",
   "releases": [
     {
