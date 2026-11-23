@@ -1,0 +1,40 @@
+mutation-evidence.txt — stop-and-escalate-floor (R.8), 2026-11-23
+Method: each mutation applied to ONE tracked file, `node --test` run over scripts/test/unit/stop-and-escalate-floor.test.mjs and
+scripts/test/assert/stop-and-escalate-floor.test.mjs (14 tests, all green unmutated), file restored from a byte copy after each.
+Driver: a throwaway script (not committed). 11 mutants, 11 killed, 0 survivors. Working tree verified clean of mutations afterwards.
+
+M1 rulesBlock omits the gate procedure when guard is off (input-conditional, nameless)
+  => KILLED (ℹ fail 3); first failing: ✖ 2.1a the floor text is present in the full rules block in EVERY cell of the settings matrix (2.224709ms)
+M2 item padded past the 750-byte cap
+  => KILLED (ℹ fail 1); first failing: ✖ 1.3 the rendered item (number and title included) is at most 750 bytes on every platform (0.354833ms)
+M3 a declared claim dropped from the generator text (`certify` included)
+  => KILLED (ℹ fail 2); first failing: ✖ 1.1 the rendered item carries every declared claim, on every platform (0.575041ms)
+M4 mirror drops a claim (status.md: Already at that tier)
+  => KILLED (ℹ fail 1); first failing: ✖ 3.1 every mirror carries item 9 NUMBERED, with each declared claim inside its own body (1.711333ms)
+M5 a switch named floorOff added to OPT_INS
+  => KILLED (ℹ fail 1); first failing: ✖ 2.1b no flag in the registry and no OPT_INS id names a floor switch (0.695542ms)
+M6 item text changes when a spend guard is configured (byte-identical-on-unset)
+  => KILLED (ℹ fail 1); first failing: ✖ 2.1a unsetting a configured spend limit leaves the item byte-identical (0.994ms)
+M7 README count reverted to eight
+  => KILLED (ℹ fail 1); first failing: ✖ 3.1 the README gate-procedure paragraph says nine, and no shipped surface still says eight (0.917333ms)
+M8 a MIGRATIONS entry keyed 0.57.0 added
+  => KILLED (ℹ fail 1); first failing: ✖ 2.2 no MIGRATIONS entry exists for 0.57.0: the floor adds no state field (design D8) (0.868625ms)
+M9 spend-guard doc line removed
+  => KILLED (ℹ fail 1); first failing: ✖ 3.3 the spend-guard doc says the floor covers repeated failures of any role (0.509708ms)
+M10 override record for tracking-off dropped from the item
+  => KILLED (ℹ fail 1); first failing: ✖ 2.3 the item names the override record for both tracking states, and one escalation on a joint STOP (0.49495
+M11 hardcoded second model in the item
+  => KILLED (ℹ fail 1); first failing: ✖ 1.3 the item names the review ROLE and hardcodes no model other than the stated default (0.724208ms)
+
+Guards NOT separately mutated: none added beyond the above. Note the nameless input-conditional omission (M1) is caught by 2.1a
+and not by 2.1b, as design D5 requires; the named switch (M5) is caught by 2.1b and not by 2.1a.
+
+R.1 call-site sweep (derived with rg, 2026-11-23):
+- GATE_PROCEDURE_ITEMS/gateProcedureLines: one production consumer (rules.mjs:915, rulesBlock); every builder (rulesBlock via writeRules,
+  the `rules` verb at conductor.mjs:532, overhead.mjs:186) goes through rulesBlock with no new argument, so all emit nine items.
+- Count wording ("eight numbered" etc.): none remain in README, skills, commands, openspec/specs, docs (guarded by 3.1).
+- spendGuardLines/guardConfigured: meter emission untouched (spend-guard.mjs not edited).
+- the-gate-procedure: overhead.mjs:55 surface map unchanged (CORE); README cost row updated 3,006 -> 3,187 (+181 tokens); the
+  feature-cost-table test pins only the row's shape, so no test edit was needed. Measured on this repo: 12,537 -> 13,261 bytes.
+- Inverses: none for the floor by design; the recorded override has `record-decision --withdraw`.
+R.5: this change carries ONE spec file; the two-spec threshold is not met, so no cross-spec review is owed by it.
