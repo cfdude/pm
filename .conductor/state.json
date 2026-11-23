@@ -17338,7 +17338,7 @@
       "id": "stop-and-escalate-floor",
       "title": "Always-on stop-and-escalate floor for repeated failures",
       "priority": "P1",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "openspec",
       "links": [
@@ -17365,7 +17365,7 @@
       ],
       "createdAt": "2026-11-12T19:07:34.767Z",
       "number": 1206,
-      "touchedAt": "2026-11-23T23:52:29.655Z",
+      "touchedAt": "2026-11-23T23:53:35.319Z",
       "release": "0.57.0",
       "gateReview": {
         "gate1": {
@@ -17441,7 +17441,19 @@
           "lastVerdictAt": "2026-11-23T08:17:51.189Z",
           "lastPassAt": "2026-11-23T08:17:51.189Z"
         }
-      }
+      },
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-11-23T23:53:35.314Z",
+        "reason": "Built and Gate 2 passed: always-on stop-and-escalate item 9 in the gate procedure, mirrors, tests and mutation evidence; version bump and Mintlify pass carried to the 0.57.0 cut",
+        "carriedTo": "release-0-57-0-cut"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-11-23T23:53:35.300Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-11-23T23:53:35.314Z"
     },
     {
       "id": "project-assessment-skill",
@@ -17635,7 +17647,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2519,
+  "revision": 2520,
   "reviewMode": "standard",
   "releases": [
     {
