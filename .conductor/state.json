@@ -17360,11 +17360,12 @@
       ],
       "attributedCommits": [
         "b83e51ff408e3a37b9f60d4ca09cbbaa5811163f",
-        "76d9540e076c8d6f2b7cc906a7712af4dc5d6868"
+        "76d9540e076c8d6f2b7cc906a7712af4dc5d6868",
+        "981d76612e104248be5b0304d8dd8f442771b1cd"
       ],
       "createdAt": "2026-11-12T19:07:34.767Z",
       "number": 1206,
-      "touchedAt": "2026-11-23T08:05:03.314Z",
+      "touchedAt": "2026-11-23T08:16:45.201Z",
       "release": "0.57.0",
       "gateReview": {
         "gate1": {
@@ -17607,7 +17608,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2514,
+  "revision": 2515,
   "reviewMode": "standard",
   "releases": [
     {
