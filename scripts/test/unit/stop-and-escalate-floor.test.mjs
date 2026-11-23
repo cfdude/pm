@@ -23,7 +23,7 @@ export const FLOOR_CLAIMS = [
   "No switch or autonomy grant covers continuing",
   "`record-decision`",
   "floor override: <what/why/who>",
-  "escalate once, to the stricter target",
+  "escalate once, to the stricter target (the user outranks a model tier)",
   "each stop that fired, or \"none\"",
 ];
 const norm = (s) => s.replace(/[`*_]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -120,7 +120,7 @@ unitTest("2.1b no flag in the registry and no OPT_INS id names a floor switch", 
   // `--escalated-to` is the pre-existing METER flag (`override-spend-guard`), where it records who a spend-guard STOP
   // went to; it matches /escalat/ by name and switches nothing. Exempted by command, so a flag of that name on any
   // OTHER verb still fails.
-  const meterOnly = (f) => (f.commands || []).length === 1 && f.commands[0] === "override-spend-guard";
+  const meterOnly = (f) => f.flag === "escalated-to" && (f.commands || []).length === 1 && f.commands[0] === "override-spend-guard";
   const names = [
     ...VERB_FLAGS.filter(f => !meterOnly(f)).map(f => f.flag), ...EPIC_FLAGS.map(f => f.flag), ...OPT_INS.map(o => o.id), ...OPT_INS.map(o => o.verb),
   ];

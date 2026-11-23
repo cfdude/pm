@@ -34,7 +34,12 @@ R.1 call-site sweep (derived with rg, 2026-11-23):
   the `rules` verb at conductor.mjs:532, overhead.mjs:186) goes through rulesBlock with no new argument, so all emit nine items.
 - Count wording ("eight numbered" etc.): none remain in README, skills, commands, openspec/specs, docs (guarded by 3.1).
 - spendGuardLines/guardConfigured: meter emission untouched (spend-guard.mjs not edited).
-- the-gate-procedure: overhead.mjs:55 surface map unchanged (CORE); README cost row updated 3,006 -> 3,187 (+181 tokens); the
-  feature-cost-table test pins only the row's shape, so no test edit was needed. Measured on this repo: 12,537 -> 13,261 bytes.
+- the-gate-procedure: overhead.mjs:55 surface map unchanged (CORE); README cost row updated 3,006 -> 3,322 (overhead verb, after Gate 2 amendment); the
+  feature-cost-table test pins only the row's shape, so no test edit was needed. Measured on this repo: 12,537 -> 13,285 bytes (item 9 now 748 bytes).
 - Inverses: none for the floor by design; the recorded override has `record-decision --withdraw`.
 R.5: this change carries ONE spec file; the two-spec threshold is not met, so no cross-spec review is owed by it.
+
+Gate 2 amendments (2026-11-23):
+M12 meterOnly exemption narrowed to flag escalated-to on override-spend-guard; mutant = add fake flag {flag:"floor-off", commands:["override-spend-guard"]} to VERB_FLAGS
+  => KILLED (ℹ fail 1); first failing: ✖ 2.1b no flag in the registry and no OPT_INS id names a floor switch (constants.mjs restored after the run)
+M13 "(the user outranks a model tier)" claim added to mustSay/FLOOR_CLAIMS; RED before the text change in red-g2-1.txt (2.1a missing claim), GREEN after.

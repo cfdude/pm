@@ -25,7 +25,7 @@
       tracking, autonomy and review mode; text carries the declared claims (second failure, one further attempt allowed,
       any role and `certify`, the `review` role and `profile`, default `opus`, advisor, user when already at tier, no
       autonomy grant covers it, `record-decision` or `update-epic --notes` for an override, one escalation to the stricter
-      target, closeout "none"). Use the item text drafted in design D7 (measured 723 bytes rendered; cap 750). Save `red-1.1.txt`.
+      target, closeout "none"). Use the item text drafted in design D7 (measured 723 bytes rendered, 748 after Gate 2 amendment; cap 750). Save `red-1.1.txt`.
 - [x] 1.2 GREEN: add the item to `GATE_PROCEDURE_ITEMS` in `scripts/lib/rules.mjs` with `mustSay`. Changeset.
 - [x] 1.3 RED then GREEN (UNIT): rendered item (number and title included) at most 750 bytes on every platform; no hardcoded model other than `opus`. RED:
       `red-1.3.txt` (fails after 1.1 with an over-long draft).
