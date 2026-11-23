@@ -14573,7 +14573,7 @@
       "reconcileNeeded": false,
       "attributedCommits": [],
       "createdAt": "2026-10-07T00:23:56.798Z",
-      "touchedAt": "2026-11-12T23:45:35.480Z",
+      "touchedAt": "2026-11-23T04:40:20.712Z",
       "notes": [
         {
           "at": "2026-10-07T00:23:57.541Z",
@@ -14589,6 +14589,11 @@
           "at": "2026-11-11T06:09:13.907Z",
           "actor": "agent",
           "text": "paused 2026-11-11 for the project-boards build (0.55.0); 0.54.0 is still in flight"
+        },
+        {
+          "at": "2026-11-23T04:40:20.708Z",
+          "actor": "agent",
+          "text": "narrow to the new/continue/ff workflows gh-cfdude-pm-262 did not cover"
         }
       ],
       "release": "0.57.0",
@@ -16583,7 +16588,13 @@
       "status": "active",
       "role": "epic",
       "lane": "superpowers",
-      "links": [],
+      "links": [
+        {
+          "type": "relates-to",
+          "epic": "openspec-1-14-workflows-evaluation",
+          "reason": "262 covered the generated-file addenda for some workflows; that epic is narrowed to new, continue and ff"
+        }
+      ],
       "reconcileNeeded": false,
       "externalId": "262",
       "externalUrl": "https://github.com/cfdude/pm/issues/262",
@@ -16599,7 +16610,7 @@
         "5108da7ece11607fb9552698ad130e6da9952fce"
       ],
       "createdAt": "2026-11-03T16:08:19.430Z",
-      "touchedAt": "2026-11-17T01:31:45.994Z",
+      "touchedAt": "2026-11-23T04:40:19.606Z",
       "number": 262,
       "notes": [
         {
@@ -17327,7 +17338,7 @@
       "id": "stop-and-escalate-floor",
       "title": "Always-on stop-and-escalate floor for repeated failures",
       "priority": "P1",
-      "status": "planned",
+      "status": "untriaged",
       "role": "epic",
       "lane": "openspec",
       "links": [
@@ -17350,8 +17361,48 @@
       "attributedCommits": [],
       "createdAt": "2026-11-12T19:07:34.767Z",
       "number": 1206,
-      "touchedAt": "2026-11-12T19:07:45.882Z",
-      "release": "0.57.0"
+      "touchedAt": "2026-11-23T04:43:10.329Z",
+      "release": "0.57.0",
+      "gateReview": {
+        "gate1": {
+          "verdict": "pass",
+          "reviewedAt": "2026-11-23T04:43:10.324Z",
+          "artifacts": [
+            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
+            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
+            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
+            "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md"
+          ],
+          "artifactDigests": [
+            {
+              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
+              "sha256": "c648df85daf59482ca79c0a5a126d3695f1ca61733ec135fa0f016b741c2c391"
+            },
+            {
+              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
+              "sha256": "9ef98138957f31acba66e0cfdbf7058c875b0f0070392373cbd837411fc38059"
+            },
+            {
+              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
+              "sha256": "a42fc430bbe833fc3ff223b7236ec3b1dacd6c4f71b091803eede207ce581225"
+            },
+            {
+              "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
+              "sha256": "f4d296e83f8e52e1e6f2ecdb8db62177788b6b9dd54ccebb6d7a9a9db647b046"
+            }
+          ],
+          "reviewer": "opus fresh-context, 2 rounds 2026-11-22 (r1: 1 Critical 3 Important, fixed; r2: 2 Important fixed and verified by orchestrator: rulesBlock matrix scan, 723-byte draft on disk, cap 750); cross-spec read over 0.57.0 members: 1 BLOCK fixed, release holds one spec so no verdict recordable"
+        }
+      },
+      "gateRounds": {
+        "gate1": {
+          "fails": 0,
+          "passes": 1,
+          "failStreak": 0,
+          "lastVerdictAt": "2026-11-23T04:43:10.324Z",
+          "lastPassAt": "2026-11-23T04:43:10.324Z"
+        }
+      }
     },
     {
       "id": "project-assessment-skill",
@@ -17528,7 +17579,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2507,
+  "revision": 2511,
   "reviewMode": "standard",
   "releases": [
     {
