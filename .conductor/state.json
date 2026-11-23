@@ -17395,11 +17395,17 @@
     {
       "id": "pm-folder-consolidation",
       "title": "Consolidate pm files into one .pm folder, with a fleet migration",
-      "priority": "P3",
+      "priority": "P1",
       "status": "planned",
       "role": "epic",
       "lane": "openspec",
-      "links": [],
+      "links": [
+        {
+          "type": "depends-on",
+          "epic": "openspec-2-compat",
+          "reason": "release 2 of 3 follows the OpenSpec 2.x move"
+        }
+      ],
       "reconcileNeeded": false,
       "summary": "Move pm's own files under a single .pm folder (keeping .conductor inside it) via an upgrade migration, so CI can exclude it from release branches; OpenSpec stays outside.",
       "whyNow": "Rob 2026-11-12: users know /pm, not conductor; one place for pm artifacts helps open-source release branches.",
@@ -17408,12 +17414,110 @@
           "at": "2026-11-12T19:07:37.024Z",
           "actor": "agent",
           "text": "lane: openspec not <none routed> — fleet-wide migration across hook paths, gitignore entries, docs and tests. Needs its own release and a fleet pass. Engine reads .pm first and falls back to .conductor during transition; migration idempotent; a state file from the prior version must still load. openspec/ and superpowers files stay outside .pm."
+        },
+        {
+          "at": "2026-11-23T04:23:05.007Z",
+          "actor": "agent",
+          "text": "release 2 of 3 (.conductor/ -> .pm/, engine reads both, writes new, rename auto-committed)"
         }
       ],
       "attributedCommits": [],
       "createdAt": "2026-11-12T19:07:37.024Z",
       "number": 1208,
-      "touchedAt": "2026-11-12T19:07:37.029Z"
+      "touchedAt": "2026-11-23T04:28:49.696Z",
+      "planPath": "docs/superpowers/plans/2026-11-17-openspec-2-upgrade/plan.md",
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-11-23T04:23:15.015Z"
+    },
+    {
+      "id": "openspec-2-compat",
+      "title": "Move pm to OpenSpec 2.x outright",
+      "priority": "P1",
+      "status": "planned",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "reconcileNeeded": false,
+      "planPath": "docs/superpowers/plans/2026-11-17-openspec-2-upgrade/plan.md",
+      "summary": "Move pm to OpenSpec 2.x outright (no 1.x compat): engine calls, validators, instruction text; plus path-resolver, frozen version-field reader, fixtures-from-history harness.",
+      "notes": [
+        {
+          "at": "2026-11-23T04:23:01.633Z",
+          "actor": "agent",
+          "text": "lane: openspec — >8h cross-system"
+        }
+      ],
+      "attributedCommits": [],
+      "createdAt": "2026-11-23T04:23:01.633Z",
+      "number": 1209,
+      "touchedAt": "2026-11-23T04:23:13.762Z",
+      "whyNow": "OpenSpec 2.x is the new baseline; the other two releases build on its path resolver and version reader.",
+      "release": "0.58.0",
+      "releaseJoinedAt": "2026-11-23T04:23:13.756Z"
+    },
+    {
+      "id": "pm-global-install",
+      "title": "Global install for pm and OpenSpec",
+      "priority": "P1",
+      "status": "planned",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [
+        {
+          "type": "depends-on",
+          "epic": "pm-folder-consolidation",
+          "reason": "global install builds on the .pm/ folder"
+        }
+      ],
+      "reconcileNeeded": false,
+      "planPath": "docs/superpowers/plans/2026-11-17-openspec-2-upgrade/plan.md",
+      "summary": "Engine, commands, skills, hooks and rules text global; project holds only .pm/ (state.json with version, config, artifacts, local overrides). No cross-project state in global.",
+      "notes": [
+        {
+          "at": "2026-11-23T04:23:02.851Z",
+          "actor": "agent",
+          "text": "lane: openspec — >8h cross-system"
+        }
+      ],
+      "attributedCommits": [],
+      "createdAt": "2026-11-23T04:23:02.851Z",
+      "number": 1210,
+      "touchedAt": "2026-11-23T04:23:16.081Z",
+      "whyNow": "Per-repo copies of pm cause the fleet-upgrade problem; global install removes it.",
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-11-23T04:23:16.076Z"
+    },
+    {
+      "id": "pm-session-start-maintenance",
+      "title": "Session-start maintenance replaces manual /pm:upgrade",
+      "priority": "P1",
+      "status": "planned",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [
+        {
+          "type": "relates-to",
+          "epic": "pm-global-install",
+          "reason": "maintenance runs from the global install"
+        }
+      ],
+      "reconcileNeeded": false,
+      "planPath": "docs/superpowers/plans/2026-11-17-openspec-2-upgrade/plan.md",
+      "summary": "Multi-version migration on first session, manifest health check, newer-repo detection, backup, lock, kill switch, dry run, change log, thin /pm:upgrade.",
+      "notes": [
+        {
+          "at": "2026-11-23T04:23:03.912Z",
+          "actor": "agent",
+          "text": "lane: openspec — >8h cross-system"
+        }
+      ],
+      "attributedCommits": [],
+      "createdAt": "2026-11-23T04:23:03.912Z",
+      "number": 1211,
+      "touchedAt": "2026-11-23T04:23:16.081Z",
+      "whyNow": "Manual /pm:upgrade across 26 repos is the measured cost this removes.",
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-11-23T04:23:16.076Z"
     }
   ],
   "detourStack": [],
@@ -17424,7 +17528,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2496,
+  "revision": 2507,
   "reviewMode": "standard",
   "releases": [
     {
@@ -18547,6 +18651,24 @@
       "intent": "Stop-and-escalate floor: an always-on stop after repeated failures, independent of the spend guard.",
       "deferred": [],
       "size": "minor"
+    },
+    {
+      "id": "0.58.0",
+      "intent": "Move pm to OpenSpec 2.x outright, with path resolver, frozen version reader, migration harness.",
+      "deferred": [],
+      "size": "minor"
+    },
+    {
+      "id": "0.59.0",
+      "intent": "Consolidate .conductor/ into .pm/ (reads both, writes new, rename auto-committed).",
+      "deferred": [],
+      "size": "minor"
+    },
+    {
+      "id": "0.60.0",
+      "intent": "Global install for pm and OpenSpec, plus session-start maintenance replacing manual /pm:upgrade.",
+      "deferred": [],
+      "size": "minor"
     }
   ],
   "archiveBackfilledAt": "2026-08-27T04:52:42.658Z",
@@ -18584,7 +18706,7 @@
   ],
   "projectName": "PM Plugin",
   "projectKey": "PM",
-  "nextEpicNumber": 1209,
+  "nextEpicNumber": 1212,
   "mission": {
     "current": {
       "statement": "Give AI-driven projects a project manager: one that survives context compaction, interruptions and pivots, keeps the work transparent and observable, and carries it through completion, release and deployment with proven project-management practice.",
