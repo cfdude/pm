@@ -92,7 +92,7 @@
 
 ## G. Gate 2
 
-- [ ] G.1 **Gate 2** over `BASE..HEAD` (review `standard`): spec alignment, no network or git or dispatch in the engine, zero
+- [x] G.1 **Gate 2** over `BASE..HEAD` (review `standard`): spec alignment, no network or git or dispatch in the engine, zero
       runtime dependencies, the spend guard untouched, mirrors in step. Record with `--base-sha`/`--head-sha` reaching every
       attributed commit.
 
@@ -102,7 +102,7 @@
 
 ## V. Release discipline (0.57.0, at the cut)
 
-- [ ] V.1 Confirm `.changesets/stop-and-escalate-floor.md` covers every user-facing change.
+- [x] V.1 Confirm `.changesets/stop-and-escalate-floor.md` covers every user-facing change.
 - [ ] V.2 Bump `.claude-plugin/plugin.json` `version` at the cut, not in this change.
 
 ## C. Closeout

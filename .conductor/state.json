@@ -17365,12 +17365,12 @@
       ],
       "createdAt": "2026-11-12T19:07:34.767Z",
       "number": 1206,
-      "touchedAt": "2026-11-23T08:17:51.195Z",
+      "touchedAt": "2026-11-23T23:52:29.655Z",
       "release": "0.57.0",
       "gateReview": {
         "gate1": {
           "verdict": "pass",
-          "reviewedAt": "2026-11-23T08:05:03.309Z",
+          "reviewedAt": "2026-11-23T23:52:29.649Z",
           "artifacts": [
             "openspec/changes/stop-and-escalate-floor/proposal.md",
             "openspec/changes/stop-and-escalate-floor/design.md",
@@ -17391,35 +17391,31 @@
               "sha256": "f4d296e83f8e52e1e6f2ecdb8db62177788b6b9dd54ccebb6d7a9a9db647b046"
             }
           ],
-          "reviewer": "re-record: checkbox ticks only in tasks.md (diff verified checkbox-only); original verdict by two fresh-context rounds + cross-spec review, orchestrator-verified fixes",
+          "reviewer": "opus fresh-context (prior record); re-recorded by orchestrator 2026-11-23 after a checkbox-only tasks.md diff (G.1, V.1 ticked)",
           "superseded": {
             "verdict": "pass",
-            "reviewedAt": "2026-11-23T04:43:10.324Z",
+            "reviewedAt": "2026-11-23T08:05:03.309Z",
             "artifacts": [
-              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
-              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
-              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
-              "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md"
+              "openspec/changes/stop-and-escalate-floor/proposal.md",
+              "openspec/changes/stop-and-escalate-floor/design.md",
+              "openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
+              "openspec/changes/stop-and-escalate-floor/tasks.md"
             ],
             "artifactDigests": [
               {
-                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/proposal.md",
+                "path": "openspec/changes/stop-and-escalate-floor/proposal.md",
                 "sha256": "c648df85daf59482ca79c0a5a126d3695f1ca61733ec135fa0f016b741c2c391"
               },
               {
-                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/design.md",
+                "path": "openspec/changes/stop-and-escalate-floor/design.md",
                 "sha256": "9ef98138957f31acba66e0cfdbf7058c875b0f0070392373cbd837411fc38059"
               },
               {
-                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/tasks.md",
-                "sha256": "a42fc430bbe833fc3ff223b7236ec3b1dacd6c4f71b091803eede207ce581225"
-              },
-              {
-                "path": "/Users/robsherman/Documents/Repos/pm/openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
+                "path": "openspec/changes/stop-and-escalate-floor/specs/failure-floor/spec.md",
                 "sha256": "f4d296e83f8e52e1e6f2ecdb8db62177788b6b9dd54ccebb6d7a9a9db647b046"
               }
             ],
-            "reviewer": "opus fresh-context, 2 rounds 2026-11-22 (r1: 1 Critical 3 Important, fixed; r2: 2 Important fixed and verified by orchestrator: rulesBlock matrix scan, 723-byte draft on disk, cap 750); cross-spec read over 0.57.0 members: 1 BLOCK fixed, release holds one spec so no verdict recordable"
+            "reviewer": "re-record: checkbox ticks only in tasks.md (diff verified checkbox-only); original verdict by two fresh-context rounds + cross-spec review, orchestrator-verified fixes"
           }
         },
         "gate2": {
@@ -17433,10 +17429,10 @@
       "gateRounds": {
         "gate1": {
           "fails": 0,
-          "passes": 2,
+          "passes": 3,
           "failStreak": 0,
-          "lastVerdictAt": "2026-11-23T08:05:03.309Z",
-          "lastPassAt": "2026-11-23T08:05:03.309Z"
+          "lastVerdictAt": "2026-11-23T23:52:29.649Z",
+          "lastPassAt": "2026-11-23T23:52:29.649Z"
         },
         "gate2": {
           "fails": 0,
@@ -17612,6 +17608,23 @@
       "whyNow": "Manual /pm:upgrade across 26 repos is the measured cost this removes.",
       "release": "0.60.0",
       "releaseJoinedAt": "2026-11-23T04:23:16.076Z"
+    },
+    {
+      "id": "release-0-57-0-cut",
+      "title": "Cut pm 0.57.0: version bump, CHANGELOG from .changesets, README and one Mintlify pass (stop-and-escalate floor item 9, #262 addenda), release PR, close the GitHub issues, fleet upgrade",
+      "priority": "P1",
+      "status": "planned",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "reconcileNeeded": false,
+      "summary": "Release cut for 0.57.0; inherits the stop-and-escalate-floor Mintlify pass and version bump.",
+      "attributedCommits": [],
+      "createdAt": "2026-11-23T23:52:20.073Z",
+      "number": 1212,
+      "touchedAt": "2026-11-23T23:52:24.539Z",
+      "release": "0.57.0",
+      "releaseJoinedAt": "2026-11-23T23:52:24.535Z"
     }
   ],
   "detourStack": [],
@@ -17622,7 +17635,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2516,
+  "revision": 2519,
   "reviewMode": "standard",
   "releases": [
     {
@@ -18800,7 +18813,7 @@
   ],
   "projectName": "PM Plugin",
   "projectKey": "PM",
-  "nextEpicNumber": 1212,
+  "nextEpicNumber": 1213,
   "mission": {
     "current": {
       "statement": "Give AI-driven projects a project manager: one that survives context compaction, interruptions and pivots, keeps the work transparent and observable, and carries it through completion, release and deployment with proven project-management practice.",
