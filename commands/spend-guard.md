@@ -70,6 +70,8 @@ the ledger come from the **main** working tree, as `spend` reads them.
 
 ## What it does not detect
 
+The always-on floor (gate-procedure item 9, "Stop and escalate at the second failure") covers repeated failures of any role, `certify` included, with the guard off or on; this guard does not.
+
 Repeated failing `certify` runs (a certify run is bound to the index, not to an epic, so there is nothing to
 count against), per-test failures, and review rounds nobody marked: with tracking on a dispatch must begin
 with `pm-spend: epic=<id> role=review phase=review round=<n>`, or its tokens are unattributed and its round is

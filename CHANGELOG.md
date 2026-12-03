@@ -6,6 +6,27 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.57.0] — 2026-12-03
+
+pm stops editing OpenSpec's generated files, and the gate procedure gains an always-on stop after the second failure. Both change
+the managed rules block, so run `/reload-plugins` after updating, then `/pm:upgrade` in each repo. No new verb, flag or
+`state.json` field, so no migration: `schemaVersion` stays 1 and no `MIGRATIONS` entry is keyed to 0.57.0.
+
+### Fixed
+
+* **pm stops editing OpenSpec's generated files; its clause lives in the managed block.** In a repo with `openspec/`, the managed rules block gains an `## OpenSpec addenda` section (about 260 bytes, plus up to three guardrail bullets for `/opsx:onboard`, `/opsx:verify` and `/opsx:bulk-archive`, each only when that generated skill exists; 0 bytes without `openspec/`). It carries the archive-check clause that used to be hand-edited into `.claude/skills/openspec-archive-change/SKILL.md` and `.claude/commands/opsx/archive.md`, which `openspec update` rewrites. Run `write-rules` or `/pm:upgrade` to refresh the block.
+* **The brief and `/pm:upgrade` report two read-only findings.** `OpenSpec addenda RESIDUAL` names a generated file that still holds pm text; `OpenSpec addenda MISSING` says the repo uses OpenSpec but the block has no addenda section. Neither writes anything, and the last line points at `openspec update --dry-run`.
+* **`/pm:upgrade` step 4 now says run `openspec update` first, then `/pm:upgrade`.** The HOLD line in the brief reads "review before running" instead of "hold until archived", and an untracked-files line points at `--dry-run` instead of "copy them aside".
+* **Unchanged.** The engine still never runs `openspec`; no new verb, flag or `state.json` field, so no migration.
+
+### Added
+
+* **An always-on floor: stop and escalate at the second failure.** The gate procedure in the emitted rules block gains a ninth numbered required task item, "Stop and escalate at the second failure". After a first failed fix, one retry is iteration; the second failure of the same kind (same test, reviewer finding or error, any role, `certify` included) is a STOP: stop same-tier retries, hand the evidence to the model the `review` role resolves to (`profile` prints it; default `opus`; the advisor tool where the platform has one) and ask what is wrong. An actor already at that tier asks the user. It is emitted on every platform and in every repo, whatever the spend settings, review mode or autonomy level; no flag, verb or autonomy grant switches it off. A person's go-ahead is noted with `record-decision` (spend tracking on) or `update-epic <id> --notes "floor override: <what/why/who>"` (off). When the floor and a `spend-guard` STOP fire together, escalate once, to the stricter target. At closeout the agent states each stop that fired, or "none". Cost: the `rules:the-gate-procedure` surface grows from 12,537 to 13,285 bytes (+748 bytes, about +187 tokens, bytes/4 estimate) on every session. Run `write-rules` or `/pm:upgrade` to refresh a repo's block.
+* **The spend meter is unchanged and stays optional.** `spend-guard`, `set-spend-guard`, `override-spend-guard` and the `## Spend guard` section are untouched; the floor owns "stop after two", the meter owns counting and ceilings. `commands/spend-guard.md` now says the floor covers repeated failures of any role, which the meter does not count.
+* **Unchanged.** No new verb, hook, flag or `state.json` field, so no migration; the engine computes nothing for the floor.
+
+---
+
 ## [0.56.0] — 2026-11-17
 
 The planning taxonomy: Mission > Initiative > Milestone > Release > Epic. A release now says what it is for, work that

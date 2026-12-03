@@ -1,0 +1,243 @@
+✖ 3.1 every mirror carries item 9 NUMBERED, with each declared claim inside its own body (1.068625ms)
+✖ 3.1 the README gate-procedure paragraph says nine, and no shipped surface still says eight (0.618208ms)
+✖ 3.3 the spend-guard doc says the floor covers repeated failures of any role (0.247625ms)
+✔ 2.2 no MIGRATIONS entry exists for 0.57.0: the floor adds no state field (design D8) (0.124792ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.005041
+
+✖ failing tests:
+
+test at scripts/test/assert/stop-and-escalate-floor.test.mjs:27:1
+✖ 3.1 every mirror carries item 9 NUMBERED, with each declared claim inside its own body (1.068625ms)
+  AssertionError [ERR_ASSERTION]: no numbered item 9. **Stop and escalate at the second failure.** found
+      at itemBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/assert/stop-and-escalate-floor.test.mjs:21:10)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/assert/stop-and-escalate-floor.test.mjs:32:23)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/test/assert/stop-and-escalate-floor.test.mjs:39:1
+✖ 3.1 the README gate-procedure paragraph says nine, and no shipped surface still says eight (0.618208ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /gate procedure of nine numbered, required task items/. Input:
+  
+  '<p align="center">\n' +
+    '  <img src="img/logo.png" alt="Project Manager (PM) — a lightweight harness above OpenSpec & Superpowers" width="900">\n' +
+    '</p>\n' +
+    '\n' +
+    '<p align="center">\n' +
+    '  <a href="https://github.com/cfdude/pm/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/cfdude/pm/ci.yml?branch=main&style=flat-square&label=CI" /></a>\n' +
+    '  <a href="https://github.com/cfdude/pm/actions/workflows/security.yml"><img alt="Security" src="https://img.shields.io/github/actions/workflow/status/cfdude/pm/security.yml?branch=main&style=flat-square&label=security" /></a>\n' +
+    '  <a href="https://github.com/cfdude/pm/blob/main/.claude-plugin/plugin.json"><img alt="version" src="https://img.shields.io/github/package-json/v/cfdude/pm?filename=.claude-plugin%2Fplugin.json&style=flat-square&label=version" /></a>\n' +
+    '  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" /></a>\n' +
+    '</p>\n' +
+    '\n' +
+    '# Project Manager (PM)\n' +
+    '\n' +
+    '**A lightweight harness above [OpenSpec](https://github.com/Fission-AI/OpenSpec) and\n' +
+    '[Superpowers](https://github.com/obra/superpowers) that keeps a Claude Code project on track —\n' +
+    'across detours, context compaction, and however many epics are in flight at once.**\n' +
+    '\n' +
+    'Full documentation lives at [pm-plugin.dev](https://pm-plugin.dev). For AI agents: the site\n' +
+    'publishes [`llms.txt`](https://pm-plugin.dev/llms.txt) (a lightweight, ~7KB index of every doc\n' +
+    'page) and [`llms-full.txt`](https://pm-plugin.dev/llms-full.txt) (the entire site as one\n' +
+    'document, ~200KB — use sparingly, not as a default).\n' +
+    '\n' +
+    'It answers the three questions you lose the moment context gets compacted or an interrupt\n' +
+    'derails the session:\n' +
+    '\n' +
+    '1. What were we working on before the detour?\n' +
+    '2. What work is currently outstanding?\n' +
+    '3. What is the next highest-priority item?\n' +
+    '\n' +
+    'It does this **without becoming a second task tracker**. Stories stay wherever they already\n' +
+    'live — OpenSpec `tasks.md`, a Superpowers plan, an external issue tracker. PM owns only what\n' +
+    'none of those own: cross-epic **priority/ordering**, an explicit **detour stack**, and **epic\n' +
+    'links** — including the reconcile relationship where a detour can invalidate the proposal it\n' +
+    'interrupted.\n' +
+    '\n' +
+    "When an epic has children, PM doubles as a **multi-agent harness**: a parent epic's children\n" +
+    'run as worktree-isolated, unattended agents converging their work back through sequential\n' +
+    'merge — not a metaphor, an actual dispatch-and-converge framework (see `/pm:hierarchy` under\n' +
+    '[Commands](#commands) below).\n' +
+    '\n' +
+    '## Why Use Project Manager (PM)?\n' +
+    '\n' +
+    "Not a benchmark — real numbers pulled straight from this repo's own history, verifiable in\n" +
+    '`git log`:\n' +
+    '\n' +
+    '- Every multi-agent hierarchy dispatch runs **worktree-isolated**, unattended, converging back\n' +
+    '  through sequential merge with **zero data loss** — every conflict seen so far has been\n' +
+    '  mechanical (a shared CHANGELOG header, a usage string), never a real logic collision.\n' +
+    '- **56 releases** shipped end-to-end (spec → build → test → changelog → version bump → release)\n' +
+    '  with the plugin managing its own backlog the entire time.\n' +
+    '- **1,116 tests**, **0 dependencies** — the entire engine is Node built-ins only (Node 22+ — pm\n' +
+    '  supports the oldest Node LTS line that is not end-of-life), ~12,600 lines\n' +
+    '  across a 308-line `scripts/conductor.mjs` entry point and 52 `scripts/lib/*.mjs` modules,\n' +
+    '  nothing to `npm install`. The suite itself is split across 46 files so it runs in parallel.\n' +
+    '- Caught its own bugs mid-flight, live: a stale-cache silent fallback, an archived-child leak in\n' +
+    '  hierarchy planning, a false-positive auto-detour heuristic — each found by using the tool on\n' +
+    '  itself, logged as a `DF-` finding, and fixed in the same session it was discovered.\n' +
+    '\n' +
+    "If you're managing more than one epic at a time, resuming work after a context compaction, or\n" +
+    'running unattended multi-epic batches — this is the layer that remembers what OpenSpec and\n' +
+    "Superpowers can't.\n" +
+    '\n' +
+    '> [!IMPORTANT]\n' +
+    '> **0.14.0** — `/pm:feedback` (file a bug/feature request as a GitHub issue directly from a\n' +
+    '> session), `github-issues` tracker inward sync (pull open issues in as untriaged epics), and a\n' +
+    '> CI workflow gating every PR.\n' +
+    '>\n' +
+    '> **0.13.0** — Worktree-isolated epic-hierarchy dispatch matures: category-based\n' +
+    '> `--preauthorize` shorthand, per-epic review-mode escalation, auto-detected minimal detours\n' +
+    '> from commit shape, dependency-aware top-level queue ordering, and a reconciler that writes\n' +
+    '> its verdict back durably instead of leaving it in the transcript.\n' +
+    '>\n' +
+    '> See [CHANGELOG.md](CHANGELOG.md) for the full history.\n' +
+    '\n' +
+    '## From Industry-Frontier Practice\n' +
+    '\n' +
+    "PM's design choices aren't novel in isolation — they're borrowed, deliberately, from patterns\n" +
+    'that already work at scale elsewhere and adapted to an agentic coding session:\n' +
+    '\n' +
+    "- **Policy-as-code, not policy-as-prose** — `/pm:gate-guard`'s reconcile-owed check is a\n" +
+    '  mechanical `PreToolUse` hook, not a rule an agent might forget to re-read after compaction.\n' +
+    "  Same idea as an admission controller: the guard blocks the write, it doesn't just ask nicely.\n" +
+    '- **Worktree isolation for parallel execution** — epic-hierarchy dispatch runs each child in\n' +
+    '  its own git worktree/branch, merges sequentially, and treats the orchestrator as the sole\n' +
+    "  writer of shared state — the same shape as isolating parallel CI jobs so they can't stomp on\n" +
+    "  each other's output, applied to parallel *agent* execution instead.\n" +
+    '- **An explicit interrupt stack, not implicit memory** — the detour stack (PUSH/POP + a\n' +
+    '  mandatory reconcile gate on resume) is the same discipline as saving and restoring context\n' +
+    `  around a hardware interrupt: the thing that got interrupted doesn't get to just "remember" —\n` +
+    '  it gets re-validated before it resumes.\n' +
+    '- **Instruction layer, never integration layer** — the engine never opens a network\n' +
+    '  connection or calls an external system itself (the one documented exception is the opt-in\n' +
+    "  gate-guard hook). External work — GitHub, Jira, Honcho — is always the interactive agent's\n" +
+    '  job; the engine only shapes the instructions it emits. Same separation of concerns as a\n' +
+    '  scheduler that never touches the resources it schedules.\n' +
+    '\n' +
+    '## What You Can Learn\n' +
+    '\n' +
+    '- **How to make a detour genuinely resumable** — not "remember to come back to this," but a\n' +
+    '  structured stack frame with a reason, a link, and a mandatory reconcile gate that a fresh\n' +
+    '  agent can re-run cold.\n' +
+    '- **How to run multiple epics unattended without a shared-state race** — worktree isolation +\n' +
+    "  sole-writer state transitions, discovered as a real gap during the plugin's own first live\n" +
+    "  dogfood run (see the 0.12.0 changelog entry) and fixed the way you'd want any real bug fixed:\n" +
+    '  in the open, with a design doc, not silently patched over.\n' +
+    '- **How to keep a hard architectural law honest** — "the engine never calls an external\n' +
+    '  system" is enforced by review discipline, not a technical sandbox, and the CLAUDE.md\n' +
+    '  constraints spell out exactly the one documented exception and why.\n' +
+    "- **How to turn a preflight scan into a real safety mechanism** — epic-level autonomy's\n" +
+    '  decision rule (pre-authorized → proceed; no backup path → hard stop; destructive-but-\n' +
+    '  restorable → warn and log; genuine unknown → stop) is designed to be followed by an agent\n' +
+    '  mid-task, not just read once at the start.\n' +
+    '- **How doc drift actually gets caught** — not by discipline alone (that already failed twice\n' +
+    '  this session), but by treating a mismatch between a dispatch table and its own docs as a\n' +
+    '  bug with a filed epic, the same as any other bug.\n' +
+    '\n' +
+    '## Installation\n' +
+    '\n' +
+    'Requirements: Node 22+ — pm supports the oldest Node LTS line that is not end-of-life (already\n' +
+    'present via OpenSpec/Superpowers). No `npm install`, no other dependencies — the engine is\n' +
+    'zero-dependency by hard rule.\n' +
+    '\n' +
+    'This plugin is distributed via the `cfdude-plugins` marketplace:\n' +
+    '\n' +
+    '```bash\n' +
+    '/plugin marketplace add cfdude/cfdude-plugins\n' +
+    '/plugin install pm@cfdude-plugins\n' +
+    '```\n' +
+    '\n' +
+    '### The Perfect Quartet\n' +
+    '\n' +
+    'PM works completely on its own — install it and `/pm:init` gives you cross-epic priority\n' +
+    'ordering, an explicit detour stack, and the reconcile gate, with no other plugin required.\n' +
+    '\n' +
+    'That said, PM was designed to sit **above** three companions, and each one adds something PM\n' +
+    "doesn't do itself:\n" +
+    '\n' +
+    "- **[OpenSpec](https://openspec.dev)** — the `openspec` lane's spec-driven proposal workflow\n" +
+    '  (`proposal.md` / `design.md` / `tasks.md`). PM tracks the epic; OpenSpec owns *what* gets built\n' +
+    '  and its durable spec record.\n' +
+    "- **[Superpowers](https://github.com/obra/superpowers)** — the `superpowers` lane's execution\n" +
+    '  discipline (brainstorming, TDD, subagent-driven development, code review). PM tracks *when*\n' +
+    '  and *in what order*; Superpowers drives *how well* each epic gets built.\n' +
+    '- **[Honcho](https://docs.honcho.dev)** — durable memory that survives outside any single\n' +
+    "  repo. PM's detour stack and reconcile gate are the *live working set* for one project; Honcho\n" +
+    '  is where a PUSH/POP memory line goes so the relationship between projects — and between\n' +
+    '  sessions of the same project — survives a context compaction, a new machine, or a week away.\n' +
+    "  Genuinely useful the moment you're juggling more than one repo PM manages.\n" +
+    '\n' +
+    'Install OpenSpec:\n' +
+    '\n' +
+    '```bash\n' +
+    'npm install -g @fission-ai/openspec   # or: brew install openspec\n' +
+    'cd your-project\n' +
+    'openspec init\n' +
+    '```\n' +
+    '\n' +
+    'Install Superpowers (available on the official Anthropic marketplace):\n' +
+    '\n' +
+    '```bash\n' +
+    '/plugin marketplace add anthropics/claude-plugins-official\n' +
+    '/plugin install superpowers@claude-plugins-official\n' +
+    '```\n' +
+    '\n' +
+    '> [!TIP]\n' +
+    "> **Honcho** is the one companion that's genuinely out of scope for a quick install block here —\n" +
+    "> it's a full memory service, not a Claude Code plugin. Plastic Labs offers both a hosted\n" +
+    '> option and self-hosted deployment; start at **[docs.honcho.dev](https://docs.honcho.dev)** for\n' +
+    '> current setup instructions, or go straight to the source at\n' +
+    '> **[github.com/plastic-labs/honcho](https://github.com/plastic-labs/honcho)**. Not required for\n' +
+    "> PM to work — only recommended once you want a project's detour history to ou"... 155547 more characters
+  
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/assert/stop-and-escalate-floor.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<p align="center">\n  <img src="img/logo.png" alt="Project Manager (PM) — a lightweight harness above OpenSpec & Superpowers" width="900">\n</p>\n\n<p align="center">\n  <a href="https://github.com/cfdude/pm/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/cfdude/pm/ci.yml?branch=main&style=flat-square&label=CI" /></a>\n  <a href="https://github.com/cfdude/pm/actions/workflows/security.yml"><img alt="Security" src="https://img.shields.io/github/actions/workflow/status/cfdude/pm/security.yml?branch=main&style=flat-square&label=security" /></a>\n  <a href="https://github.com/cfdude/pm/blob/main/.claude-plugin/plugin.json"><img alt="version" src="https://img.shields.io/github/package-json/v/cfdude/pm?filename=.claude-plugin%2Fplugin.json&style=flat-square&label=version" /></a>\n  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" /></a>\n</p>\n\n# Project Manager (PM)\n\n**A lightweight harness above [OpenSpec](https://github.com/Fission-AI/OpenSpec) and\n[Superpowers](https://github.com/obra/superpowers) that keeps a Claude Code project on track —\nacross detours, context compaction, and however many epics are in flight at once.**\n\nFull documentation lives at [pm-plugin.dev](https://pm-plugin.dev). For AI agents: the site\npublishes [`llms.txt`](https://pm-plugin.dev/llms.txt) (a lightweight, ~7KB index of every doc\npage) and [`llms-full.txt`](https://pm-plugin.dev/llms-full.txt) (the entire site as one\ndocument, ~200KB — use sparingly, not as a default).\n\nIt answers the three questions you lose the moment context gets compacted or an interrupt\nderails the session:\n\n1. What were we working on before the detour?\n2. What work is currently outstanding?\n3. What is the next highest-priority item?\n\nIt does this **without becoming a second task tracker**. Stories stay wherever they already\nlive — OpenSpec `tasks.md`, a Superpowers plan, an external issue tracker. PM owns only what\nnone of those own: cross-epic **priority/ordering**, an explicit **detour stack**, and **epic\nlinks** — including the reconcile relationship where a detour can invalidate the proposal it\ninterrupted.\n\nWhen an epic has children, PM doubles as a **multi-agent harness**: a parent epic\'s children\nrun as worktree-isolated, unattended agents converging their work back through sequential\nmerge — not a metaphor, an actual dispatch-and-converge framework (see `/pm:hierarchy` under\n[Commands](#commands) below).\n\n## Why Use Project Manager (PM)?\n\nNot a benchmark — real numbers pulled straight from this repo\'s own history, verifiable in\n`git log`:\n\n- Every multi-agent hierarchy dispatch runs **worktree-isolated**, unattended, converging back\n  through sequential merge with **zero data loss** — every conflict seen so far has been\n  mechanical (a shared CHANGELOG header, a usage string), never a real logic collision.\n- **56 releases** shipped end-to-end (spec → build → test → changelog → version bump → release)\n  with the plugin managing its own backlog the entire time.\n- **1,116 tests**, **0 dependencies** — the entire engine is Node built-ins only (Node 22+ — pm\n  supports the oldest Node LTS line that is not end-of-life), ~12,600 lines\n  across a 308-line `scripts/conductor.mjs` entry point and 52 `scripts/lib/*.mjs` modules,\n  nothing to `npm install`. The suite itself is split across 46 files so it runs in parallel.\n- Caught its own bugs mid-flight, live: a stale-cache silent fallback, an archived-child leak in\n  hierarchy planning, a false-positive auto-detour heuristic — each found by using the tool on\n  itself, logged as a `DF-` finding, and fixed in the same session it was discovered.\n\nIf you\'re managing more than one epic at a time, resuming work after a context compaction, or\nrunning unattended multi-epic batches — this is the layer that remembers what OpenSpec and\nSuperpowers can\'t.\n\n> [!IMPORTANT]\n> **0.14.0** — `/pm:feedback` (file a bug/feature request as a GitHub issue directly from a\n> session), `github-issues` tracker inward sync (pull open issues in as untriaged epics), and a\n> CI workflow gating every PR.\n>\n> **0.13.0** — Worktree-isolated epic-hierarchy dispatch matures: category-based\n> `--preauthorize` shorthand, per-epic review-mode escalation, auto-detected minimal detours\n> from commit shape, dependency-aware top-level queue ordering, and a reconciler that writes\n> its verdict back durably instead of leaving it in the transcript.\n>\n> See [CHANGELOG.md](CHANGELOG.md) for the full history.\n\n## From Industry-Frontier Practice\n\nPM\'s design choices aren\'t novel in isolation — they\'re borrowed, deliberately, from patterns\nthat already work at scale elsewhere and adapted to an agentic coding session:\n\n- **Policy-as-code, not policy-as-prose** — `/pm:gate-guard`\'s reconcile-owed check is a\n  mechanical `PreToolUse` hook, not a rule an agent might forget to re-read after compaction.\n  Same idea as an admission controller: the guard blocks the write, it doesn\'t just ask nicely.\n- **Worktree isolation for parallel execution** — epic-hierarchy dispatch runs each child in\n  its own git worktree/branch, merges sequentially, and treats the orchestrator as the sole\n  writer of shared state — the same shape as isolating parallel CI jobs so they can\'t stomp on\n  each other\'s output, applied to parallel *agent* execution instead.\n- **An explicit interrupt stack, not implicit memory** — the detour stack (PUSH/POP + a\n  mandatory reconcile gate on resume) is the same discipline as saving and restoring context\n  around a hardware interrupt: the thing that got interrupted doesn\'t get to just "remember" —\n  it gets re-validated before it resumes.\n- **Instruction layer, never integration layer** — the engine never opens a network\n  connection or calls an external system itself (the one documented exception is the opt-in\n  gate-guard hook). External work — GitHub, Jira, Honcho — is always the interactive agent\'s\n  job; the engine only shapes the instructions it emits. Same separation of concerns as a\n  scheduler that never touches the resources it schedules.\n\n## What You Can Learn\n\n- **How to make a detour genuinely resumable** — not "remember to come back to this," but a\n  structured stack frame with a reason, a link, and a mandatory reconcile gate that a fresh\n  agent can re-run cold.\n- **How to run multiple epics unattended without a shared-state race** — worktree isolation +\n  sole-writer state transitions, discovered as a real gap during the plugin\'s own first live\n  dogfood run (see the 0.12.0 changelog entry) and fixed the way you\'d want any real bug fixed:\n  in the open, with a design doc, not silently patched over.\n- **How to keep a hard architectural law honest** — "the engine never calls an external\n  system" is enforced by review discipline, not a technical sandbox, and the CLAUDE.md\n  constraints spell out exactly the one documented exception and why.\n- **How to turn a preflight scan into a real safety mechanism** — epic-level autonomy\'s\n  decision rule (pre-authorized → proceed; no backup path → hard stop; destructive-but-\n  restorable → warn and log; genuine unknown → stop) is designed to be followed by an agent\n  mid-task, not just read once at the start.\n- **How doc drift actually gets caught** — not by discipline alone (that already failed twice\n  this session), but by treating a mismatch between a dispatch table and its own docs as a\n  bug with a filed epic, the same as any other bug.\n\n## Installation\n\nRequirements: Node 22+ — pm supports the oldest Node LTS line that is not end-of-life (already\npresent via OpenSpec/Superpowers). No `npm install`, no other dependencies — the engine is\nzero-dependency by hard rule.\n\nThis plugin is distributed via the `cfdude-plugins` marketplace:\n\n```bash\n/plugin marketplace add cfdude/cfdude-plugins\n/plugin install pm@cfdude-plugins\n```\n\n### The Perfect Quartet\n\nPM works completely on its own — install it and `/pm:init` gives you cross-epic priority\nordering, an explicit detour stack, and the reconcile gate, with no other plugin required.\n\nThat said, PM was designed to sit **above** three companions, and each one adds something PM\ndoesn\'t do itself:\n\n- **[OpenSpec](https://openspec.dev)** — the `openspec` lane\'s spec-driven proposal workflow\n  (`proposal.md` / `design.md` / `tasks.md`). PM tracks the epic; OpenSpec owns *what* gets built\n  and its durable spec record.\n- **[Superpowers](https://github.com/obra/superpowers)** — the `superpowers` lane\'s execution\n  discipline (brainstorming, TDD, subagent-driven development, code review). PM tracks *when*\n  and *in what order*; Superpowers drives *how well* each epic gets built.\n- **[Honcho](https://docs.honcho.dev)** — durable memory that survives outside any single\n  repo. PM\'s detour stack and reconcile gate are the *live working set* for one project; Honcho\n  is where a PUSH/POP memory line goes so the relationship between projects — and between\n  sessions of the same project — survives a context compaction, a new machine, or a week away.\n  Genuinely useful the moment you\'re juggling more than one repo PM manages.\n\nInstall OpenSpec:\n\n```bash\nnpm install -g @fission-ai/openspec   # or: brew install openspec\ncd your-project\nopenspec init\n```\n\nInstall Superpowers (available on the official Anthropic marketplace):\n\n```bash\n/plugin marketplace add anthropics/claude-plugins-official\n/plugin install superpowers@claude-plugins-official\n```\n\n> [!TIP]\n> **Honcho** is the one companion that\'s genuinely out of scope for a quick install block here —\n> it\'s a full memory service, not a Claude Code plugin. Plastic Labs offers both a hosted\n> option and self-hosted deployment; start at **[docs.honcho.dev](https://docs.honcho.dev)** for\n> current setup instructions, or go straight to the source at\n> **[github.com/plastic-labs/honcho](https://github.com/plastic-labs/honcho)**. Not required for\n> PM to work — only recommended once you want a project\'s detour history to ou'... 155547 more characters,
+    expected: /gate procedure of nine numbered, required task items/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at scripts/test/assert/stop-and-escalate-floor.test.mjs:47:1
+✖ 3.3 the spend-guard doc says the floor covers repeated failures of any role (0.247625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /floor .*covers repeated failures of any role/. Input:
+  
+  `--- description: check whether an epic is stuck in a review loop or past its token ceiling, and who to hand the failure to allowed-tools: bash, read --- a review loop that cannot converge keeps spending tokens until a person notices. spend-guard is the check. it counts an epic's failed review rounds, compares its attributed token spend with a ceiling, and exits 2 while the epic is stuck, printing a stop block that names who to hand the failure to. it dispatches nothing and kills nothing: pm is an instruction layer, and the agent or the user acts on the stop. bash conductor.mjs spend-guard <epicid> [--json] [--no-ingest] no limit is on by default. set one with set-spend-guard (see commands/set-spend-guard.md); until then the guard reports counts and never trips. the gate-round counter itself is always recorded, with or without a limit: every accepted record-gate-review updates epic.gaterounds.gate<n> in the same write as the verdict. ## what it reports | signal | counted from | trips when | |---|---|---| | rounds | the larger of the epic's highest recorded fail streak, and (tracking on) the distinct round values on its attributed phase=review ledger rows since the epic's last recorded pass, minus one | the count, minus the live override baseline, reaches maxfailedrounds | | tokens | the epic's attributed total from the spend ledger (the figure spend reports) | the count in the resolved tokenbasis (total by default, or work, which leaves out cache-read), minus the live override baseline recorded in that same basis, reaches tokenceiling; it warns from warnat percent (default 80) | the report prints each signal's count, limit and the layer each limit came from (epic, lane:<lane> or project), which of the two rounds counts decided, the live overrides, and the escalation target for each signal. --json prints one object: epic, stuck, signals.rounds and signals.tokens (each with state, count, limit, source and baseline; signals.tokens also basis, basissource and, whenever the ledger was read, breakdown: input, cachecreation, cacheread, output, work, total), overrides, escalation, tracking, coverage, notes, and stop when stuck. exit codes. 0: no signal is tripped. 2: a signal is tripped (the stop block is printed first). 1: wrong arguments or an unknown epic, and nothing else. exit 2 is also claude code's hook "block" code, so never wire spend-guard into a hook; the rules block asks the agent to run it before each review or fix dispatch instead. ## the stop a stop means: stop dispatching same-tier retries for the epic, hand the failure evidence (the last failing findings or tests, the verdicts recorded, the diff) to the escalation target and ask "what is wrong and how do we resolve it?", then record the decision with override-spend-guard. epic-level autonomy does not bypass a stop, and no autonomy grant covers continuing past it. the escalation target is the next model above the resolved model of the role tied to the signal (review for rounds, implement for tokens) in the order haiku < sonnet < opus < fable; the user is always also valid. the resolved model counts whatever its source, a built-in default included, and the block names the source. only fable, a model outside that order, or no model at all gives user. ## which tree it reads limits, tallies and overrides come from the state.json of the tree the verb runs in, the file record-gate-review, set-spend-guard and override-spend-guard write there. only the tracking switch and the ledger come from the main working tree, as spend reads them. ## it degrades, and says so - tracking off. the token ceiling is not checked and the rounds signal uses recorded verdicts only. the report says ledger review rounds were not read because tracking is off. no spend or transcript path is opened. - ingest cannot run (another ingest holds ingest.lock, the main tree's head is detached, or --no-ingest). the existing ledger is read, both ledger-fed signals are computed from it and may trip, and the report says the ledger was not refreshed, why, and that counts may be stale. - the ledger cannot be read (an unreadable enabledat, an unreadable main-tree state.json seen from a linked worktree, a failing ledger read). the ledger side and the token signal read not-read with the reason, tracking is unknown where it could not be told (never "off"), the recorded-verdict check still applies, and the exit code is 0 or 2, never 1. - a withdrawn verdict. withdrawing a gate verdict does not un-count the round. when a gate's latest verdict is withdrawn the report says so, and that a withdrawn pass still anchors the ledger side and override liveness. ## what it does not detect repeated failing certify runs (a certify run is bound to the index, not to an epic, so there is nothing to count against), per-test failures, and review rounds nobody marked: with tracking on a dispatch must begin with pm-spend: epic=<id> role=review phase=review round=<n>, or its tokens are unattributed and its round is not seen. the brief's stop line (below) is computed from recorded verdicts alone, because no hook reads the ledger, so it can miss a ledger-only trip; the per-dispatch spend-guard call covers that. ## where else it speaks - record-gate-review still records every verdict, however many have failed. when the accepted verdict leaves the recorded rounds signal tripped, the same invocation prints the stop block on stderr after the success line and exits 0. - the sessionstart and precompact brief carries one stop: spend guard — line for a stuck active epic. - the managed rules block carries a ## spend guard section, only while a limit is configured.`
+  
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/assert/stop-and-escalate-floor.test.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `--- description: check whether an epic is stuck in a review loop or past its token ceiling, and who to hand the failure to allowed-tools: bash, read --- a review loop that cannot converge keeps spending tokens until a person notices. spend-guard is the check. it counts an epic's failed review rounds, compares its attributed token spend with a ceiling, and exits 2 while the epic is stuck, printing a stop block that names who to hand the failure to. it dispatches nothing and kills nothing: pm is an instruction layer, and the agent or the user acts on the stop. bash conductor.mjs spend-guard <epicid> [--json] [--no-ingest] no limit is on by default. set one with set-spend-guard (see commands/set-spend-guard.md); until then the guard reports counts and never trips. the gate-round counter itself is always recorded, with or without a limit: every accepted record-gate-review updates epic.gaterounds.gate<n> in the same write as the verdict. ## what it reports | signal | counted from | trips when | |---|---|---| | rounds | the larger of the epic's highest recorded fail streak, and (tracking on) the distinct round values on its attributed phase=review ledger rows since the epic's last recorded pass, minus one | the count, minus the live override baseline, reaches maxfailedrounds | | tokens | the epic's attributed total from the spend ledger (the figure spend reports) | the count in the resolved tokenbasis (total by default, or work, which leaves out cache-read), minus the live override baseline recorded in that same basis, reaches tokenceiling; it warns from warnat percent (default 80) | the report prints each signal's count, limit and the layer each limit came from (epic, lane:<lane> or project), which of the two rounds counts decided, the live overrides, and the escalation target for each signal. --json prints one object: epic, stuck, signals.rounds and signals.tokens (each with state, count, limit, source and baseline; signals.tokens also basis, basissource and, whenever the ledger was read, breakdown: input, cachecreation, cacheread, output, work, total), overrides, escalation, tracking, coverage, notes, and stop when stuck. exit codes. 0: no signal is tripped. 2: a signal is tripped (the stop block is printed first). 1: wrong arguments or an unknown epic, and nothing else. exit 2 is also claude code's hook "block" code, so never wire spend-guard into a hook; the rules block asks the agent to run it before each review or fix dispatch instead. ## the stop a stop means: stop dispatching same-tier retries for the epic, hand the failure evidence (the last failing findings or tests, the verdicts recorded, the diff) to the escalation target and ask "what is wrong and how do we resolve it?", then record the decision with override-spend-guard. epic-level autonomy does not bypass a stop, and no autonomy grant covers continuing past it. the escalation target is the next model above the resolved model of the role tied to the signal (review for rounds, implement for tokens) in the order haiku < sonnet < opus < fable; the user is always also valid. the resolved model counts whatever its source, a built-in default included, and the block names the source. only fable, a model outside that order, or no model at all gives user. ## which tree it reads limits, tallies and overrides come from the state.json of the tree the verb runs in, the file record-gate-review, set-spend-guard and override-spend-guard write there. only the tracking switch and the ledger come from the main working tree, as spend reads them. ## it degrades, and says so - tracking off. the token ceiling is not checked and the rounds signal uses recorded verdicts only. the report says ledger review rounds were not read because tracking is off. no spend or transcript path is opened. - ingest cannot run (another ingest holds ingest.lock, the main tree's head is detached, or --no-ingest). the existing ledger is read, both ledger-fed signals are computed from it and may trip, and the report says the ledger was not refreshed, why, and that counts may be stale. - the ledger cannot be read (an unreadable enabledat, an unreadable main-tree state.json seen from a linked worktree, a failing ledger read). the ledger side and the token signal read not-read with the reason, tracking is unknown where it could not be told (never "off"), the recorded-verdict check still applies, and the exit code is 0 or 2, never 1. - a withdrawn verdict. withdrawing a gate verdict does not un-count the round. when a gate's latest verdict is withdrawn the report says so, and that a withdrawn pass still anchors the ledger side and override liveness. ## what it does not detect repeated failing certify runs (a certify run is bound to the index, not to an epic, so there is nothing to count against), per-test failures, and review rounds nobody marked: with tracking on a dispatch must begin with pm-spend: epic=<id> role=review phase=review round=<n>, or its tokens are unattributed and its round is not seen. the brief's stop line (below) is computed from recorded verdicts alone, because no hook reads the ledger, so it can miss a ledger-only trip; the per-dispatch spend-guard call covers that. ## where else it speaks - record-gate-review still records every verdict, however many have failed. when the accepted verdict leaves the recorded rounds signal tripped, the same invocation prints the stop block on stderr after the success line and exits 0. - the sessionstart and precompact brief carries one stop: spend guard — line for a stuck active epic. - the managed rules block carries a ## spend guard section, only while a limit is configured.`,
+    expected: /floor .*covers repeated failures of any role/,
+    operator: 'match',
+    diff: 'simple'
+  }
