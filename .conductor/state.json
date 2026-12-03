@@ -17638,10 +17638,12 @@
       "links": [],
       "reconcileNeeded": false,
       "summary": "Release cut for 0.57.0; inherits the stop-and-escalate-floor Mintlify pass and version bump.",
-      "attributedCommits": [],
+      "attributedCommits": [
+        "1740fd7f1250b169fbc1feeee1ded9bb7e6a1037"
+      ],
       "createdAt": "2026-11-23T23:52:20.073Z",
       "number": 1212,
-      "touchedAt": "2026-12-03T21:21:03.291Z",
+      "touchedAt": "2026-12-03T21:32:59.506Z",
       "release": "0.57.0",
       "releaseJoinedAt": "2026-11-23T23:52:24.535Z",
       "startedAt": "2026-12-03T21:21:03.283Z"
@@ -17655,7 +17657,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2533,
+  "revision": 2534,
   "reviewMode": "standard",
   "releases": [
     {
