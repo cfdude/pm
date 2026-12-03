@@ -1960,8 +1960,7 @@
       "reconcileNeeded": false,
       "parent": "multi-platform-agent-support",
       "createdAt": "2026-07-28T19:25:39-07:00",
-      "touchedAt": "2026-11-12T23:45:27.085Z",
-      "release": "0.57.0",
+      "touchedAt": "2026-12-03T21:19:58.291Z",
       "notes": [
         {
           "at": "2026-11-01T18:54:10.951Z",
@@ -2168,8 +2167,7 @@
         }
       ],
       "createdAt": "2026-07-30T12:31:30-07:00",
-      "release": "0.57.0",
-      "touchedAt": "2026-11-12T23:45:28.132Z",
+      "touchedAt": "2026-12-03T21:20:00.324Z",
       "number": 1065,
       "summary": "pm init should detect an existing AGENTS.md or sol.md from a prior agent and read it first."
     },
@@ -2713,8 +2711,7 @@
           "text": "Parked 2026-11-01 at Rob's call: pm only targets Claude Code, nothing is drifting, build sized over 8h plus paid live runs. Trigger to revive: first non-Claude platform build (Hermes). Prefer a Hermes rules-parity eval over this corpus expansion."
         }
       ],
-      "touchedAt": "2026-11-12T23:45:29.184Z",
-      "release": "0.57.0",
+      "touchedAt": "2026-12-03T21:20:02.443Z",
       "startedAt": "2026-11-01T17:36:10.732Z",
       "number": 1069,
       "summary": "The agent-behavior test corpus covers one scenario; extend it to the judgment-dependent surfaces where drift hides."
@@ -2757,8 +2754,7 @@
           "text": "GROOMING 0.41.0 — absorbed parity-propagation-skill. Same trigger (the first real port), same procedural layer in docs/superpowers/specs/2026-07-31-platform-parity-mechanism-design.md. This epic's own stories ARE the propagation skill's content: add the platform to platforms[], fill its column, run the corpus, record what differed. Verified still unbuilt: docs/parity-ledger.json still reads platforms: [\"claude-code\"] and contains zero occurrences of 'exempt'."
         }
       ],
-      "touchedAt": "2026-11-12T23:45:30.229Z",
-      "release": "0.57.0",
+      "touchedAt": "2026-12-03T21:20:05.227Z",
       "number": 1072,
       "summary": "Recurring: on every new platform, rerun the test corpus, reassess parity-ledger exemptions, and compare drift."
     },
@@ -6242,8 +6238,7 @@
         }
       ],
       "createdAt": "2026-09-08T17:55:42-07:00",
-      "release": "0.57.0",
-      "touchedAt": "2026-11-12T23:45:31.293Z",
+      "touchedAt": "2026-12-03T21:20:07.768Z",
       "number": 1091,
       "summary": "A release only reaches a repo when /pm:upgrade runs there; let pm say which repos are behind and print the upgrade steps, without the engine leaving the instruction layer."
     },
@@ -6741,8 +6736,7 @@
         }
       ],
       "createdAt": "2026-09-08T17:55:42-07:00",
-      "touchedAt": "2026-11-12T23:45:32.328Z",
-      "release": "0.57.0",
+      "touchedAt": "2026-12-03T21:20:08.865Z",
       "number": 1093,
       "summary": "Investigate Gemini CLI, Grok Build and generic AGENTS.md consumers hands-on, and decide whether pm's rules block can land there at all."
     },
@@ -10968,7 +10962,7 @@
       "reconcileNeeded": false,
       "attributedCommits": [],
       "createdAt": "2026-09-17T18:18:06.298Z",
-      "touchedAt": "2026-11-12T23:45:33.352Z",
+      "touchedAt": "2026-12-03T21:20:09.945Z",
       "notes": [
         {
           "at": "2026-09-17T18:18:06.783Z",
@@ -10976,7 +10970,6 @@
           "text": "Evidence from 0.45.0 user-text-never-forges-output: the task list named a site list; the apply run found ~20 more; Gate 2 found 5 more; the per-interpolation sweep then found 12 more. What binds a future flag is the completeness assertion (every registry entry has a recipe, unconstructable bound = 0), not the enumeration. See also docs/lessons/a-static-guard-over-dynamic-code-needs-declared-limits.md and docs/lessons/bind-rules-to-functions-not-enumerations.md"
         }
       ],
-      "release": "0.57.0",
       "number": 1145,
       "summary": "Ship a check over every value-taking flag and non-argv input so a new value cannot be added without a hostile-input test."
     },
@@ -14037,8 +14030,7 @@
       "reconcileNeeded": false,
       "attributedCommits": [],
       "createdAt": "2026-10-05T21:51:24.361Z",
-      "touchedAt": "2026-11-12T23:45:34.388Z",
-      "release": "0.57.0",
+      "touchedAt": "2026-12-03T21:20:10.911Z",
       "number": 1182,
       "summary": "Two leftover planning-completeness duties: Orient reads the spec inventory, and the propose/apply boundary governs an autonomy grant."
     },
@@ -14573,7 +14565,7 @@
       "reconcileNeeded": false,
       "attributedCommits": [],
       "createdAt": "2026-10-07T00:23:56.798Z",
-      "touchedAt": "2026-11-23T04:40:20.712Z",
+      "touchedAt": "2026-12-03T21:19:51.590Z",
       "notes": [
         {
           "at": "2026-10-07T00:23:57.541Z",
@@ -14596,7 +14588,6 @@
           "text": "narrow to the new/continue/ff workflows gh-cfdude-pm-262 did not cover"
         }
       ],
-      "release": "0.57.0",
       "startedAt": "2026-11-03T16:45:10.456Z",
       "sessions": [
         {
@@ -17663,7 +17654,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2522,
+  "revision": 2531,
   "reviewMode": "standard",
   "releases": [
     {
@@ -18785,7 +18776,63 @@
       "id": "0.57.0",
       "intent": "Stop-and-escalate floor: an always-on stop after repeated failures, independent of the spend guard.",
       "deferred": [],
-      "size": "minor"
+      "size": "minor",
+      "amendments": [
+        {
+          "op": "unmember",
+          "epic": "openspec-1-14-workflows-evaluation",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:19:51.583Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "hermes-platform-support",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:19:58.281Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "init-detects-foreign-agent-instruction-files",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:00.315Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "edd-corpus-expansion-nondeterministic-surfaces",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:02.428Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "parity-reassessment-per-platform",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:05.221Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "fleet-upgrade-after-release",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:07.761Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "remaining-platform-investigation",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:08.860Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "registry-bound-poison-sweep-practice",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:09.940Z"
+        },
+        {
+          "op": "unmember",
+          "epic": "planning-completeness-orient-and-autonomy-boundary",
+          "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
+          "at": "2026-12-03T21:20:10.905Z"
+        }
+      ]
     },
     {
       "id": "0.58.0",
