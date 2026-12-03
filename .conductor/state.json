@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": null,
+  "active": "release-0-57-0-cut",
   "epics": [
     {
       "id": "pm-fix-link-flag-validation-and-update",
@@ -17632,7 +17632,7 @@
       "id": "release-0-57-0-cut",
       "title": "Cut pm 0.57.0: version bump, CHANGELOG from .changesets, README and one Mintlify pass (stop-and-escalate floor item 9, #262 addenda), release PR, close the GitHub issues, fleet upgrade",
       "priority": "P1",
-      "status": "planned",
+      "status": "active",
       "role": "epic",
       "lane": "claude-code",
       "links": [],
@@ -17641,20 +17641,21 @@
       "attributedCommits": [],
       "createdAt": "2026-11-23T23:52:20.073Z",
       "number": 1212,
-      "touchedAt": "2026-11-23T23:52:24.539Z",
+      "touchedAt": "2026-12-03T21:21:03.291Z",
       "release": "0.57.0",
-      "releaseJoinedAt": "2026-11-23T23:52:24.535Z"
+      "releaseJoinedAt": "2026-11-23T23:52:24.535Z",
+      "startedAt": "2026-12-03T21:21:03.283Z"
     }
   ],
   "detourStack": [],
-  "pmVersion": "0.56.0",
+  "pmVersion": "0.57.0",
   "tracker": {
     "system": "github-issues",
     "repo": "cfdude/pm",
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2531,
+  "revision": 2533,
   "reviewMode": "standard",
   "releases": [
     {
