@@ -4,7 +4,7 @@
 
 import path from "node:path";
 import { escapeControls } from "./constants.mjs";
-import { isInitialized, loadState, saveState } from "./state.mjs";
+import { isInitialized, loadState, saveState, stampedVersionOr } from "./state.mjs";
 import { reportSave, STATE_UNCHANGED } from "./save-report.mjs";
 import { pluginVersion, newestInstalledVersion, cmpVer, changelogBetween, stampVersion } from "./plugin-meta.mjs";
 import { reconcileArchived } from "./epic-progress.mjs";
@@ -250,7 +250,7 @@ export function upgrade() {
   // would leave a repository reading as upgraded forever with a stale block, a stale PROJECT.md and
   // no lock gitignore line (managed-rules-block).
   assertRulesBlockWritable(resolvePlatform({}, state));
-  const stamped = state.pmVersion || "0.0.0";
+  const stamped = stampedVersionOr("0.0.0");
   const { applied } = applyMigrations(state, stamped);
   // EVERY non-refused run, not only the 0.44.0 bump: MIGRATIONS apply only when release > pmVersion,
   // and a keyless may-invalidate link can be written AFTER the stamp (an unreloaded older session, a

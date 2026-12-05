@@ -22,6 +22,7 @@ import { isArchiveBackfilled } from "./disposition.mjs";
 import { assignEpicNumber } from "./epic-number.mjs";
 import { EPIC_ID_FORMAT, STORABLE_EPIC_ID, escapeControls } from "./constants.mjs";
 import { stdinSource } from "./invocation.mjs";
+import { readVersionField } from "./version-field.mjs";
 import {
   StateConflictError, StatePersistError, StateUnreadableError,
   breakStaleLock, breakStaleLockAt, conflictExitCode, defaultState, inspectLock, isStaleLock,
@@ -87,6 +88,32 @@ export function isInitialized() {
  *  that must never be guessed at. `ENOTDIR` is absence too, matching isInitialized(). */
 export function readStateFile() {
   return storeOps().readRecord();
+}
+
+/** The version stamp the record carries, read by the FROZEN reader (version-field.mjs) over the record's TEXT: `{kind:"ok", version}`,
+ *  `{kind:"absent"}` or `{kind:"unreadable"}`. It never goes through `loadState`, so a file the strict reader refuses still yields
+ *  its stamp, and an engine that later tightens `shapeProblem` cannot make an older repo's stamp unreadable. */
+export function readStamp() {
+  const read = storeOps().read(ARTIFACT.RECORD);
+  if (read.kind === "ok") return readVersionField(read.text);
+  return { kind: read.kind === "absent" ? "absent" : "unreadable" };
+}
+
+/** The stamp, or `fallback` when the record carries none or cannot be read. Each caller keeps ITS OWN fallback: the migration gate and the
+ *  brief read absence as 0.0.0, the changelog as "no lower bound", the board as the running plugin's version. */
+export function stampedVersionOr(fallback) {
+  const stamp = readStamp();
+  return stamp.kind === "ok" ? stamp.version : fallback;
+}
+
+/** The stamp of a record the caller already HOLDS as a value, through the same frozen reader: the value is serialised and read as text, so
+ *  the answer is the one a read of the file would give. For a caller that is handed a state and must not reach for the store (the brief
+ *  is a pure function of the record it is given, and a direct caller has no invocation). `fallback` as in `stampedVersionOr`. */
+export function stampOfRecord(record, fallback) {
+  let text;
+  try { text = JSON.stringify(record); } catch { return fallback; }
+  const stamp = readVersionField(text);
+  return stamp.kind === "ok" ? stamp.version : fallback;
 }
 
 export function loadState() {

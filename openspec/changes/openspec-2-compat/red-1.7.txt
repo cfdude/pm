@@ -1,0 +1,13 @@
+RED for task 1.7: scripts/test/sweeps/version-field.test.mjs fails after 1.6 and before the four readers migrate (the sweep lists board.mjs:433, briefing.mjs:156, changelog.mjs:25 and migrations.mjs:253 as unlisted reads of .pmVersion; the five output reads migrations.mjs 273-337 are the allowlist). GREEN: the four readers go through the frozen reader.
+
+3:✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (148.381208ms)
+7:ℹ tests 6
+9:ℹ pass 5
+10:ℹ fail 1
+16:✖ failing tests:
+19:✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (148.381208ms)
+24:  +   'scripts/lib/board.mjs:433  pmVersion: state.pmVersion || pluginVersion(), asOf: new Date().toISOString(), archived: bound,',
+25:  +   'scripts/lib/briefing.mjs:156  const stamped = state.pmVersion || "0.0.0";',
+26:  +   'scripts/lib/changelog.mjs:25  : (isInitialized() ? (loadState().pmVersion || null) : null);',
+27:  +   'scripts/lib/migrations.mjs:253  const stamped = state.pmVersion || "0.0.0";'
+40:    actual: [ 'scripts/lib/board.mjs:433  pmVersion: state.pmVersion || pluginVersion(), asOf: new Date().toISOString(), archived: bound,', 'scripts/lib/briefing.mjs:156  const stamped = state.pmVersion || "0.0.0";', 

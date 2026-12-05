@@ -125,3 +125,55 @@ result: KILLED (exit 1)
   ✖ history-fixtures: 0.4.1 upgrades twice and the second run is diff-empty, then verify-state passes (402.1845ms)
   ✖ history-fixtures: 0.5.0 upgrades twice and the second run is diff-empty, then verify-state passes (384.537041ms)
   ✖ history-fixtures: 0.5.1 upgrades twice and the second run is diff-empty, then verify-state passes (277.0265ms)
+
+## 1.7 the frozen reader gains an import (sweep a)
+file: scripts/lib/version-field.mjs
+mutation: 'const SEMVER_TRIPLE' -> 'import fs from "node:fs";\nconst SEMVER_TRIPLE'
+command: node --test scripts/test/sweeps/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ the frozen reader has no import and no require (1.269791ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ the frozen reader has no import and no require (1.269791ms)
+
+## 1.7 the brief reads state.pmVersion again (sweep b)
+file: scripts/lib/briefing.mjs
+mutation: 'const stamped = stampOfRecord(state, "0.0.0");' -> 'const stamped = state.pmVersion || "0.0.0";'
+command: node --test scripts/test/sweeps/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (60.71875ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (60.71875ms)
+
+## 1.7 the changelog reverts to loadState().pmVersion (refused file no longer yields its stamp)
+file: scripts/lib/changelog.mjs
+mutation: '(isInitialized() ? stampedVersionOr(null) : null)' -> '(isInitialized() ? (loadState().pmVersion || null) : null)'
+command: node --test scripts/test/assert/stamp-readers.test.mjs
+result: KILLED (exit 1)
+  ✖ 1.7 the changelog reads the stamp of a state.json the strict reader refuses, and lists what is newer (1.733083ms)
+  ✖ 1.7 a state.json with no usable stamp makes the changelog list everything, as an absent stamp always did (0.505334ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ 1.7 the changelog reads the stamp of a state.json the strict reader refuses, and lists what is newer (1.733083ms)
+  ✖ 1.7 a state.json with no usable stamp makes the changelog list everything, as an absent stamp always did (0.505334ms)
+
+## 1.7 the migration gate reverts to state.pmVersion
+file: scripts/lib/migrations.mjs
+mutation: 'const stamped = stampedVersionOr("0.0.0");' -> 'const stamped = state.pmVersion || "0.0.0";'
+command: node --test scripts/test/sweeps/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (60.955875ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (60.955875ms)
+
+## 1.7 the board reads state.pmVersion again
+file: scripts/lib/board.mjs
+mutation: 'pmVersion: (stamp => (stamp.kind === "ok" ? stamp.version : pluginVersion()))(readStamp()),' -> 'pmVersion: state.pmVersion || pluginVersion(),'
+command: node --test scripts/test/sweeps/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (61.668291ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (61.668291ms)

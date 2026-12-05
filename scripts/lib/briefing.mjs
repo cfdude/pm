@@ -6,6 +6,7 @@ import { missionBriefLine } from "./mission-record.mjs";
 import { boardsBriefLine } from "./boards-switch.mjs";
 import { resolveEpics, missing, orderQueueWithDependencies, bar, CLAIMED_COMPLETION_NOTE } from "./epic-progress.mjs";
 import { changelogAddedHeadlines, cmpVer, newestInstalledVersion, pluginVersion } from "./plugin-meta.mjs";
+import { stampOfRecord } from "./state.mjs";
 import { getAutonomy } from "./autonomy.mjs";
 import { staleMarker } from "./active-pointer.mjs";
 import { isRenderableLink, deferralHistory, deferralNote, daysSince } from "./links.mjs";
@@ -153,7 +154,7 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     boundedLists.push({ heading, items: boundedItems, boundedCap, fromEnd, more });
   };
 
-  const stamped = state.pmVersion || "0.0.0";
+  const stamped = stampOfRecord(state, "0.0.0");
   const newest = newestInstalledVersion();
   if (newest !== null) {
     if (cmpVer(stamped, newest) < 0) {
