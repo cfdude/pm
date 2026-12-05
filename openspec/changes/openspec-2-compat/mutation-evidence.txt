@@ -1,0 +1,48 @@
+Mutation evidence for openspec-2-compat (R.8). Each entry: a guard added by this change was mutated, the named tests were run, and a
+KILLED result means a test went red. A SURVIVED entry is a finding. Groups 0-1 only so far.
+
+## 1.1 reader throws on a bad file
+file: scripts/lib/version-field.mjs
+mutation: 'try { parsed = JSON.parse(text); } catch { return { kind: "unreadable" }; }' -> 'parsed = JSON.parse(text);'
+command: node --test scripts/test/unit/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ version-field: empty text (0.350208ms)
+  ✖ version-field: whitespace only (0.060666ms)
+  ✖ version-field: truncated JSON (0.04475ms)
+  ℹ fail 3
+  ✖ failing tests:
+  ✖ version-field: empty text (0.350208ms)
+
+## 1.1 reader reads version instead of pmVersion
+file: scripts/lib/version-field.mjs
+mutation: 'const raw = parsed.pmVersion;' -> 'const raw = parsed.version;'
+command: node --test scripts/test/unit/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ version-field: a well-formed stamp (1.07175ms)
+  ✖ version-field: a suffix after the patch is ignored (0.137334ms)
+  ✖ version-field: a build suffix is ignored (0.098959ms)
+  ✖ version-field: multi-digit components (0.082125ms)
+  ✖ version-field: a file the strict reader refuses still yields its stamp (0.125417ms)
+  ℹ fail 5
+
+## 1.1 reader refuses a file shapeProblem refuses (proxy for calling loadState)
+file: scripts/lib/version-field.mjs
+mutation: 'const raw = parsed.pmVersion;' -> 'if (Array.isArray(parsed.epics) === false && "epics" in parsed) return { kind: "unreadable" }; const raw = parsed.pmVersion;'
+command: node --test scripts/test/unit/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ version-field: a file the strict reader refuses still yields its stamp (0.5835ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ version-field: a file the strict reader refuses still yields its stamp (0.5835ms)
+
+## 1.1 suffix kept in the version
+file: scripts/lib/version-field.mjs
+mutation: 'const SEMVER_TRIPLE = /^(\\d+\\.\\d+\\.\\d+)/;' -> 'const SEMVER_TRIPLE = /^(\\d+\\.\\d+\\.\\d+.*)/;'
+command: node --test scripts/test/unit/version-field.test.mjs
+result: KILLED (exit 1)
+  ✖ version-field: a suffix after the patch is ignored (0.508792ms)
+  ✖ version-field: a build suffix is ignored (0.114916ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ version-field: a suffix after the patch is ignored (0.508792ms)
+  ✖ version-field: a build suffix is ignored (0.114916ms)

@@ -8,6 +8,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readJSON } from "./state.mjs";
 import { currentEnv } from "./invocation.mjs";
+import { cmpVer } from "./version-field.mjs";
+
+/** `cmpVer` lives beside the frozen stamp reader; re-exported so its importers are untouched. */
+export { cmpVer };
 
 /** The running plugin's root dir. Env-first so tests can point at a fixture.
  *  NOTE: this file lives at scripts/lib/plugin-meta.mjs, one directory deeper than the
@@ -99,17 +103,6 @@ export function newestInstalledVersion() {
     }
   } catch { /* cache root absent/unreadable → null */ }
   return best;
-}
-
-/** Numeric semver compare: <0 if a<b, 0 if equal, >0 if a>b. */
-export function cmpVer(a, b) {
-  const pa = String(a).split(".").map(n => parseInt(n, 10) || 0);
-  const pb = String(b).split(".").map(n => parseInt(n, 10) || 0);
-  for (let i = 0; i < 3; i++) {
-    const d = (pa[i] || 0) - (pb[i] || 0);
-    if (d) return d;
-  }
-  return 0;
 }
 
 export function stampVersion(state) {
