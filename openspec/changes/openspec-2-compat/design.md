@@ -125,7 +125,9 @@ named in #288 (migration auto-commit must cover both pathspecs) is a one-line ed
 ## Questions the design docs leave open (defaults adopted; owner may override at Gate 1)
 
 Q1 skill name in prose (adopted). Q2 no `update --dry-run` hint (adopted). Q3 no 2.x stamp (adopted). Q4 tag `local:` now (adopted).
-Q5 reader returns only the stamp (adopted). Q6 epoch count measured in task 1.2. Q7 scripted fixtures out (adopted).
+Q5 reader returns only the stamp (adopted). Q6 epoch count measured in task 1.2. MEASURED (task 1.2, 2026-12-05): 72 versions derived from `plugin.json` history (71 at authoring plus 0.57.0, which shipped since), each
+generated from the commit that first carried it; 25 distinct managed blocks (also 25 distinct whole `CLAUDE.md` files), 490,980 bytes content-addressed against
+998,340 bytes for all 72. About half the bytes and a third of the files, so content-addressing stays and the all-72 fallback is not taken. Q7 scripted fixtures out (adopted).
 Q8 no telemetry prefix in agent guidance (adopted). Q9 branch split: NOT resolved in the docs ("Rob decides"); this change keeps all
 three capabilities on `openspec-2.x`. Q10 review dial: the design recommends `thorough` (schema-adjacent refactor and reader);
 the project dial is `standard`; the epic's own `review` value is the orchestrator's call.
