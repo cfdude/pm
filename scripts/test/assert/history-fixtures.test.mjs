@@ -15,6 +15,10 @@ import {
 } from "../fixtures/history-harness.mjs";
 
 const VIRTUAL_ROOT = "/pm-history-test/no-such-directory";
+/** The default-tier budget task 1.6 enforces: this whole file may add at most 2 seconds to every commit (measured in harness-cost.txt,
+ *  where it is about 0.2 s). Taken at module evaluation, after the imports, so it covers every test below. */
+const BUDGET_MS = 2000;
+const STARTED = performance.now();
 const names = fixtureNames();
 const versions = names.filter((n) => /^\d+\.\d+\.\d+$/.test(n));
 const rich = names.filter((n) => n.startsWith("rich-"));
@@ -102,4 +106,9 @@ test("history-fixtures: a golden that differs by one byte is a failure that name
   assert.notEqual(goldenText(state), flipped);
   assert.throws(() => assert.equal(goldenText(state), flipped, `${name}: the migrated state differs from its golden`), /rich-/);
   assert.ok(goldenText(state).includes("pmVersion") === false || goldenText(state).includes(CURRENT_TOKEN), "the stamp is a token, so a release bump moves no golden");
+});
+
+test("history-fixtures: the whole assertion-rung twin stays inside its 2 s default-tier budget", () => {
+  const spent = performance.now() - STARTED;
+  assert.ok(spent < BUDGET_MS, `the twin has spent ${Math.round(spent)} ms, over its ${BUDGET_MS} ms budget; shrink a fixture or move work to the functional tier`);
 });

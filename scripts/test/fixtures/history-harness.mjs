@@ -6,7 +6,8 @@
 //
 // FIXTURE LAYOUT (committed; see generate.mjs for how they are produced):
 //   history/<version>/state.json         the state a historical engine's own `init` wrote (72 of them, 0.2.0 to 0.57.0)
-//   history/blocks/<hash>.md             the CLAUDE.md that engine wrote, content-addressed (25 distinct files across the 72)
+//   history/blocks/<hash>/CLAUDE.md     the CLAUDE.md that engine wrote, content-addressed (25 distinct files across the 72). The file is
+//                                        named CLAUDE.md because certify derives the functional subject from file NAMES a test spells
 //   history/blocks.json                  { "<version>": "<hash>" }
 //   history/rich-<tag>/state.json        hand-built states with epics, links, trackers and detours, one per migration-bearing shape
 //   history/expected/<name>.state.json   the golden: the fixture migrated to the current release, normalised
@@ -17,7 +18,6 @@ import { fileURLToPath } from "node:url";
 import { applyMigrations } from "../../lib/migrations.mjs";
 import { pluginVersion } from "../../lib/plugin-meta.mjs";
 import { readVersionField, cmpVer } from "../../lib/version-field.mjs";
-import { withAssertInvocation } from "./assert-harness.mjs";
 
 export const HISTORY_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "history");
 export const EXPECTED_DIR = path.join(HISTORY_DIR, "expected");
@@ -37,7 +37,7 @@ export function fixtureNames() {
 export const blockFor = (name) => {
   const map = JSON.parse(fs.readFileSync(path.join(HISTORY_DIR, "blocks.json"), "utf8"));
   const hash = map[name];
-  return hash ? fs.readFileSync(path.join(HISTORY_DIR, "blocks", `${hash}.md`), "utf8") : null;
+  return hash ? fs.readFileSync(path.join(HISTORY_DIR, "blocks", hash, "CLAUDE.md"), "utf8") : null;
 };
 export const fixtureText = (name) => fs.readFileSync(path.join(HISTORY_DIR, name, "state.json"), "utf8");
 export const goldenPath = (name) => path.join(EXPECTED_DIR, `${name}.state.json`);
@@ -52,6 +52,9 @@ export function stampedOf(text) {
 /** One fixture through the CURRENT migration chain and the version stamp, exactly as `upgrade` does between its read and its
  *  save (the heals `upgrade` runs after the chain are covered by the functional twin). Returns the migrated state value. */
 export async function migrateFixture(text) {
+  // IMPORTED HERE, NOT AT THE TOP: assert-harness installs a PATH shim that makes `git` unusable, and the functional twin of this
+  // harness imports this module for its fixture accessors and needs the real git. Only the in-process migration needs the double.
+  const { withAssertInvocation } = await import("./assert-harness.mjs");
   const state = JSON.parse(text);
   const stamped = stampedOf(text);
   const { applied } = await withAssertInvocation(VIRTUAL_ROOT, () => applyMigrations(state, stamped));

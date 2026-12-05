@@ -1,0 +1,10 @@
+RED for task 1.6: scripts/test/functional/history-fixtures.test.mjs, first run after 1.5. The functional file imported history-harness.mjs, whose static import of assert-harness.mjs installs the assertion half's PATH shim, so every real `git init` failed (87 of 87). Reproduced here by restoring that static import. GREEN: the harness imports assert-harness only inside migrateFixture.
+
+100:A direct lib call outside `main()` leaves invocation() on the live process context, so gitOps() builds the real gateway. Drive it through the harness, or hand it a fake.
+101:ℹ tests 87
+103:ℹ pass 0
+104:ℹ fail 87
+114:  Error: Command failed: git init -q -b main
+135:  Error: Command failed: git init -q -b main
+156:  Error: Command failed: git init -q -b main
+177:  Error: Command failed: git init -q -b main

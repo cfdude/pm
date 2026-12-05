@@ -84,7 +84,8 @@ async function writeFixtures() {
     fs.writeFileSync(path.join(dir, "state.json"), got.state);
     if (got.claude !== null) {
       const h = hashOf(got.claude);
-      fs.writeFileSync(path.join(OUT, "blocks", `${h}.md`), got.claude);
+      fs.mkdirSync(path.join(OUT, "blocks", h), { recursive: true });
+      fs.writeFileSync(path.join(OUT, "blocks", h, "CLAUDE.md"), got.claude);
       blocks[v.version] = h;
     }
     process.stdout.write(`${v.version} ${v.engine.slice(0, 8)} state=${got.state.length}B claude=${got.claude === null ? "none" : got.claude.length + "B"}\n`);

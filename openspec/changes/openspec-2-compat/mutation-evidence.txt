@@ -103,3 +103,25 @@ result: KILLED (exit 1)
   ℹ fail 1
   ✖ failing tests:
   ✖ history-fixtures: the reader's answer is pinned per fixture, with 0.2.0 as absent (0.57425ms)
+
+## 1.6 default-tier 2 s budget (inflate the twin past 2 s)
+file: scripts/test/fixtures/history-harness.mjs
+mutation: 'const state = JSON.parse(text);' -> 'const state = JSON.parse(text); await new Promise((r) => setTimeout(r, 40));'
+command: node --test scripts/test/assert/history-fixtures.test.mjs
+result: KILLED (exit 1)
+  ✖ history-fixtures: the whole assertion-rung twin stays inside its 2 s default-tier budget (0.125833ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ history-fixtures: the whole assertion-rung twin stays inside its 2 s default-tier budget (0.125833ms)
+
+## 1.6 the functional run does not check idempotence (second upgrade rewrites a file)
+file: scripts/lib/migrations.mjs
+mutation: '  stampVersion(state);\n  const saved = saveState(state);' -> '  stampVersion(state); state.upgradeCounter = (state.upgradeCounter || 0) + 1;\n  const saved = saveState(state);'
+command: node --test scripts/test/functional/history-fixtures.test.mjs
+result: KILLED (exit 1)
+  ✖ history-fixtures: 0.2.0 upgrades twice and the second run is diff-empty, then verify-state passes (588.598208ms)
+  ✖ history-fixtures: 0.3.0 upgrades twice and the second run is diff-empty, then verify-state passes (817.851958ms)
+  ✖ history-fixtures: 0.4.0 upgrades twice and the second run is diff-empty, then verify-state passes (459.628125ms)
+  ✖ history-fixtures: 0.4.1 upgrades twice and the second run is diff-empty, then verify-state passes (402.1845ms)
+  ✖ history-fixtures: 0.5.0 upgrades twice and the second run is diff-empty, then verify-state passes (384.537041ms)
+  ✖ history-fixtures: 0.5.1 upgrades twice and the second run is diff-empty, then verify-state passes (277.0265ms)
