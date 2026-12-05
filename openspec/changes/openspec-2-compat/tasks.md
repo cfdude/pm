@@ -19,9 +19,9 @@
 
 ## 0. Before any code
 
-- [ ] 0.1 **Re-read the source.** The epic has no `externalId`: re-read `plan.md` and `design-0.58.0.md` in
+- [x] 0.1 **Re-read the source.** The epic has no `externalId`: re-read `plan.md` and `design-0.58.0.md` in
       `docs/superpowers/plans/2026-11-17-openspec-2-upgrade/`, this change's proposal and design, and `openspec/specs/failure-floor/spec.md`.
-- [ ] 0.2 **Verify the 2.x claims on a real 2.1.0 change** (the Phase 0 trial never did): install 2.1.0 to a throwaway prefix
+- [x] 0.2 **Verify the 2.x claims on a real 2.1.0 change** (the Phase 0 trial never did): install 2.1.0 to a throwaway prefix
       (never the global CLI, never `openspec init` in this repo), create a change with tasks, specs and deltas, and record
       `status --json`, `list --json`, `validate --strict` shapes and exit codes; confirm pm's delta-heading parser
       (`spec-sync.mjs`) and checkbox counter (`epic-progress.mjs`) read it, including a multi-line task (the 2.0.0 fix); confirm the
@@ -30,32 +30,32 @@
       from `validate`. Save as `verification-2x.txt`. Anything 0.2 does not confirm is marked UNVERIFIED in 3.1 (the `invoke` field) and 6.2 (the Node floor) rather than
       asserted. A claim not confirmed is dropped from the build list, and a parser that
       does not read a 2.1.0 change becomes a task here before group 3.
-- [ ] 0.3 **Gate 1** over proposal, design, the five spec files and this file (review per the epic's `review` value; the design
+- [x] 0.3 **Gate 1** over proposal, design, the five spec files and this file (review per the epic's `review` value; the design
       recommends `thorough`). Fix Critical and Important, re-run `openspec validate openspec-2-compat --strict`, then record.
-- [ ] 0.4 **Cross-spec review** (see R.5) before group 1 starts.
+- [x] 0.4 **Cross-spec review** (see R.5) before group 1 starts.
 
 ## 1. Frozen reader and history harness (spec: history-fixtures)
 
-- [ ] 1.1 RED then GREEN (UNIT): `version-field.mjs` table: ok, suffix ignored, absent (no key, non-string, no semver, `{"version":1}`),
+- [x] 1.1 RED then GREEN (UNIT): `version-field.mjs` table: ok, suffix ignored, absent (no key, non-string, no semver, `{"version":1}`),
       unreadable (empty, truncated, array, `null`), file `shapeProblem` refuses still yields the stamp. Move `cmpVer` beside it, re-exported by
       `plugin-meta.mjs`. Save `red-1.1.txt`.
-- [ ] 1.2 Measure the distinct managed-block epochs across the 72 versions (design Q6) and record the count in `design.md`; fall back
+- [x] 1.2 Measure the distinct managed-block epochs across the 72 versions (design Q6) and record the count in `design.md`; fall back
       to all 72 `CLAUDE.md` files only if the count makes content-addressing pointless.
-- [ ] 1.3 RED then GREEN (UNIT/assert): extract `applyMigrations(state, stamped)` from `upgrade`; idempotence test; existing
+- [x] 1.3 RED then GREEN (UNIT/assert): extract `applyMigrations(state, stamped)` from `upgrade`; idempotence test; existing
       upgrade and migration tests pass unchanged. Save `red-1.3.txt`.
-- [ ] 1.4 Write `scripts/test/fixtures/history/generate.mjs` (Node built-ins, hand-run, never in a default run; flags: default = write fixtures, `--update-golden` = rewrite
+- [x] 1.4 Write `scripts/test/fixtures/history/generate.mjs` (Node built-ins, hand-run, never in a default run; flags: default = write fixtures, `--update-golden` = rewrite
       goldens only, the single golden-regeneration mechanism for this change), generate the 72
       fixtures and goldens, hand-build about 15 rich fixtures (one per migration-bearing version), commit them.
-- [ ] 1.5 RED then GREEN (assert rung): migration twin and reader-table test over every fixture; mutate one golden byte and see
+- [x] 1.5 RED then GREEN (assert rung): migration twin and reader-table test over every fixture; mutate one golden byte and see
       it fail (R.8). Save `red-1.5.txt`.
-- [ ] 1.6 RED then GREEN (FUNCTIONAL, same id as 1.5's twin): real `upgrade` twice plus `verify-state` per fixture in a hermetic temp repo;
+- [x] 1.6 RED then GREEN (FUNCTIONAL, same id as 1.5's twin): real `upgrade` twice plus `verify-state` per fixture in a hermetic temp repo;
       second run diff-empty. Record `/usr/bin/time -l` for both tiers in `harness-cost.txt`; fail the task if the default tier adds more than 2 s (a budget measured here, so spec and design cite "measured in task 1.2/1.6" rather than a number
       asserted before the run; the same 2 s is what the R.8 timing mutation inflates).
-- [ ] 1.7 Migrate the four readers (`migrations.mjs:234`, `briefing.mjs:156`, `changelog.mjs:25`, `board.mjs:433`) to the frozen reader; add the two sweeps
+- [x] 1.7 Migrate the four readers (`migrations.mjs:234`, `briefing.mjs:156`, `changelog.mjs:25`, `board.mjs:433`) to the frozen reader; add the two sweeps
       (reader has no imports; no `.pmVersion` read outside the module, the writer and the allowlist). The ALLOWLIST is named, file and line, not "the allowlist": the writer
       `plugin-meta.mjs:117`, and the post-stamp OUTPUT reads `migrations.mjs:260,262,268,279,324` (they read the stamp `upgrade` just wrote, from the in-memory state, for
       message text). Any other `.pmVersion` read fails the sweep. RED `red-1.7.txt`.
-- [ ] 1.8 Add the fixture-regeneration step to the `release-checklist` skill (`.claude/skills/release-checklist/SKILL.md`).
+- [x] 1.8 Add the fixture-regeneration step to the `release-checklist` skill (`.claude/skills/release-checklist/SKILL.md`).
 
 ## 2. Path resolver (spec: pm-paths-resolver)
 
