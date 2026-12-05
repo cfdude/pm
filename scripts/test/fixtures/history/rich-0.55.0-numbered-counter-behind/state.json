@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.55.0",
+  "platform": "claude-code",
+  "detourStack": [],
+  "nextEpicNumber": 1001,
+  "epics": [
+    {
+      "id": "k1",
+      "title": "Epic k1",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1005
+    },
+    {
+      "id": "k2",
+      "title": "Epic k2",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1002
+    },
+    {
+      "id": "k3",
+      "title": "Epic k3",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    }
+  ]
+}

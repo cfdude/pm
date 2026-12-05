@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "active": "paused-one",
+  "pmVersion": "0.43.0",
+  "platform": "claude-code",
+  "detourStack": [
+    {
+      "epic": "paused-one",
+      "detour": "fix-it",
+      "reconcileOnResume": true
+    }
+  ],
+  "epics": [
+    {
+      "id": "paused-one",
+      "title": "Epic paused-one",
+      "priority": "P2",
+      "status": "paused",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [
+        {
+          "type": "may-invalidate",
+          "epic": "fix-it"
+        },
+        {
+          "type": "may-invalidate",
+          "epic": "ghost"
+        },
+        {
+          "type": "may-invalidate",
+          "epic": "fix-it",
+          "reconciled": true
+        }
+      ],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "reconcileNeeded": true
+    },
+    {
+      "id": "fix-it",
+      "title": "Epic fix-it",
+      "priority": "P2",
+      "status": "active",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    }
+  ]
+}

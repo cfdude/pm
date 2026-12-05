@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "revision": 12,
+  "active": null,
+  "pmVersion": "0.56.0",
+  "platform": "claude-code",
+  "detourStack": [],
+  "nextEpicNumber": 1003,
+  "projectKey": "PM",
+  "projectName": "demo",
+  "reviewMode": "standard",
+  "executionProfile": {
+    "review": "standard",
+    "verbosity": "quiet"
+  },
+  "spendTracking": {
+    "enabled": true
+  },
+  "spendGuard": {
+    "rounds": 3
+  },
+  "syncIgnore": [],
+  "releasePlan": {
+    "next": "0.57.0"
+  },
+  "releases": [
+    {
+      "id": "0.57.0",
+      "status": "planned",
+      "members": [
+        "e1"
+      ]
+    }
+  ],
+  "epics": [
+    {
+      "id": "e1",
+      "title": "Epic e1",
+      "priority": "P1",
+      "status": "active",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1000
+    },
+    {
+      "id": "e2",
+      "title": "Epic e2",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1001,
+      "completedAt": "2026-08-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-08-01T12:00:00.000Z",
+        "reason": "shipped"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-08-01T12:00:00.000Z",
+        "deferrals": [],
+        "declined": []
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Epic e3",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [
+        {
+          "type": "relates-to",
+          "epic": "e1",
+          "reason": "same area"
+        },
+        {
+          "type": "may-invalidate",
+          "epic": "e1",
+          "reconcileOnResume": true
+        }
+      ],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1002,
+      "reconcileNeeded": true
+    }
+  ]
+}

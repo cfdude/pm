@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "active": "a",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "a",
+      "title": "A",
+      "priority": "P1",
+      "status": "active",
+      "links": [
+        "depends-on:b",
+        "relates-to:b:because of the schema",
+        "garbage",
+        ""
+      ],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "b",
+      "title": "B",
+      "priority": "P2",
+      "status": "queued",
+      "links": [
+        {
+          "type": "relates-to",
+          "epic": "a"
+        },
+        {
+          "type": "bad"
+        },
+        7
+      ],
+      "createdAt": "2026-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "priority": "P3",
+      "status": "queued",
+      "lane": "decision",
+      "links": "not-an-array",
+      "createdAt": "2026-03-01T12:00:00.000Z"
+    }
+  ]
+}

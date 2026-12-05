@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.53.0",
+  "platform": "claude-code",
+  "detourStack": [],
+  "tracker": {
+    "system": "github-issues",
+    "direction": "inward"
+  },
+  "projectKey": "PM",
+  "epics": [
+    {
+      "id": "gh-1",
+      "title": "Epic gh-1",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-02-01T12:00:00.000Z",
+      "externalId": "12",
+      "externalUrl": "https://github.com/o/r/issues/12"
+    },
+    {
+      "id": "gh-2",
+      "title": "Epic gh-2",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-03-01T12:00:00.000Z",
+      "externalId": "12",
+      "externalUrl": "https://github.com/o/r/issues/99"
+    },
+    {
+      "id": "plain-a",
+      "title": "Epic plain-a",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "plain-b",
+      "title": "Epic plain-b",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "done-one",
+      "title": "Epic done-one",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-07-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-07-01T12:00:00.000Z",
+        "reason": "ok"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "<current>",
+  "platform": "claude-code",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "old",
+      "title": "Epic old",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "unknown",
+        "recordedAt": "<migration-time>",
+        "recordedBy": "migration"
+      },
+      "number": 1000
+    },
+    {
+      "id": "older",
+      "title": "Epic older",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "unknown",
+        "recordedAt": "<migration-time>",
+        "recordedBy": "migration"
+      },
+      "number": 1001
+    }
+  ],
+  "nextEpicNumber": 1002
+}

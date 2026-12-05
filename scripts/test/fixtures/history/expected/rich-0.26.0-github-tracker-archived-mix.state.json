@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "<current>",
+  "platform": "claude-code",
+  "detourStack": [],
+  "tracker": {
+    "system": "github-issues",
+    "repo": "o/r",
+    "direction": "inward"
+  },
+  "secondaryTrackers": [
+    {
+      "system": "jira",
+      "project": "PM",
+      "direction": "inward"
+    },
+    {
+      "system": "linear",
+      "direction": "outward"
+    }
+  ],
+  "epics": [
+    {
+      "id": "passed",
+      "title": "Epic passed",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-04-01T12:00:00.000Z",
+      "gateReview": {
+        "gate2": {
+          "verdict": "pass",
+          "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-04-01T12:00:00.000Z",
+        "recordedBy": "migration"
+      },
+      "number": 1002
+    },
+    {
+      "id": "noreview",
+      "title": "Epic noreview",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-04-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "unknown",
+        "recordedAt": "2026-04-01T12:00:00.000Z",
+        "recordedBy": "migration"
+      },
+      "number": 1001
+    },
+    {
+      "id": "kept",
+      "title": "Epic kept",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-04-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "abandoned",
+        "recordedAt": "2026-05-01T12:00:00.000Z",
+        "reason": "an agent's judgment outranks a stamp"
+      },
+      "number": 1000
+    }
+  ],
+  "nextEpicNumber": 1003
+}

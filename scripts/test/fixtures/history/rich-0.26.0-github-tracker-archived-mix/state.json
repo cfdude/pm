@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.26.0",
+  "platform": "claude-code",
+  "detourStack": [],
+  "tracker": {
+    "system": "github-issues",
+    "repo": "o/r"
+  },
+  "secondaryTrackers": [
+    {
+      "system": "jira",
+      "project": "PM"
+    },
+    {
+      "system": "linear",
+      "direction": "outward"
+    }
+  ],
+  "epics": [
+    {
+      "id": "passed",
+      "title": "Epic passed",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-04-01T12:00:00.000Z",
+      "gateReview": {
+        "gate2": {
+          "verdict": "pass",
+          "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "id": "noreview",
+      "title": "Epic noreview",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-04-01T12:00:00.000Z"
+    },
+    {
+      "id": "kept",
+      "title": "Epic kept",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-04-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "abandoned",
+        "recordedAt": "2026-05-01T12:00:00.000Z",
+        "reason": "an agent's judgment outranks a stamp"
+      }
+    }
+  ]
+}

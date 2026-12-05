@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "active": null,
+  "epics": [],
+  "detourStack": [],
+  "revision": 4,
+  "archiveBackfilledAt": "2026-12-05T18:36:58.435Z",
+  "pmVersion": "0.27.0",
+  "platform": "claude-code"
+}

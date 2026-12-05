@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.26.0",
+  "platform": "codex",
+  "detourStack": [],
+  "tracker": {
+    "system": "jira",
+    "project": "PM"
+  },
+  "epics": [
+    {
+      "id": "j1",
+      "title": "Epic j1",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "externalId": "PM-7",
+      "externalUrl": "https://example.test/PM-7"
+    }
+  ]
+}
