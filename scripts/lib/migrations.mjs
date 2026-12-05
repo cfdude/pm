@@ -23,6 +23,7 @@ import { recoverCreatedAtDates } from "./created-at.mjs";
 import { die } from "./command-exit.mjs";
 import { boardsAnnouncement, optInLines } from "./opt-ins.mjs";
 import { errStream, outStream } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 // MIGRATIONS — APPEND-ONLY, each keyed by the release that introduced the change.
 // NEVER remove or reorder a shipped entry: a repo many versions behind replays every
@@ -328,7 +329,7 @@ export function upgrade() {
   // wherever git cannot answer, like the COMMIT block below.
   for (const u of untrackInstruction()) errStream().write(u + "\n");
   const rewritten = differsFromHead(
-    [".conductor/state.json", rulesFile, "PROJECT.md", ".conductor/render-stamp.json", ".gitignore"]);
+    [repoRel("state.json"), rulesFile, "PROJECT.md", repoRel("render-stamp.json"), ".gitignore"]);
   if (rewritten.length) {
     errStream().write(
       `conductor: \u26a0 COMMIT THIS UPGRADE — it rewrote ${rewritten.length} tracked ` +

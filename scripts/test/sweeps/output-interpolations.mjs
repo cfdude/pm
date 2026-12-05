@@ -163,7 +163,11 @@ export const ESCAPER_HOMES = {
   // interpolations swept where they sit. Trusted only inside asCode()/orNoRemedy() and only as the real import.
   gateRemedy: "scripts/lib/archive-gate.mjs", obligationRemedy: "scripts/lib/archive-gate.mjs",
   dispositionInvocation: "scripts/lib/archive-gate.mjs", deliveredArchiveInvocation: "scripts/lib/archive-gate.mjs",
+  // A RESOLVER (openspec-2-compat 2.5): returns the record directory's name joined to its argument and reads nothing else, so a whole
+  // call whose arguments are string literals prints only engine text. Trusted only as the real import from pm-paths.mjs. See resolverCall().
+  repoRel: "scripts/lib/pm-paths.mjs",
 };
+const RESOLVERS = new Set(["repoRel"]);
 const WRAPPERS = new Set(["asCode", "orNoRemedy"]);
 const BUILDERS = new Set(["gateRemedy", "obligationRemedy", "dispositionInvocation", "deliveredArchiveInvocation"]);
 /** Calls whose ARGUMENT text is escaped as a whole, so every value interpolated inside it is too. */
@@ -209,7 +213,7 @@ export function trustedEscapers(rel, src) {
 }
 /** Local names bound to one of `reals`. */
 const localNames = (names, reals) => [...names].filter(([, real]) => reals.has(real)).map(([local]) => local);
-const ESCAPER_REALS = new Set(Object.keys(ESCAPER_HOMES).filter(n => !WRAPPERS.has(n) && !BUILDERS.has(n)));
+const ESCAPER_REALS = new Set(Object.keys(ESCAPER_HOMES).filter(n => !WRAPPERS.has(n) && !BUILDERS.has(n) && !RESOLVERS.has(n)));
 
 /** An escaped call: a whole call to a trusted escaper, or to asCode()/orNoRemedy() around a built remedy. */
 function escapedCall(expr, names) {
@@ -249,6 +253,12 @@ function builtRemedy(expr, names) {
   if (ops.length < 2) return false;
   const stringy = ops.some(o => { const t = lex(o).contexts[0].tokens; return t.length === 1 && isStringy(t[0]); });
   return stringy && ops.every(o => { const t = lex(o).contexts[0].tokens; return (t.length === 1 && isLiteral(t[0])) || escapedCall(o.trim(), names); });
+}
+/** A whole call to a trusted RESOLVER whose arguments are all string literals (or none): `repoRel("state.json")`, `repoRel()`. Every value it
+ *  can print is engine text. A non-literal argument (`repoRel(held.session)`) is not literal, and neither is a local that shadows the import. */
+function resolverCall(expr, names) {
+  const m = /^([\w$]+)\(\s*((?:"[^"\\]*"|'[^'\\]*')?)\s*\)$/.exec(expr);
+  return !!m && names.has(m[1]) && RESOLVERS.has(names.get(m[1]));
 }
 function wholeCallTo(expr, names) {
   const m = /^([\w$]+)\(/.exec(expr);
@@ -354,6 +364,17 @@ export function literalConstant(rel, name, read, seen = new Set()) {
   }
   return false;
 }
+/** The local names `rel` binds to a trusted resolver, from the file's own imports (cached per file text). */
+const RESOLVER_CACHE = new Map();
+function resolverLocalsOf(rel, read) {
+  let src;
+  try { src = read(rel); } catch { return []; }
+  const hit = RESOLVER_CACHE.get(rel);
+  if (hit && hit.src === src) return hit.names;
+  const names = localNames(trustedEscapers(rel, src), RESOLVERS);
+  RESOLVER_CACHE.set(rel, { src, names });
+  return names;
+}
 function literalValue(rel, rhs, read, seen) {
   const toks = lex(rhs).contexts[0].tokens;
   if (!toks.length) return false;
@@ -363,6 +384,8 @@ function literalValue(rel, rhs, read, seen) {
     if (t.kind === "template") { if (t.tpl.hasInterp) return false; continue; }
     if (t.kind === "punct" && ["[", "]", "{", "}", "(", ")", ",", ":", "+", "-", "..."].includes(t.text)) continue;
     if (t.kind === "ident" && ["true", "false", "null", "undefined"].includes(t.text)) continue;
+    // A call to the trusted RESOLVER (`repoRel("state.json")`): its parentheses and string arguments pass below, a non-literal argument fails there.
+    if (t.kind === "ident" && next && next.kind === "punct" && next.text === "(" && resolverLocalsOf(rel, read).includes(t.text)) continue;
     if (t.kind === "ident" && next && next.kind === "punct" && next.text === ":" && prev && ["{", ","].includes(prev.text)) continue;   // an object key
     if (t.kind === "ident" && t.text === "Object" && next && next.text === "." && toks[k + 2] && toks[k + 2].text === "freeze") { k += 2; continue; }
     if (t.kind === "ident" && t.text === "new" && next && next.kind === "ident" && next.text === "Set") { k += 1; continue; }
@@ -381,7 +404,7 @@ function mappedEscape(e, names) {
 function literalOnly(expr, names) {
   let e = expr.trim();
   while (/^\(.*\)$/.test(e) && balancedParens(e.slice(1, -1))) e = e.slice(1, -1).trim();
-  if (escapedCall(e, names) || mappedEscape(e, names)) return true;
+  if (escapedCall(e, names) || mappedEscape(e, names) || resolverCall(e, names)) return true;
   if (/^`[\s\S]*`$/.test(e) && lex(e).contexts[0].tokens.length === 1) return true;   // a template: structure
   const and = splitTop(e, "&&");
   if (and) return literalOnly(and[1], names);                // `cond && <safe>` prints the safe half or a falsy literal

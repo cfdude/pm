@@ -31,6 +31,7 @@ import { requirePlatformFlag } from "./add-epic.mjs";
 import { checkedPositionals } from "./argv-surface.mjs";
 import { saveHookHeal } from "./hook-write.mjs";
 import { die } from "./command-exit.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** Ensure the conductor's GENERATED artifacts are git-ignored.
  *
@@ -46,37 +47,37 @@ import { die } from "./command-exit.mjs";
  *  EXPORTED so the untrack instruction reads the SAME list the ignore file is written from: a
  *  second copy would drift the first time an entry is added to one of them. */
 export const ENGINE_IGNORED = Object.freeze([
-  ".conductor/detours.log",
-  ".conductor/write-conflicts.log",
+  repoRel("detours.log"),
+  repoRel("write-conflicts.log"),
   // Its ROTATION (store.rotate(), rotateWriteConflictsLog). No `*.log` rule matches `.log.prev`,
   // so without this line it was an untracked file on every machine, the maintainer's included.
-  ".conductor/write-conflicts.log.prev",
+  repoRel("write-conflicts.log.prev"),
   // The Honcho outbox (`honcho-memory`, and every PUSH/POP line). Machine-local and append-only, so a
   // tracked copy conflicts on every merge. It was never listed: it stayed untracked only where a
   // GLOBAL `*.log` rule happened to cover it (the maintainer's ~/.gitignore_global does), and was a
   // permanently untracked file everywhere else — #106 again. A repo that already tracks it is now told
   // to untrack it (`untrackInstruction`), the same as for brief.txt.
-  ".conductor/honcho-memories.log",
+  repoRel("honcho-memories.log"),
   // The brief the SessionStart `brief` and PreCompact `snapshot` hooks rewrite (briefPath). It was
   // never here, so 14 of 24 pm-managed repos had COMMITTED it and every snapshot churned a tracked
   // file (0.50.0 Gate 2). Derived from state.json, which stays tracked, so nothing is lost. A repo
   // that already tracks it is told how to untrack it (untrackInstruction below) — an ignore line
   // alone does nothing for a file already in the index.
-  ".conductor/brief.txt",
+  repoRel("brief.txt"),
   // The contention latch is engine-written too (write-conflicts.mjs). Left out, every
   // pm-managed repo grows a permanently untracked file the moment writes contend — #106
   // exactly, in the release that fixes #106's sibling. upgrade() re-runs this
   // (migrations.mjs:71), so repos initialized before the latch existed pick it up.
-  ".conductor/write-conflicts.latch",
+  repoRel("write-conflicts.latch"),
   // The commit-nudge HEAD watermark (commit-watch.mjs). Engine-written on every Bash tool
   // call and per-checkout by nature — a worktree has its own HEAD — so tracking it would be
   // a merge conflict per commit as well as #106's untracked-file complaint.
-  ".conductor/commit-watch.json",
+  repoRel("commit-watch.json"),
   // commit-nudge-reads-the-whole-move: the observation record that replaces the watermark above
   // (commit-watch.mjs). A GLOB: its O_EXCL lock and the temp file of its rename start with its
   // name, and a hook killed mid-write leaves either behind. The exact commit-watch.json line
   // stays — 0.44.0 engines still write that file, and this function never removes a line.
-  ".conductor/commit-observe.json*",
+  repoRel("commit-observe.json*"),
   // #84's repo-level quiescence marker (claims.mjs). Per-checkout and per-session by nature —
   // it says "THIS session is mid-operation in THIS working tree" — so committing it would
   // publish one machine's transient state to everybody, on top of #106's untracked-file
@@ -87,22 +88,22 @@ export const ENGINE_IGNORED = Object.freeze([
   // in the same directory (claims.mjs), and the temp name starts with the marker's own name.
   // An existing exact `.conductor/session-claim.json` line is left in place — it is harmless, and
   // this function never removes a line it manages.
-  ".conductor/session-claim.json*",
+  repoRel("session-claim.json*"),
   // The state.json lock and its break file (state.mjs, design D4). Per-checkout and live only
   // for the duration of one save, so a stray one must never show up as an untracked file.
-  ".conductor/state.json.lock*",
+  repoRel("state.json.lock*"),
   // The save's temp file (state.mjs). Removed on every failure the process survives; a save
   // killed by a signal between its write and its rename still leaves one behind.
-  ".conductor/state.json.tmp*",
+  repoRel("state.json.tmp*"),
   // #111's activity segments. The whole DIRECTORY, not a glob of segment names: the names are
   // timestamped, so a per-file entry would need one line per segment forever. Same #106 rule —
   // engine-written, per-checkout, and useless to anyone but this working tree.
-  ".conductor/activity/",
+  repoRel("activity/"),
   // #106 + token-spend-tracking-per-epic: the spend ledger (rows, cursor, markers, timeline, lock).
   // Derived from Claude Code's own transcripts, machine-local and large, so it must never be
   // committed. The directory, not a file list, for the activity log's reason: it is written in the
   // MAIN working tree and its contents are the engine's to name.
-  ".conductor/spend/",
+  repoRel("spend/"),
 ]);
 
 /** Append every ENGINE_IGNORED entry the repository's .gitignore lacks. Never removes a line. */
@@ -329,12 +330,12 @@ export function headSubject() {
  *  excluded: it's user-authored content, not purely engine-generated output, so a commit
  *  touching it could still be a real detour. */
 const CONDUCTOR_OWN_FILES = new Set([
-  ".conductor/state.json", "PROJECT.md", ".conductor/render-stamp.json",
+  repoRel("state.json"), "PROJECT.md", repoRel("render-stamp.json"),
   // Belt-and-braces: ensureGitignore() ignores the watermark, so it cannot normally appear in a
   // diff. It can in a repo that force-added it before the ignore existed, and a bookkeeping-only
   // commit must not stop looking like bookkeeping because an engine-written cache rode along.
-  ".conductor/commit-watch.json",
-  ".conductor/commit-observe.json",
+  repoRel("commit-watch.json"),
+  repoRel("commit-observe.json"),
 ]);
 
 /** Does this file list consist ENTIRELY of pm's own generated output?
@@ -619,7 +620,7 @@ export function isAttributionBookkeeping(files) {
   if (!Array.isArray(files) || files.length === 0) return false;
   const archived = files.map(f => ARCHIVED_CHANGE_PATH.exec(f)).filter(Boolean);
   return files.every((f) => {
-    if (f === "PROJECT.md" || f.startsWith(".conductor/")) return true;
+    if (f === "PROJECT.md" || f.startsWith(repoRel())) return true;
     const a = ARCHIVED_CHANGE_PATH.exec(f);
     if (a) return files.includes(`openspec/changes/${a[1]}/${a[2]}`);
     const live = LIVE_CHANGE_PATH.exec(f);
