@@ -241,3 +241,72 @@ result: KILLED (exit 1)
   ℹ fail 3
   ✖ failing tests:
   ✖ pm-paths: the layout is frozen and its legacy list is empty (1.424208ms)
+
+## 2.3 sweep (a) stops reporting stale allowlist rows
+file: scripts/test/sweeps/pm-paths.test.mjs
+mutation: 'if (files[a.file] !== undefined && seen.get(a.file) !== a.count) findings.push(`STALE allowlist row (${seen.get(a.file)} of ${a.count}) ${a.file}: ${a.why}`);
+  }
+  return findings;
+}
+
+/** The text' -> 'if (false) findings.push("x");
+  }
+  return findings;
+}
+
+/** The text'
+command: node --test scripts/test/sweeps/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.3a the sweep DISCRIMINATES: a spelling in code is found, a comment is not, an allowlisted file is counted exactly (0.521458ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ 2.3a the sweep DISCRIMINATES: a spelling in code is found, a comment is not, an allowlisted file is counted exactly (0.521458ms)
+
+## 2.3 sweep (a) exempts every file instead of only pm-paths.mjs
+file: scripts/test/sweeps/pm-paths.test.mjs
+mutation: 'if (rel === HOME) continue;
+    code.split' -> 'if (true) continue;
+    code.split'
+command: node --test scripts/test/sweeps/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.3a no engine module spells .conductor in code except pm-paths.mjs and the named allowlist (54.426875ms)
+  ✖ 2.3a the sweep DISCRIMINATES: a spelling in code is found, a comment is not, an allowlisted file is counted exactly (0.153083ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ 2.3a no engine module spells .conductor in code except pm-paths.mjs and the named allowlist (54.426875ms)
+  ✖ 2.3a the sweep DISCRIMINATES: a spelling in code is found, a comment is not, an allowlisted file is counted exactly (0.153083ms)
+
+## 2.3 sweep (b) stops flagging a conductorDir argument
+file: scripts/test/sweeps/pm-paths.test.mjs
+mutation: '|| /\bconductorDir\(/.test(args)' -> '|| false'
+command: node --test scripts/test/sweeps/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.3b no path.join call outside pm-paths.mjs builds a record path (47.948084ms)
+  ✖ 2.3b the sweep DISCRIMINATES: the literal argument, a conductorDir argument and a multi-line call are found; an unrelated join is not (0.1745ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ 2.3b no path.join call outside pm-paths.mjs builds a record path (47.948084ms)
+  ✖ 2.3b the sweep DISCRIMINATES: the literal argument, a conductorDir argument and a multi-line call are found; an unrelated join is not (0.1745ms)
+
+## 2.3 sweep (b) stops flagging the .conductor literal
+file: scripts/test/sweeps/pm-paths.test.mjs
+mutation: '/["'`]\.conductor["'`]/.test(args) ||' -> 'false ||'
+command: node --test scripts/test/sweeps/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.3b no path.join call outside pm-paths.mjs builds a record path (46.549708ms)
+  ✖ 2.3b the sweep DISCRIMINATES: the literal argument, a conductorDir argument and a multi-line call are found; an unrelated join is not (0.131041ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ 2.3b no path.join call outside pm-paths.mjs builds a record path (46.549708ms)
+  ✖ 2.3b the sweep DISCRIMINATES: the literal argument, a conductorDir argument and a multi-line call are found; an unrelated join is not (0.131041ms)
+
+## 2.3 the engine gains a second spelling in an unlisted file
+file: scripts/lib/git.mjs
+mutation: 'import fs from "node:fs";' -> 'const SECOND_SPELLING = ".conductor/x";
+import fs from "node:fs";'
+command: node --test scripts/test/sweeps/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.3a no engine module spells .conductor in code except pm-paths.mjs and the named allowlist (60.467333ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ 2.3a no engine module spells .conductor in code except pm-paths.mjs and the named allowlist (60.467333ms)

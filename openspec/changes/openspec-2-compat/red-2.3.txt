@@ -1,0 +1,92 @@
+RED for task 2.3: scripts/test/sweeps/pm-paths.test.mjs with BOTH allowlists emptied fails after 2.2 against the unrefactored engine, naming each file and line that still spells .conductor or builds a record path with path.join. GREEN: the two allowlists hold exactly those files, so the suite is green on this commit; each site task of 2.4-2.7 deletes its rows. (Run from a temporary copy with the two lists set to [].)
+
+✖ 2.3a no engine module spells .conductor in code except pm-paths.mjs and the named allowlist (67.082417ms)
+✔ 2.3a the sweep DISCRIMINATES: a spelling in code is found, a comment is not, an allowlisted file is counted exactly (0.248458ms)
+✖ 2.3b no path.join call outside pm-paths.mjs builds a record path (51.915708ms)
+✔ 2.3b the sweep DISCRIMINATES: the literal argument, a conductorDir argument and a multi-line call are found; an unrelated join is not (0.187458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.889458
+
+✖ failing tests:
+
+test at scripts/test/sweeps/pm-paths-red.tmp.test.mjs:96:1
+✖ 2.3a no engine module spells .conductor in code except pm-paths.mjs and the named allowlist (67.082417ms)
+  AssertionError [ERR_ASSERTION]: a second spelling of the record directory: route it through scripts/lib/pm-paths.mjs (recordFile, recordDir, repoRel), or remove the stale allowlist row
+  + actual - expected
+  
+  + [
+  +   'scripts/lib/activity-log.mjs:48  return path.join(activityRoot(), ".conductor", "activity");',
+  +   'scripts/lib/activity-report.mjs:241  const L = ["ACTIVITY — what this conductor actually did, from .conductor/activity/.", ""];',
+  +   'scripts/lib/activity-report.mjs:245  L.push("Whether the activity log is on is UNKNOWN: .conductor/state.json cannot be read.");',
+  +   'scripts/lib/briefing.mjs:246  L.push(`⚠ ${skipped} state writes skipped on conflict — a writer may be wedged (.conductor/write-conflicts.log)`);',
+  +   'scripts/lib/commit-watch.mjs:56  export const commitObservePath = (root = engineRoot()) => path.join(root, ".conductor", COMMIT_OBSERVE_FILE);',
+  +   'scripts/lib/constants.mjs:1904  if (!fs.existsSync(path.join(here, ".conductor"))) return null;',
+  +   'scripts/lib/created-at.mjs:36  const STATE_PATHSPEC = ".conductor/state.json";',
+  +   'scripts/lib/created-at.mjs:190  "those ids into .conductor/state.json. Re-run after fetching more history.\\n");',
+  +   'scripts/lib/dev-log.mjs:70  ? " — composition entries are captured by `spend`\'s ingest into .conductor/spend/devlog.jsonl (counts only, never text)."',
+  +   'scripts/lib/gate-guard.mjs:117  const RECORD_PATH = /(^|\\/)\\.conductor(\\*|\\/(state\\.json\\*?|\\*))?\\/?$/;',
+  +   'scripts/lib/migrations.mjs:331  [".conductor/state.json", rulesFile, "PROJECT.md", ".conductor/render-stamp.json", ".gitignore"]);',
+  +   'scripts/lib/overhead.mjs:211  conditional: true, note: "written to .conductor/brief.txt on PreCompact; not injected into the context",',
+  +   'scripts/lib/purge-logs.mjs:37  return path.join(currentEnv().CLAUDE_PROJECT_DIR || currentCwd(), ".conductor");',
+  +   'scripts/lib/refusal.mjs:88  ".conductor/state.json is fixed. No briefing follows, because the " +',
+  +   'scripts/lib/render.mjs:78  md.push("> `.conductor/state.json` (ordering, detours, links) + OpenSpec `tasks.md` (stories).");',
+  +   'scripts/lib/rules.mjs:600  "   are WRITES to `.conductor/state.json`, not sentences. Applying a communication preference",',
+  +   'scripts/lib/rules.mjs:674  "2. For each item, check `.conductor/state.json` for an epic whose `externalUrl` matches that",',
+  +   'scripts/lib/rules.mjs:832  `     then run \\`${pmCmd(platform, "detour")} --minimal "<what>"\\` so it is recorded in \\`.conductor/detours.log\\`.`,',
+  +   'scripts/lib/rules.mjs:838  "     NEVER hand-edit `.conductor/state.json` to push or pop a frame. The verb IS the",',
+  +   'scripts/lib/rules.mjs:845  "2. **State of record is `.conductor/state.json`.** After any change to epics, status,",',
+  +   'scripts/lib/rules.mjs:868  "   `.conductor/honcho-memories.log`; paste it into your Honcho tool call. `pop-detour` prints",',
+  +   'scripts/lib/rules.mjs:924  "An epic\'s `autonomy` block (`.conductor/state.json`) can grant it broad execution trust —",',
+  +   'scripts/lib/rules.mjs:1030  "mode this guards against is silent: hand-editing `.conductor/state.json` to flip a story\'s",',
+  +   'scripts/lib/rules.mjs:1076  "non-authoritative echo, `.conductor/state.json` stays the sole source of truth. If the",',
+  +   'scripts/lib/save-report.mjs:45  export const STATE_UNCHANGED = "nothing was written to .conductor/state.json";',
+  +   'scripts/lib/spend-tracking.mjs:52  off: "conductor: WARNING — spend tracking is now off, but its timeline entry could not be written (.conductor/spend/timeline.jsonl). " +',
+  +   'scripts/lib/spend-tracking.mjs:54  "Check that .conductor/spend/ is writable, then run set-spend-tracking on and off again.\\n",',
+  +   'scripts/lib/spend-tracking.mjs:55  on: "conductor: WARNING — spend tracking is now on, but its timeline entry could not be written (.conductor/spend/timeline.jsonl). " +',
+  +   'scripts/lib/spend-tracking.mjs:56  "Orchestrator spend before the next set-active may read as before-timeline. Check that .conductor/spend/ is writable.\\n",',
+  +   'scripts/lib/spend-tracking.mjs:119  ? " — the ledger is built by `spend` from Claude Code\'s own transcripts (git-ignored under .conductor/spend/)."',
+  +   'scripts/lib/spend-tree.mjs:25  export const spendDir = (mainRoot) => path.join(mainRoot, ".conductor", "spend");',
+  +   'scripts/lib/state.mjs:123  throw new StateUnreadableError(store.resolve("state.json") || ".conductor/state.json", read.reason);',
+  +   'scripts/lib/store.mjs:162  export const STATE_DISPLAY_PATH = ".conductor/state.json";',
+  +   'scripts/lib/store.mjs:1006  if (disk.kind === "unreadable") throw new StateUnreadableError(`<memory>.conductor/${ARTIFACT.RECORD}`, disk.reason);',
+  +   'scripts/lib/subcommands.mjs:49  ".conductor/detours.log",',
+  +   'scripts/lib/subcommands.mjs:50  ".conductor/write-conflicts.log",',
+  +   'scripts/lib/subcommands.mjs:53  ".conductor/write-conflicts.log.prev",',
+  +   'scripts/lib/subcommands.mjs:59  ".conductor/honcho-memories.log",',
+  +   'scripts/lib/subcommands.mjs:65  ".conductor/brief.txt",',
+  +   'scripts/lib/subcommands.mjs:70  ".conductor/write-conflicts.latch",',
+  +   'scripts/lib/subcommands.mjs:74  ".conductor/commit-watch.json",',
+  +   'scripts/lib/subcommands.mjs:79  ".conductor/commit-observe.json*",',
+  +   'scripts/lib/subcommands.mjs:90  ".conductor/session-claim.json*",',
+  +   'scripts/lib/subcommands.mjs:93  ".conductor/state.json.lock*",',
+  +   'scripts/lib/subcommands.mjs:96  ".conductor/state.json.tmp*",',
+  +   'scripts/lib/subcommands.mjs:100  ".conductor/activity/",',
+  +   'scripts/lib/subcommands.mjs:105  ".conductor/spend/",',
+  +   'scripts/lib/subcommands.mjs:176  errStream().write("conductor: already initialized (.conductor/state.json exists)\\n");',
+  +   'scripts/lib/subcommands.mjs:181  errStream().write("conductor: created .conductor/state.json\\n");',
+  +   'scripts/lib/subcommands.mjs:332  ".conductor/state.json", "PROJECT.md", ".conductor/render-stamp.json",',
+  +   'scripts/lib/subcommands.mjs:336  ".conductor/commit-watch.json",',
+  +   'scripts/lib/subcommands.mjs:337  ".conductor/commit-observe.json",',
+  +   'scripts/lib/subcommands.mjs:622  if (f === "PROJECT.md" || f.startsWith(".conductor/")) return true;',
+  +   'scripts/lib/subcommands.mjs:694  "`.conductor/` files, `PROJECT.md` and/or a change moved under `openspec/changes/archive/`) and needs no attribution." +',
+  +   'scripts/lib/subcommands.mjs:914  "epic) looks like a MINIMAL detour, so it was auto-logged to `.conductor/detours.log` " +',
+  +   'scripts/lib/subcommands.mjs:1266  : "conductor: NOT logged — this tree is detached, so nothing was written to .conductor/detours.log\\n");',
+  +   'scripts/lib/subcommands.mjs:1316  if (!appendMinimalRetraction(row, reason)) die("conductor: this tree is detached, so no retraction was written to .conductor/detours.log\\n");',
+  +   'scripts/lib/subcommands.mjs:1319  "kept in .conductor/detours.log, hidden from PROJECT.md\\n");',
+  +   'scripts/lib/subcommands.mjs:1357  ? `commit ${label} has no AUTO-DETOUR or DETOUR-COMMIT row to retract (it has no row in .conductor/detours.log)`',
+  +   "scripts/lib/subcommands.mjs:1358  : `'${escapeControls(sha)}' resolves to no commit and matches no row in .conductor/detours.log`);",
+  +   'scripts/lib/subcommands.mjs:1373  die("conductor: this tree is detached, so no retraction was written to .conductor/detours.log\\n");',
+  +   'scripts/lib/subcommands.mjs:1382  "kept in .conductor/detours.log, hidden from PROJECT.md\\n" +',
+  +   'scripts/lib/update-epic.mjs:1240  `${escapeControls(missing.join(", "))} ${missing.length === 1 ? "is" : "are"} NOT in .conductor/state.json ` +',
+  +   'scripts/lib/update-epic.mjs:1260  ".conductor/state.json holds no withdrawal record for them afterwards. Do not treat " +',
+  +   'scripts/lib/update-epic.mjs:1273  ".conductor/state.json still holds the verdict, or holds no withdrawal record for it, " +',
+  +   'scripts/lib/verb-effects.mjs:90  init: { effect: "mutates", epicWriting: true, writes: ".conductor/state.json, .gitignore, CLAUDE.md, PROJECT.md" },',
+  +   'scripts/lib/verb-effects.mjs:91  render: { effect: "mutates", writes: "PROJECT.md, .conductor/render-stamp.json (both skipped when the content would be identical)" },',
+  +   `scripts/lib/verb-effects.mjs:92  snapshot: { effect: "mutates", hook: true, writes: ".conductor/brief.txt, plus render()'s writes" },`,
+  +   `scripts/lib/verb-effects.mjs:100  "commit-nudge": { effect: "mutates", hook: true, detachedNoOp: true, writes: ".conductor/commit-observe.json (reflog anchor + reported set, under its .lock), .conductor/
