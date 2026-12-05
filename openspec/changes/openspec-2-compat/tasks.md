@@ -59,26 +59,26 @@
 
 ## 2. Path resolver (spec: pm-paths-resolver)
 
-- [ ] 2.1 **CHARACTERIZATION capture.** Capture goldens from the CURRENT engine before touching any site: the rendered rules block for every platform and opt-in
+- [x] 2.1 **CHARACTERIZATION capture.** Capture goldens from the CURRENT engine before touching any site: the rendered rules block for every platform and opt-in
       combination, the refusal and warning strings pinned by existing tests, the `ENGINE_IGNORED` list, and `upgrade` on a current repo
       (diff-empty). Commit them with the harness from group 1. These are the PATH-BEARING goldens group 2 must keep byte-equal; groups 3 and 5 re-baseline them (3.7, 5.5).
-- [ ] 2.2 RED then GREEN (UNIT): `pm-paths.mjs` with every export pinned; `constants.mjs` wrappers for the six names; per-call root test.
+- [x] 2.2 RED then GREEN (UNIT): `pm-paths.mjs` with every export pinned; `constants.mjs` wrappers for the six names; per-call root test.
       Save `red-2.2.txt`.
-- [ ] 2.3 RED then GREEN (sweep, `scripts/test/sweeps/`): the two sweeps that guard group 2 are written BEFORE any site moves. (a) No `scripts/lib/*.mjs` or `scripts/conductor.mjs` other than
+- [x] 2.3 RED then GREEN (sweep, `scripts/test/sweeps/`): the two sweeps that guard group 2 are written BEFORE any site moves. (a) No `scripts/lib/*.mjs` or `scripts/conductor.mjs` other than
       `pm-paths.mjs` contains `.conductor` outside a comment, allowlisting the migration chain and fixtures; (b) no `path.join(` call includes a `".conductor"` argument outside
       `pm-paths.mjs`. Both start with EVERY current offending file on a per-file allowlist so the suite is green on each commit; each site task below removes its file
       from that allowlist in the same commit, and the allowlist holds only the migration chain after 2.7. RED is `red-2.3.txt`: the sweeps run against the
       unrefactored engine with an empty allowlist and fail naming the files and lines.
-- [ ] 2.4 Kind A (9 filesystem paths): route each to `recordFile`/`recordDir`, one commit per site with its twin, removing that file from 2.3's allowlist. Include the inline names in
+- [x] 2.4 Kind A (9 filesystem paths): route each to `recordFile`/`recordDir`, one commit per site with its twin, removing that file from 2.3's allowlist. Include the inline names in
       `store.mjs` `pathOf` (latch, honcho log, session claim). GREEN: the `path.join` sweep (2.3b) passes with an empty allowlist after the last site.
-- [ ] 2.5 **CHARACTERIZATION.** Kind B (about 14 pathspecs, ignore lines, regexes): `repoRel(...)`; `ENGINE_IGNORED` becomes a function of the layout;
+- [x] 2.5 **CHARACTERIZATION.** Kind B (about 14 pathspecs, ignore lines, regexes): `repoRel(...)`; `ENGINE_IGNORED` becomes a function of the layout;
       `gate-guard.mjs` regex from `recordPathRegex()`. The gate-guard adversarial tests pass unchanged. Guard: the 2.1 goldens (already green); no `red-2.5.txt`.
-- [ ] 2.6 **CHARACTERIZATION.** Kind C and D (about 70 message and `verb-effects` strings): interpolate `repoRel(...)`. Output bytes identical against 2.1's goldens. No `red-2.6.txt`.
-- [ ] 2.7 **CHARACTERIZATION.** Kind E (10 rules-text lines in `rules.mjs`): interpolate. The rendered block is byte-identical to 2.1's golden; `upgrade` on a current repo writes no diff.
+- [x] 2.6 **CHARACTERIZATION.** Kind C and D (about 70 message and `verb-effects` strings): interpolate `repoRel(...)`. Output bytes identical against 2.1's goldens. No `red-2.6.txt`.
+- [x] 2.7 **CHARACTERIZATION.** Kind E (10 rules-text lines in `rules.mjs`): interpolate. The rendered block is byte-identical to 2.1's golden; `upgrade` on a current repo writes no diff.
       No `red-2.7.txt`.
-- [ ] 2.8 Tag machine-local `ARTIFACT` entries `local: true` (logs, brief, session claim, `spend/`, `commit-observe.json`, activity segments) with no effect;
+- [x] 2.8 Tag machine-local `ARTIFACT` entries `local: true` (logs, brief, session claim, `spend/`, `commit-observe.json`, activity segments) with no effect;
       a test pins that the tag changes nothing (path, write and git-ignore treatment). RED `red-2.8.txt`.
-- [ ] 2.9 **Checkbox-counter parity (found by 0.2, `verification-2x.txt`).** OpenSpec 2.1.0 counts `+`, `1.` and `1)` bullets and `[~]` and `[]` boxes as tasks;
+- [x] 2.9 **Checkbox-counter parity (found by 0.2, `verification-2x.txt`).** OpenSpec 2.1.0 counts `+`, `1.` and `1)` bullets and `[~]` and `[]` boxes as tasks;
       pm's `epic-progress.mjs` counts only `-`/`*` bullets with `[ xX]` (on an 8-task probe file OpenSpec counted 8 and pm 4). Decide at task start, from the 0.2 record: either match
       OpenSpec's counter (RED then GREEN, UNIT, one table of bullet and box shapes) or state the difference in README and `commands/status.md` and pin it with a test. pm's own tasks.md uses only `- [ ]`
       and is unaffected. Save `red-2.9.txt` if code changes.
