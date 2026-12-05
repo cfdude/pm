@@ -1,0 +1,13 @@
+.conductor/detours.log
+.conductor/write-conflicts.log
+.conductor/write-conflicts.log.prev
+.conductor/honcho-memories.log
+.conductor/brief.txt
+.conductor/write-conflicts.latch
+.conductor/commit-watch.json
+.conductor/commit-observe.json*
+.conductor/session-claim.json*
+.conductor/state.json.lock*
+.conductor/state.json.tmp*
+.conductor/activity/
+.conductor/spend/

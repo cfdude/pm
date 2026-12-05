@@ -1,0 +1,171 @@
+{
+  "uninitialized": [
+    {
+      "step": "verify-state",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: not initialized (.conductor/state.json missing) — run /pm:init\n"
+    },
+    {
+      "step": "render",
+      "status": 0,
+      "stdout": "conductor: rules block (CLAUDE.md): none found\nconductor: SessionStart brief: <N> bytes (~<N> tokens), under the 16384-byte cap\n",
+      "stderr": "conductor: rendered <root>/PROJECT.md\n"
+    },
+    {
+      "step": "verify-worktrees",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: run /pm:init first\n"
+    },
+    {
+      "step": "activity",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: run /pm:init first\n"
+    },
+    {
+      "step": "spend",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: run /pm:init first\n"
+    },
+    {
+      "step": "purge-logs",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: run /pm:init first\n"
+    },
+    {
+      "step": "log-detour a fix",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: run /pm:init first\n"
+    }
+  ],
+  "initialized": [
+    {
+      "step": "init",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: created .conductor/state.json\nconductor: created CLAUDE.md with rules block (platform: claude-code)\nconductor: rendered <root>/PROJECT.md\nconductor: initialized. Triage with `update-epic <id> --priority <P0-P3> --status <status>` and `set-active <id>`, then /pm:status.\n"
+    },
+    {
+      "step": "init",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: already initialized (.conductor/state.json exists)\nconductor: refreshed rules block in CLAUDE.md (platform: claude-code)\nconductor: PROJECT.md unchanged (skipped rewrite)\nconductor: initialized. Triage with `update-epic <id> --priority <P0-P3> --status <status>` and `set-active <id>`, then /pm:status.\n"
+    },
+    {
+      "step": "verify-state",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: state.json matches the last render — no hand-edit detected.\n"
+    },
+    {
+      "step": "verify-worktrees",
+      "status": 0,
+      "stdout": "{\"orphaned\":[]}\n",
+      "stderr": ""
+    },
+    {
+      "step": "set-spend-tracking on",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: refreshed rules block in CLAUDE.md (platform: claude-code)\nconductor: \"## Spend tracking\" is now carried by the managed block in CLAUDE.md — a session or agent that loaded it earlier does not have it; run `rules` to print the block.\nconductor: spend tracking on — the ledger is built by `spend` from Claude Code's own transcripts (git-ignored under .conductor/spend/).\n"
+    },
+    {
+      "step": "set-spend-tracking off",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: refreshed rules block in CLAUDE.md (platform: claude-code)\nconductor: spend tracking off — nothing further is read. What was already recorded is kept.\n"
+    },
+    {
+      "step": "activity",
+      "status": 0,
+      "stdout": "ACTIVITY — what this conductor actually did, from .conductor/activity/.\n\nThe activity log is OFF for this repo (the default).\nTurn it on with `set-activity-log on`. It records nothing retroactively —\nanything before that moment is answerable only by forensics, which is the gap it closes.\n\nNo events recorded (and none will be while it is off). Log directory: <root>/.conductor/activity\n",
+      "stderr": ""
+    },
+    {
+      "step": "spend",
+      "status": 0,
+      "stdout": "spend — tokens by epic · tracking OFF\ningest: tracking is off: no transcript was read; totals are as of the last ingest\nno epic has attributed spend in this window\n\nunattributed: 0 tokens in 0 messages  (tracking-off 0 · unmarked-subagent 0 · invalid-marker 0 · unknown-epic 0 · no-active-epic 0 · before-timeline 0)\ncoverage: n/a (no spend in this window) of 0 tokens attributed to an epic\ncost: not computed — tokens are the measure. Claude Code's own cost figures are notional under subscription auth.\n",
+      "stderr": ""
+    },
+    {
+      "step": "retract-detour abcdef1 --reason wrong",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: retract-detour refused — 'abcdef1' resolves to no commit and matches no row in .conductor/detours.log\n"
+    },
+    {
+      "step": "log-detour a fix",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: rendered <root>/PROJECT.md\nconductor: logged minimal detour\n"
+    }
+  ],
+  "state-hand-edited": [
+    {
+      "step": "init",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: created .conductor/state.json\nconductor: created CLAUDE.md with rules block (platform: claude-code)\nconductor: rendered <root>/PROJECT.md\nconductor: initialized. Triage with `update-epic <id> --priority <P0-P3> --status <status>` and `set-active <id>`, then /pm:status.\n"
+    },
+    {
+      "step": "@edit-state"
+    },
+    {
+      "step": "verify-state",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: state.json was modified AFTER the engine last wrote it (its last render or save, as recorded on .conductor/render-stamp.json) at the same revision — this looks like an undetected hand-edit (CLAUDE.md forbids hand-editing state.json/PROJECT.md; the state of record must go through the engine's subcommands). Run `/pm:status` to re-render, review the diff, and reconcile before trusting PROJECT.md again.\n"
+    }
+  ],
+  "render-stamp-missing": [
+    {
+      "step": "init",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: created .conductor/state.json\nconductor: created CLAUDE.md with rules block (platform: claude-code)\nconductor: rendered <root>/PROJECT.md\nconductor: initialized. Triage with `update-epic <id> --priority <P0-P3> --status <status>` and `set-active <id>`, then /pm:status.\n"
+    },
+    {
+      "step": "@remove-render-stamp"
+    },
+    {
+      "step": "verify-state",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: no render stamp found (.conductor/render-stamp.json) — state.json has never been rendered, so an accidental hand-edit can't be ruled out. Run `/pm:status` to render and establish a baseline.\n"
+    }
+  ],
+  "state-corrupt": [
+    {
+      "step": "init",
+      "status": 0,
+      "stdout": "",
+      "stderr": "conductor: created .conductor/state.json\nconductor: created CLAUDE.md with rules block (platform: claude-code)\nconductor: rendered <root>/PROJECT.md\nconductor: initialized. Triage with `update-epic <id> --priority <P0-P3> --status <status>` and `set-active <id>`, then /pm:status.\n"
+    },
+    {
+      "step": "@corrupt-state"
+    },
+    {
+      "step": "verify-state",
+      "status": 1,
+      "stdout": "",
+      "stderr": "conductor: state.json was modified AFTER the engine last wrote it (its last render or save, as recorded on .conductor/render-stamp.json) at the same revision — this looks like an undetected hand-edit (CLAUDE.md forbids hand-editing state.json/PROJECT.md; the state of record must go through the engine's subcommands). Run `/pm:status` to re-render, review the diff, and reconcile before trusting PROJECT.md again.\n"
+    },
+    {
+      "step": "render",
+      "status": 11,
+      "stdout": "",
+      "stderr": "conductor: .conductor/state.json cannot be read — it does not parse as JSON (Expected property name or '}' in JSON at position 2 (line 1 column 3)). Nothing was written.\n  If a merge left conflict markers:  git checkout --ours .conductor/state.json   (or --theirs)\n  If the markers were committed:     git show <good-rev>:.conductor/state.json > .conductor/state.json\n  To discard local damage:           git restore .conductor/state.json\n  Never committed (git has no copy): mv .conductor/state.json .conductor/state.json.damaged\n                                     then /pm:init   (the damaged bytes are kept beside it)\n  Then re-run the command.\n"
+    },
+    {
+      "step": "update-epic x --status queued",
+      "status": 11,
+      "stdout": "",
+      "stderr": "conductor: .conductor/state.json cannot be read — it does not parse as JSON (Expected property name or '}' in JSON at position 2 (line 1 column 3)). Nothing was written.\n  If a merge left conflict markers:  git checkout --ours .conductor/state.json   (or --theirs)\n  If the markers were committed:     git show <good-rev>:.conductor/state.json > .conductor/state.json\n  To discard local damage:           git restore .conductor/state.json\n  Never committed (git has no copy): mv .conductor/state.json .conductor/state.json.damaged\n                                     then /pm:init   (the damaged bytes are kept beside it)\n  Then re-run the command.\n"
+    }
+  ]
+}
