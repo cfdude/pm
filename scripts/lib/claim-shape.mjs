@@ -49,8 +49,8 @@ export function isLiveClaim(claim, now = Date.now()) {
  *  An archived epic cannot still be OWNED: the claim is an advisory "I am working on this", and
  *  leaving it behind is a dangling reference that `owners` would show as live ownership of finished
  *  work forever. Every path that moves an epic to `archived` calls this — `update-epic` and the
- *  archive-drift heal (`reconcileArchived`, which is how an `/opsx:archive`d epic usually gets
- *  there). The heal once had no removal, and integrity then blamed a hand-edit that never happened.
+ *  archive-drift heal (`reconcileArchived`, which is how an epic archived by the
+ *  `openspec-archive-change` skill usually gets there). The heal once had no removal, and integrity then blamed a hand-edit that never happened.
  *
  *  Deletes `epic.claim` and returns the line to announce, or null when nothing was held. The CALLER
  *  writes the line, so this module stays a leaf. */

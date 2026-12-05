@@ -1095,7 +1095,7 @@ export function updateEpic() {
   // `archived` runs the full gate again on this invocation and records the disposition the
   // agent supplies. Re-archiving is an established shape here — `completedAt` below is already
   // guarded on `!epic.completedAt` precisely because this verb can be run twice — and it is
-  // the only moment the documented `/opsx:archive` -> heal -> record flow can say `delivered`.
+  // the only moment the documented archive-skill -> heal -> record flow can say `delivered`.
   // A REFERENCE THIS DISPOSITION STORES NAMES A REAL, OTHER EPIC — or nothing is written. Runs
   // BEFORE the gate decides, because a self-referential `--carried-to` SATISFIES the handoff
   // obligation: the gate that exists to stop a remainder vanishing reports success while recording

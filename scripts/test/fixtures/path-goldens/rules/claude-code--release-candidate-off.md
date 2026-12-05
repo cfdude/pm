@@ -167,9 +167,9 @@ measured across one audited repository, a rule carried by a mandatory task secti
    them where you cannot — the engine says so when an attribution turns the verdict stale, and
    `--withdraw-commit` undoes it.
 5. **Review a release's specs against each other.** Gate 1 and Gate 2 each take ONE CHANGE
-   as their unit, so nothing above them asks whether a release's specs AGREE. Before
-   `/opsx:apply` on any release holding two or more spec files — counted FLAT across its
-   member changes, so one change carrying six specs qualifies — and again after any round
+   as their unit, so nothing above them asks whether a release's specs AGREE. Before the
+   `openspec-apply-change` skill runs on any release holding two or more spec files — counted FLAT
+   across its member changes, so one change carrying six specs qualifies — and again after any round
    of concurrent amendment, dispatch FRESH-CONTEXT reviewers at the release's whole spec
    set (one under `standard`, two with different lenses under `thorough`) and ask the six
    questions: contradiction, double ownership, unmeetable requirements, gaps against the

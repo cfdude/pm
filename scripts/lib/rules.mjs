@@ -34,6 +34,7 @@ import { modelText, profileBlockLines, profileContext, resolveProfile } from "./
 import { spendEnabled } from "./spend-switch.mjs";
 import { BOARDS_SECTION, boardsSectionText } from "./boards-switch.mjs";
 import { currentOpenspecAddendaSection } from "./openspec-addenda.mjs";
+import { OPENSPEC_OPS } from "./openspec-ops.mjs";
 import { guardConfigured, spendGuardLines } from "./spend-guard.mjs";
 import { CONDITIONAL_SECTIONS, FULL_USAGE, rulesUsage } from "./rules-usage.mjs";
 
@@ -366,9 +367,9 @@ export const GATE_PROCEDURE_ITEMS = [
     mustSay: ["two or more spec files", "record-cross-spec-review", "A contradiction is never POLISH"],
     lines: [
       "Gate 1 and Gate 2 each take ONE CHANGE",
-      "   as their unit, so nothing above them asks whether a release's specs AGREE. Before",
-      "   `/opsx:apply` on any release holding two or more spec files — counted FLAT across its",
-      "   member changes, so one change carrying six specs qualifies — and again after any round",
+      "   as their unit, so nothing above them asks whether a release's specs AGREE. Before the",
+      `   \`${OPENSPEC_OPS.apply.skill}\` skill runs on any release holding two or more spec files — counted FLAT`,
+      "   across its member changes, so one change carrying six specs qualifies — and again after any round",
       "   of concurrent amendment, dispatch FRESH-CONTEXT reviewers at the release's whole spec",
       "   set (one under `standard`, two with different lenses under `thorough`) and ask the six",
       "   questions: contradiction, double ownership, unmeetable requirements, gaps against the",

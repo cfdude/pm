@@ -26,6 +26,7 @@ import { briefProfileLines, resolveProfile } from "./execution-profile.mjs";
 import { briefGuardLines } from "./spend-guard.mjs";
 import { spendEnabled } from "./spend-switch.mjs";
 import { repoRel } from "./pm-paths.mjs";
+import { OPENSPEC_OPS } from "./openspec-ops.mjs";
 
 /** Every brief warning that prints an engine invocation, each `{id, render}` — THE registry
  *  buildBrief() renders them from, exported so the suite's Layer B builds a fixture for each entry
@@ -282,7 +283,7 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     L.push("NEXT UP (by priority, then lane):");
     for (const e of queued.slice(0, NEXT_CAP)) {
       const pa = e.parent ? `, parent: \`${e.parent}\`` : "";
-      L.push(`  • \`${e.id}\` (${e.priority}, ${e.lane}, ${e.status}${pa}) — ${bar(e.progress)}${staleMarker(e)}${missing(e) ? " ⚠ no change on disk — needs /opsx:propose" : ""}`);
+      L.push(`  • \`${e.id}\` (${e.priority}, ${e.lane}, ${e.status}${pa}) — ${bar(e.progress)}${staleMarker(e)}${missing(e) ? ` ⚠ no change on disk — needs the \`${OPENSPEC_OPS.propose.skill}\` skill` : ""}`);
     }
     if (queued.length > NEXT_CAP) L.push(`  (+${queued.length - NEXT_CAP} more — see PROJECT.md)`);
     for (const note of starvationNotes) L.push(`  ⚠ ${note}`);

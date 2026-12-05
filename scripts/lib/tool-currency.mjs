@@ -10,7 +10,7 @@
 // per-project step. So a machine can carry OpenSpec 1.10.0 while a project still runs 1.6.0's
 // generated artifacts, indefinitely, with nothing anywhere saying so. Measured in pm's own
 // repository: four minor versions stale, while actively running an OpenSpec change, with two
-// upstream slash commands (`/opsx:sync`, `/opsx:update`) that this project's agents could not
+// upstream skills (`openspec-sync-specs`, `openspec-update-change`) that this project's agents could not
 // know existed.
 //
 // ARCHITECTURAL LAW, restated because this is the one file in the engine that could break it:

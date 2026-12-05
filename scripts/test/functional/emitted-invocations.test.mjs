@@ -3048,7 +3048,7 @@ export function printedTemplates(verbs = dispatchedVerbs(), dir = path.join(REPO
  *  Layer A over it and asserts every template in the source was reached. `expect` is the fixture's
  *  own sanity check that it produced the printer it is named for. */
 const PRINTER_FIXTURES = {
-  "the OpenSpec addenda bullet for /opsx:bulk-archive names the per-member disposition call (openspec-addenda-no-generated-file-edits)"() {
+  "the OpenSpec addenda bullet for the bulk-archive skill names the per-member disposition call (openspec-addenda-no-generated-file-edits)"() {
     // Printed by openspec-addenda.mjs into the managed block, only when openspec/ and the generated bulk-archive skill exist.
     const repo = remedyRepo();
     repo.file("openspec/.keep", "");

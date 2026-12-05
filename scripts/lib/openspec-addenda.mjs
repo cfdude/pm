@@ -41,9 +41,9 @@ export const OPENSPEC_ADDENDA_MAX_BYTES_FULL = 1200;
 export const OPENSPEC_ADDENDA_BULLET_MAX_BYTES = 260;
 
 const GUARDRAILS = [
-  { flag: "onboard", text: "- Never run `/opsx:onboard`: it archives with no gate or disposition." },
-  { flag: "verify", text: "- `/opsx:verify` flags `<!-- pm:lifecycle -->` tasks as CRITICAL: a false positive (#261). Never tick or unmark one." },
-  { flag: "bulkArchive", text: "- `/opsx:bulk-archive` records no dispositions: afterwards run `update-epic <id> --status archived --outcome <outcome> --reason \"<why>\"` per member, with a deferral assertion (`--no-deferrals` only if there are none)." },
+  { flag: "onboard", text: "- Never run the `openspec-onboard` skill: it archives with no gate or disposition." },
+  { flag: "verify", text: "- The `openspec-verify-change` skill flags `<!-- pm:lifecycle -->` tasks as CRITICAL: a false positive (#261). Never tick or unmark one." },
+  { flag: "bulkArchive", text: "- The `openspec-bulk-archive-change` skill records no dispositions: afterwards run `update-epic <id> --status archived --outcome <outcome> --reason \"<why>\"` per member, with a deferral assertion (`--no-deferrals` only if there are none)." },
 ];
 
 /** The section for the managed block, or "" when the repo does not use OpenSpec. PURE: `present` says which generated

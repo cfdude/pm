@@ -68,12 +68,12 @@ unitTest("2.6 the section text: heading, clause, practice sentence, within the c
 
 unitTest("6.1 each guardrail bullet appears iff its flag is true, within its cap; no flag equals the base text; all three within the total cap", () => {
   const base = openspecAddendaSectionText({ hasOpenspec: true });
-  const marks = { onboard: "/opsx:onboard", verify: "/opsx:verify", bulkArchive: "/opsx:bulk-archive" };
+  const marks = { onboard: "`openspec-onboard`", verify: "`openspec-verify-change`", bulkArchive: "`openspec-bulk-archive-change`" };
   for (let mask = 0; mask < 8; mask++) {
     const present = { onboard: Boolean(mask & 1), verify: Boolean(mask & 2), bulkArchive: Boolean(mask & 4) };
     const t = openspecAddendaSectionText({ hasOpenspec: true, present });
     for (const k of Object.keys(marks)) assert.equal(t.includes(marks[k]), present[k], `${k} under ${JSON.stringify(present)}`);
-    for (const line of t.split("\n").filter((l) => l.startsWith("- /") || l.startsWith("- Never") || l.startsWith("- `/opsx"))) {
+    for (const line of t.split("\n").filter((l) => l.startsWith("- /") || l.startsWith("- Never") || l.startsWith("- The `openspec-"))) {
       assert.ok(bytes(line) <= OPENSPEC_ADDENDA_BULLET_MAX_BYTES, line);
     }
     assert.ok(bytes(t) <= OPENSPEC_ADDENDA_MAX_BYTES_FULL);

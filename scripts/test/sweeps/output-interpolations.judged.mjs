@@ -830,6 +830,12 @@ x("migrations.mjs", "upgrade", {
 x("migrations.mjs", "upgrade", {
   "l": 2,
 }, "escaped", "openspecCurrencyLines() returns its lines escaped (Gate 2 T-S2); optInLines() (gh#210) builds its lines from OPT_INS registry literals and state values it passes through escapeControls");
+x("rules.mjs", "GATE_PROCEDURE_ITEMS", {
+  "OPENSPEC_OPS.apply.skill": 1,
+}, "engine", "a string from the frozen map in openspec-ops.mjs (openspec-2-compat 3.2): the 2.x apply skill's name, engine text, never caller text");
+x("subcommands.mjs", "attributionNudge", {
+  "OPENSPEC_OPS.archive.skill": 1,
+}, "engine", "a string from the frozen map in openspec-ops.mjs (openspec-2-compat 3.2): the 2.x archive skill's name, engine text, never caller text");
 x("opt-ins.mjs", "optInLines", {
   "summary": 1,
   "o.missing": 1,

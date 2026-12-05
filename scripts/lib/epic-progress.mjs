@@ -296,7 +296,7 @@ export function reconcileArchived(state) {
  *
  *  The error direction is the whole argument. An undeclared bookkeeping task keeps counting as
  *  outstanding, which is today's behavior and is visible in the rendered record. A text
- *  matcher fails the other way: it cannot tell `run /opsx:archive <this change>` from a real
+ *  matcher fails the other way: it cannot tell `run the archive skill on <this change>` from a real
  *  task that implements archiving, and a false exclusion silently under-reports outstanding
  *  work — the exact over-reporting of completion this release exists to correct.
  *

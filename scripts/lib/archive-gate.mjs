@@ -97,7 +97,7 @@ export function outstandingStories(epic) {
  * `uncovered` names the attributed commits the range does not reach, so a refusal can say what
  * is missing rather than only that something is.
  *
- * THE ARCHIVE MOVE IS THE CASE THIS SHAPE EXISTS TO SURVIVE. `/opsx:archive` commits a move of
+ * THE ARCHIVE MOVE IS THE CASE THIS SHAPE EXISTS TO SURVIVE. the `openspec-archive-change` skill commits a move of
  * `openspec/changes/<id>/` under `archive/`, and that commit lands AFTER the reviewed range by
  * construction. Attribute it and the last entry becomes a descendant of the recorded `headSha`,
  * the verdict reads stale, and the gate refuses the very `delivered` record the interactive
@@ -201,7 +201,7 @@ export function gateTableRows(epics) {
  *
  * ALREADY-ARCHIVED IS NOT A NO-OP. The gate runs on an invocation whose epic is already at
  * `archived`, and every demand below is evaluated against it. That call is the ONLY moment the
- * documented workflow can record `delivered`: `/opsx:archive` moves the change directory, the
+ * documented workflow can record `delivered`: the `openspec-archive-change` skill moves the change directory, the
  * archive-drift heal observes the move and flips the status stamping `unknown` because nobody
  * supplied a disposition at that instant, and a gate that treated "the status did not change"
  * as grounds to skip would leave EVERY openspec epic following the documented workflow at
@@ -541,7 +541,7 @@ export function archiveGate(epic, request = {}) {
   // a terminal disposition, a record that says the work both ended and is under way.
   //
   // IT BINDS THE TRANSITION INTO `archived`, NOT AN INVOCATION AGAINST AN EPIC ALREADY THERE, and
-  // that scope is the requirement rather than a nicety. `/opsx:archive` moves the change on disk,
+  // that scope is the requirement rather than a nicety. The `openspec-archive-change` skill moves the change on disk,
   // the drift heal flips the epic and stamps `outcome: unknown`, and a LATER call to this verb is
   // the only remaining moment a real disposition can be recorded. A parked epic reaches exactly that
   // state by the heal path this rule deliberately leaves unbound, so an unscoped refusal would block

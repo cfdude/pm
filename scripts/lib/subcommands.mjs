@@ -32,6 +32,7 @@ import { checkedPositionals } from "./argv-surface.mjs";
 import { saveHookHeal } from "./hook-write.mjs";
 import { die } from "./command-exit.mjs";
 import { repoRel } from "./pm-paths.mjs";
+import { OPENSPEC_OPS } from "./openspec-ops.mjs";
 
 /** Ensure the conductor's GENERATED artifacts are git-ignored.
  *
@@ -602,7 +603,7 @@ export function isRecordedEpicWork(state, sha, subject, files, { filesOf = chang
   return files.every(f => touched.has(f));
 }
 
-/** A change archived by `/opsx:archive`: `openspec/changes/archive/<YYYY-MM-DD>-<id>/<rest>`. */
+/** A change archived by the `openspec-archive-change` skill: `openspec/changes/archive/<YYYY-MM-DD>-<id>/<rest>`. */
 const ARCHIVED_CHANGE_PATH = /^openspec\/changes\/archive\/(?:\d{4}-\d{2}-\d{2}-)?([^/]+)\/(.+)$/;
 const LIVE_CHANGE_PATH = /^openspec\/changes\/(?!archive\/)([^/]+)\/(.+)$/;
 
@@ -713,7 +714,7 @@ export function attributionNudge(state, ctx, commits, { short } = {}) {
   // would damage, since it lands after the reviewed range and makes the epic's own Gate 2 stale.
   const exclusion =
     "ONE exclusion: a commit that only moves or deletes a change's artifacts — the " +
-    "`/opsx:archive` move above all — is lifecycle bookkeeping and must NOT be attributed; it " +
+    `the \`${OPENSPEC_OPS.archive.skill}\` skill's move above all — is lifecycle bookkeeping and must NOT be attributed; it ` +
     "lands after the reviewed range, so attributing it makes this epic's own Gate 2 read stale.";
 
   if (candidates.length > 1) {
