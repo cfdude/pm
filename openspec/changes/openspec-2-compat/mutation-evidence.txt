@@ -782,3 +782,51 @@ result: KILLED (exit 1)
   ℹ fail 3
   ✖ failing tests:
   ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (1.388458ms)
+
+## 2.8 isLocalArtifact drops the prefix rule
+file: scripts/lib/store.mjs
+mutation: 'typeof name === "string" && name.startsWith(prefix));' -> 'false);'
+command: node --test scripts/test/unit/artifact-local-tag.test.mjs
+result: KILLED (exit 1)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.452709ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.452709ms)
+
+## 2.8 the table drops the brief
+file: scripts/lib/store.mjs
+mutation: '  [ARTIFACT.BRIEF]: true,
+' -> ''
+command: node --test scripts/test/unit/artifact-local-tag.test.mjs
+result: KILLED (exit 1)
+  ✖ the local tag names exactly the machine-local artifacts (1.009667ms)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.153291ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ the local tag names exactly the machine-local artifacts (1.009667ms)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.153291ms)
+
+## 2.8 the table tags the state record local
+file: scripts/lib/store.mjs
+mutation: '  [ARTIFACT.SESSION_CLAIM]: true,' -> '  [ARTIFACT.SESSION_CLAIM]: true,
+  [ARTIFACT.RECORD]: true,'
+command: node --test scripts/test/unit/artifact-local-tag.test.mjs
+result: KILLED (exit 1)
+  ✖ the local tag names exactly the machine-local artifacts (1.011333ms)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.162083ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ the local tag names exactly the machine-local artifacts (1.011333ms)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.162083ms)
+
+## 2.8 commit-observe tagged by a wrong name
+file: scripts/lib/store.mjs
+mutation: '"commit-observe.json": true' -> '"commit-observed.json": true'
+command: node --test scripts/test/unit/artifact-local-tag.test.mjs
+result: KILLED (exit 1)
+  ✖ the local tag names exactly the machine-local artifacts (1.006792ms)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.159584ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ the local tag names exactly the machine-local artifacts (1.006792ms)
+  ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.159584ms)

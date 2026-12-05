@@ -102,6 +102,29 @@ export const ARTIFACT = Object.freeze({
   SPEND_PREFIX: "spend/",
 });
 
+/** WHICH ARTIFACTS ARE MACHINE-LOCAL (openspec-2-compat 2.8): written per checkout or per machine, listed in `ENGINE_IGNORED`, and never
+ *  something two clones should share. RECORDED, NOT ACTED ON: nothing reads this table to decide a path, a write or an ignore line, and
+ *  a test pins that the tag agrees with `ENGINE_IGNORED` without feeding it. It is a SIDE TABLE rather than a field on each `ARTIFACT`
+ *  entry because the entries are the name strings every caller uses as a value. The two prefixes tag every segment under them;
+ *  `commit-observe.json` is not an `ARTIFACT` (commit-watch.mjs owns its name), so it is tagged by its file name, which a test pins equal
+ *  to commit-watch's `COMMIT_OBSERVE_FILE`. */
+export const ARTIFACT_LOCAL = Object.freeze({
+  [ARTIFACT.DETOURS_LOG]: true,
+  [ARTIFACT.WRITE_CONFLICTS_LOG]: true,
+  [ARTIFACT.WRITE_CONFLICTS_LATCH]: true,
+  [ARTIFACT.HONCHO_MEMORIES_LOG]: true,
+  [ARTIFACT.BRIEF]: true,
+  [ARTIFACT.SESSION_CLAIM]: true,
+  [ARTIFACT.ACTIVITY_PREFIX]: true,
+  [ARTIFACT.SPEND_PREFIX]: true,
+  "commit-observe.json": true,
+});
+
+/** Is `name` (an artifact name, or a segment under a local prefix) machine-local? A prefix is matched whole: `activity/x` is local, `activityx/x` is not. */
+export const isLocalArtifact = (name) =>
+  ARTIFACT_LOCAL[name] === true ||
+  [ARTIFACT.ACTIVITY_PREFIX, ARTIFACT.SPEND_PREFIX].some((prefix) => typeof name === "string" && name.startsWith(prefix));
+
 /** The one artifact that lives at the repository ROOT rather than under `.conductor/`. Named here
  *  because the disk implementation would otherwise have to special-case it twice. */
 const ROOT_ARTIFACTS = new Set([ARTIFACT.PROJECT_MD]);
