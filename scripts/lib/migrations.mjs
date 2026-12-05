@@ -15,7 +15,7 @@ import { stampEpicNumbers } from "./epic-number.mjs";
 import { ARCHIVE_BACKFILL, engineStamp, stampedBy } from "./disposition.mjs";
 import { resolvePlatform } from "./platform.mjs";
 import { ensureGitignore, untrackInstruction } from "./subcommands.mjs";
-import { openspecCurrencyLines } from "./tool-currency.mjs";
+import { openspecSupportLine } from "./tool-currency.mjs";
 import { openspecAddendaLines } from "./openspec-addenda.mjs";
 import { sessionCostReport } from "./session-cost-report.mjs";
 import { differsFromHead } from "./git.mjs";
@@ -293,14 +293,12 @@ export function upgrade() {
   const boardsNote = boardsAnnouncement(stamped, state.pmVersion || null);
   if (boardsNote) outStream().write(boardsNote + "\n");
 
-  // gh#128 — "is this repo current with pm?" is the question this verb exists to answer, and it
-  // is exactly the question nothing asks about the OpenSpec CLI. Same emitter as the brief, so
-  // the two surfaces cannot report the same drift differently. NOT a MIGRATIONS entry: nothing
-  // in `state.json` changes and there is nothing to transform — this is a READ of the working
-  // tree, reported. A migration that consulted disk would produce different results on machines
-  // whose checkouts sit at different commits, which is the one property a one-shot,
-  // never-replayed transformation may not have.
-  const openspecLines = [...openspecCurrencyLines(), ...openspecAddendaLines(resolvePlatform({}, state))];
+  // openspec-2-compat 3.3 — the support line (an INSTALLED OpenSpec major below 2), through the same emitter as the brief so the two surfaces
+  // cannot report it differently. NOT a MIGRATIONS entry: nothing in `state.json` changes and there is nothing to transform — this is a READ
+  // of the machine, reported. A migration that consulted the machine would produce different results where installs differ, which is the one
+  // property a one-shot, never-replayed transformation may not have.
+  const supportLine = openspecSupportLine();
+  const openspecLines = [...(supportLine ? [supportLine] : []), ...openspecAddendaLines(resolvePlatform({}, state))];
   for (const l of openspecLines) errStream().write(l + "\n");
 
   // rules-block-session-cost — what this repo's pm now costs every session: the managed block just

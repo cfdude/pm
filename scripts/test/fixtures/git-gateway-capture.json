@@ -238,7 +238,7 @@
       ]
     },
     "logPickaxe": {
-      "asks": "when a fixed string first appeared in these paths",
+      "asks": "when a fixed string first appeared in these paths (author date), across every branch",
       "refreshWhen": "the fixture's first commit changes, or the pickaxe's output format moves",
       "cases": [
         {
@@ -381,8 +381,7 @@
         {
           "args": [
             [
-              ".claude/skills",
-              ".claude/commands/opsx"
+              ".claude/skills"
             ]
           ],
           "status": 0,

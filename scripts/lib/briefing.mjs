@@ -19,7 +19,7 @@ import { crossSpecLine } from "./cross-spec-review.mjs";
 import { blockedWithoutDependsOnNote, dependencyNotes } from "./dependency-order.mjs";
 import { conflictCount, conflictWarningLatched, consumeConflictWarning } from "./write-conflicts.mjs";
 import { CONFLICT_WARN_THRESHOLD } from "./constants.mjs";
-import { openspecCurrencyLines } from "./tool-currency.mjs";
+import { openspecSupportLine } from "./tool-currency.mjs";
 import { openspecAddendaLines } from "./openspec-addenda.mjs";
 import { resolvePlatform } from "./platform.mjs";
 import { briefProfileLines, resolveProfile } from "./execution-profile.mjs";
@@ -173,15 +173,13 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     }
   }
 
-  // gh#128 — the SAME question the block above asks, for a tool that cannot answer it itself.
-  // pm is a plugin and auto-updates; OpenSpec is a CLI the user upgrades by hand, and
-  // `openspec update` is a further manual per-project step nothing anywhere asks about. Sits
-  // here, immediately after pm's own version nudge, because it is the same class of finding and
-  // because a reader who scrolls past the top of a brief never sees a currency warning at all.
-  // Emits nothing (and spawns nothing) unless this repo has an `openspec/` directory AND a
-  // readable generated stamp — see tool-currency.mjs's guard-ordering note.
-  // gh#262 — the same class of finding, same sink: pm text left inside a generated file, or no addenda section in the block.
-  const openspecLines = [...openspecCurrencyLines(), ...openspecAddendaLines(resolvePlatform({}, state))];
+  // openspec-2-compat 3.3 — pm supports OpenSpec 2.x only, so an INSTALLED major below 2 gets one line. It sits here, immediately after pm's own
+  // version nudge, because a reader who scrolls past the top of a brief never sees a currency warning at all. Emits nothing (and spawns nothing)
+  // unless this repo has an `openspec/` directory — see openspecSupportLine's guard order. It replaces gh#128's drift line, which compared a stamp
+  // in OpenSpec's generated files that pm no longer reads.
+  // gh#262 — the same class of finding, same sink: no addenda section in the managed block.
+  const supportLine = openspecSupportLine();
+  const openspecLines = [...(supportLine ? [supportLine] : []), ...openspecAddendaLines(resolvePlatform({}, state))];
   if (openspecLines.length) {
     for (const l of openspecLines) L.push(l);
     L.push("");

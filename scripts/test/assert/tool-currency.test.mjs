@@ -1,24 +1,20 @@
 // scripts/test/assert/tool-currency.test.mjs
-// 5.3's ASSERTION TWIN of scripts/test/functional/tool-currency.test.mjs — same id, same subject.
+// 5.3's ASSERTION TWIN of scripts/test/functional/tool-currency.test.mjs — same id, same subject. Rewritten by openspec-2-compat 3.3/3.6.
 //
-// THE FUNCTIONAL FILE'S SUBJECT is gh#128: the projection nudge on staleness — whether the project's
-// generated artifacts lag the installed CLI, which of the generated files governs, whether a change
-// in flight makes the nudge HOLD, and whether the artifacts are tracked (REVIEW-THE-DIFF) or not
-// (COPY-ASIDE). Its trackedness half asks git; the rest is decided from the fixture cache and the
-// project's own files.
+// THE FUNCTIONAL FILE'S SUBJECT is which OpenSpec is installed and whether pm supports it: the support line for an installed major below 2, and
+// the two places the engine spawns `openspec`. (The gh#128 drift nudge, its HOLD and its tracked-ness probe are retired; pm no longer reads
+// OpenSpec's generated files.) Its tracked-ness-style cases needed a real repository and are gone; the cases that remain and need a spawned
+// binary or a real git stay in the functional half.
 //
-// THE CASES THIS HALF OWNS are the ones where there is nothing to compare: no `openspec/`, an
-// undeterminable version — CANNOT-TELL, never stale — and the source-level rule that the engine
-// never runs `openspec` with anything but a read-only flag. Each is a case where guessing would be
-// worse than silence, which is precisely the discipline this module exists for.
+// THE CASES THIS HALF OWNS are the ones where there is nothing to compare: no `openspec/`, an undeterminable version — CANNOT-TELL, never a
+// claim — and the source-level rule that the engine never runs `openspec` with anything but a read-only flag. Each is a case where guessing
+// would be worse than silence, which is precisely the discipline this module exists for.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { tmpRepo, run, parseBrief } from "../fixtures/assert-harness.mjs";
-import { OPENSPEC_GENERATED_PATHS } from "../../lib/tool-currency.mjs";
 import { engineCode } from "../fixtures/source-code.mjs";
 
 test("gh#128: no openspec/ directory means the check does not apply at all", () => {
@@ -61,67 +57,52 @@ test("gh#128: no engine source runs `openspec` with anything but a read-only fla
   }
 });
 
-test("gh#128: the generated-artifact set is declared once, as a list of pathspecs", () => {
-  assert.ok(Array.isArray(OPENSPEC_GENERATED_PATHS) && OPENSPEC_GENERATED_PATHS.length >= 2,
-    "the pathspec set is the module's public declaration of what OpenSpec generates");
-  for (const p of OPENSPEC_GENERATED_PATHS) assert.equal(typeof p, "string");
-});
-
-test("gh#128: the nudge says pm's ENGINE will not run it, not that a human must", () => {
-  // The one line in the emitted text that keeps the instruction layer honest: pm never calls an
-  // external system, so the nudge must hand the command to the AGENT rather than promise to do it.
+test("3.3: the support line says pm's ENGINE will not run the upgrade, and is not an `openspec update` instruction", () => {
+  // The line that keeps the instruction layer honest: pm never calls an external system, so the line hands the command to whoever reads it.
   const src = engineCode("scripts/lib/tool-currency.mjs");
-  assert.match(src, /YOU|you run|run it/i, "the emitted text names who runs the command");
+  assert.match(src, /never runs it for you/);
+  assert.doesNotMatch(src, /openspec update --dry-run|HOLD/, "the retired drift nudge's text is gone");
 });
 
-// ───────────────── gh#196: slow or unreadable is UNKNOWN, never "no drift" ─────────────────
+// ───────────────── the support line over a real tree, with no spawn ─────────────────
 
-function openspecProject(stamp) {
+function openspecProject() {
   const cwd = tmpRepo();
   run(["init"], { cwd });
   fs.mkdirSync(path.join(cwd, "openspec"), { recursive: true });
-  const dir = path.join(cwd, ".claude", "skills", "openspec-fixture");
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "SKILL.md"),
-    `---\nname: openspec-fixture\nmetadata:\n  generatedBy: "${stamp}"\n---\n\nbody\n`);
   // The block was written before openspec/ existed; refresh it so the fixture is a CURRENT repo (gh#262: a stale block reports MISSING).
   run(["write-rules"], { cwd });
   return cwd;
 }
 const briefOf = (cwd, env) => JSON.parse(run(["brief"], { cwd, env })).hookSpecificOutput.additionalContext;
 
-test("gh#196: a CLI that is present but whose version cannot be read renders UNKNOWN, not silence", () => {
-  const cwd = openspecProject("1.12.0");
+test("gh#196: a CLI that is present but whose version cannot be read is silent, not a claim", () => {
+  const cwd = openspecProject();
   const brief = briefOf(cwd, { PM_OPENSPEC_VERSION: "unknown" });
-  assert.match(brief, /OpenSpec drift UNKNOWN/);
-  assert.match(brief, /1\.12\.0/);
+  assert.doesNotMatch(brief, /OpenSpec \d|OpenSpec drift/);
   assert.equal(briefOf(cwd, { PM_OPENSPEC_VERSION: "unknown" }), brief, "same state, same bytes — nothing to flap");
-  assert.doesNotMatch(briefOf(cwd, { PM_OPENSPEC_VERSION: "" }), /OpenSpec/, "an ABSENT CLI is still silent");
+  assert.match(briefOf(cwd, { PM_OPENSPEC_VERSION: "1.17.0" }), /support OpenSpec 2\.x only/, "non-vacuity: the same repo speaks for a 1.x install");
 });
 
 test("gh#196: the installed version is read from the package beside the binary, with no spawn", () => {
-  const cwd = openspecProject("1.12.0");
+  const cwd = openspecProject();
   const root = path.join(cwd, "fake-openspec");   // inside tmpRepo(), which is removed at exit
   fs.mkdirSync(root);
   const pkg = path.join(root, "lib", "node_modules", "@fission-ai", "openspec");
   fs.mkdirSync(path.join(pkg, "bin"), { recursive: true });
   fs.writeFileSync(path.join(pkg, "package.json"), JSON.stringify({ name: "@fission-ai/openspec", version: "1.13.0" }));
-  // The binary FAILS if it is ever executed: a spawn could not produce 1.13.0, so the version below can
-  // only have come from the file read.
+  // The binary FAILS if it is ever executed: a spawn could not produce 1.13.0, so the version below can only have come from the file read.
   fs.writeFileSync(path.join(pkg, "bin", "openspec.js"), "#!/bin/sh\nexit 99\n", { mode: 0o755 });
   fs.mkdirSync(path.join(root, "bin"));
   fs.symlinkSync(path.join(pkg, "bin", "openspec.js"), path.join(root, "bin", "openspec"));
   const brief = briefOf(cwd, { PATH: path.join(root, "bin"), PM_OPENSPEC_VERSION: undefined });
-  assert.match(brief, /OpenSpec drift/);
-  assert.match(brief, /1\.13\.0/);
-  assert.doesNotMatch(brief, /UNKNOWN/);
+  assert.match(brief, /OpenSpec 1\.13\.0 is installed/);
+  // The same layout at 2.1.0 is silent.
+  fs.writeFileSync(path.join(pkg, "package.json"), JSON.stringify({ name: "@fission-ai/openspec", version: "2.1.0" }));
+  assert.doesNotMatch(briefOf(cwd, { PATH: path.join(root, "bin"), PM_OPENSPEC_VERSION: undefined }), /OpenSpec \d/);
 });
 
 // ───────────────────────── the deliberate omissions ─────────────────────────
 //
-// The five positive cases — "brief nudges when the project's generated artifacts lag the installed
-// CLI", "brief says nothing when the project is already current", "the OLDEST governs", "with a
-// change in flight the nudge HOLDS and names the change", "tracked artifacts get REVIEW-THE-DIFF"
-// and "untracked artifacts get COPY-ASIDE" — need a fixture plugin root, a fixture version cache,
-// an `openspec/` tree and (for the last two) a real repository whose index git can be asked about
-// (design D5). They stay in the functional half.
+// The cases that need a spawned binary (a slow `--version`, the guard-order spy that proves no probe runs without `openspec/`) and the
+// symlinked-skills fixture stay in the functional half, where a real process and a real checkout are available.

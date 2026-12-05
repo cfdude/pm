@@ -281,7 +281,7 @@ export function casesFor(fx) {
     { op: "worktreeList", args: [] },
     { op: "mergeBaseIsAncestorOfHead", args: [a.c1] },
     { op: "mergeBaseIsAncestorOfHead", args: [a.c3] },
-    { op: "lsFiles", args: [[".claude/skills", ".claude/commands/opsx"]] },
+    { op: "lsFiles", args: [[".claude/skills"]] },
     { op: "describeExactTag", args: [] },
   ];
 }

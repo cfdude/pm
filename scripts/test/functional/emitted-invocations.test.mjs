@@ -3049,10 +3049,9 @@ export function printedTemplates(verbs = dispatchedVerbs(), dir = path.join(REPO
  *  own sanity check that it produced the printer it is named for. */
 const PRINTER_FIXTURES = {
   "the OpenSpec addenda bullet for the bulk-archive skill names the per-member disposition call (openspec-addenda-no-generated-file-edits)"() {
-    // Printed by openspec-addenda.mjs into the managed block, only when openspec/ and the generated bulk-archive skill exist.
+    // Printed by openspec-addenda.mjs into the managed block whenever openspec/ exists (3.4: the bullets are unconditional, so no generated skill file is needed).
     const repo = remedyRepo();
     repo.file("openspec/.keep", "");
-    repo.file(".claude/skills/openspec-bulk-archive-change/SKILL.md", "x");
     return [[repo.run(["rules"]), /update-epic <id> --status archived --outcome <outcome> --reason "<why>"/]];
   },
   "record-decision while spend tracking is off (decision-cost-log)"() {

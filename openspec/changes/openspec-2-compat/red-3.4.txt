@@ -1,0 +1,32 @@
+RED for task 3.4: scripts/test/unit/openspec-addenda.test.mjs after 3.3 and before openspec-addenda.mjs is rewritten.
+
+✖ 3.4 the RESIDUAL detector and its registry no longer exist (0.956ms)
+✖ 3.4 MISSING exactly when the managed block lacks the heading; a block with it is silent; no rules target says nothing (0.190708ms)
+✖ 3.4 the MISSING line names the id, says how to refresh, and carries NO `openspec update --dry-run` tail (0.138125ms)
+✖ 3.4 a clean state renders nothing (0.08075ms)
+✖ 3.4 the section is emitted whenever openspec/ exists, with ALL THREE guardrail bullets, in skill-name and conditional wording (0.076083ms)
+✖ 3.4 the 2.x `update` sentence replaces the generated-file-path sentence: wholesale replacement, pm never edits, no path of a generated file (1.363375ms)
+✖ 3.4 the archive clause is re-anchored on the post-sync comparison and carries no step number (0.134583ms)
+✖ 3.4 the caps are exported constants with pinned numeric values, and the full section and each bullet are within them (0.174709ms)
+✖ 3.4 the bulk-archive bullet tells the agent the full disposition call: --status archived --outcome, a reason, and a deferral claim that is never the default (0.166916ms)
+ℹ pass 1
+ℹ fail 9
+✖ failing tests:
+✖ 3.4 the RESIDUAL detector and its registry no longer exist (0.956ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+✖ 3.4 MISSING exactly when the managed block lacks the heading; a block with it is silent; no rules target says nothing (0.190708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+✖ 3.4 the MISSING line names the id, says how to refresh, and carries NO `openspec update --dry-run` tail (0.138125ms)
+  AssertionError [ERR_ASSERTION]: the finding is the only line: nothing is appended to it
+✖ 3.4 a clean state renders nothing (0.08075ms)
+  TypeError: Cannot read properties of undefined (reading 'length')
+✖ 3.4 the section is emitted whenever openspec/ exists, with ALL THREE guardrail bullets, in skill-name and conditional wording (0.076083ms)
+  AssertionError [ERR_ASSERTION]: openspec-onboard
+✖ 3.4 the 2.x `update` sentence replaces the generated-file-path sentence: wholesale replacement, pm never edits, no path of a generated file (1.363375ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+✖ 3.4 the archive clause is re-anchored on the post-sync comparison and carries no step number (0.134583ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+✖ 3.4 the caps are exported constants with pinned numeric values, and the full section and each bullet are within them (0.174709ms)
+  AssertionError [ERR_ASSERTION]: the section cap (measured: 798 bytes for the full section)
+✖ 3.4 the bulk-archive bullet tells the agent the full disposition call: --status archived --outcome, a reason, and a deferral claim that is never the default (0.166916ms)
+  AssertionError [ERR_ASSERTION]: ## OpenSpec addenda
