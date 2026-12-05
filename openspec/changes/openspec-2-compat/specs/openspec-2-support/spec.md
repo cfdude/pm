@@ -18,7 +18,7 @@ and no OpenSpec version branch. Shipped prose SHALL name the operation and its `
 
 #### Scenario: A shipped document that names a retired command fails the sweep
 
-- **WHEN** a file under `commands/`, `skills/`, `agents/` or `README.md` contains `/opsx:archive`
+- **WHEN** a file under `commands/`, `skills/`, `agents/` or `README.md` contains any `/opsx:` slash command (pattern `/opsx:[a-z-]+`)
 - **THEN** the sweep test fails, naming that file and line
 
 #### Scenario: Historical text is allowlisted
@@ -28,12 +28,12 @@ and no OpenSpec version branch. Shipped prose SHALL name the operation and its `
 
 #### Scenario: The slash form lives only in the map
 
-- **WHEN** the engine and shipped prose are scanned for the slash form of any skill invocation
-- **THEN** it appears only in `openspec-ops.mjs`
+- **WHEN** `scripts/` (excluding `scripts/test/`, comments included) and shipped prose are scanned for the pattern `/opsx:[a-z-]+`
+- **THEN** it appears in `scripts/` only in `scripts/lib/openspec-ops.mjs` (the sole allowlist entry), and in shipped prose not at all
 
 ### Requirement: pm states that OpenSpec 2.x is the only supported major
 
-The README SHALL state that pm 0.58 and later support OpenSpec 2.x only (Node 22.20.0 or newer for the npm install) and that pm
+The README SHALL state that pm 0.58 and later support OpenSpec 2.x only (with the Node floor of the npm install as confirmed in task 0.2) and that pm
 does not run `openspec update`, edit OpenSpec's files, or support stores. The engine SHALL emit one support line when the
 installed major is below 2, and nothing when it is 2 or higher, absent, or undeterminable.
 
@@ -55,7 +55,7 @@ installed major is below 2, and nothing when it is 2 or higher, absent, or undet
 #### Scenario: The README carries the statement
 
 - **WHEN** `README.md` is read
-- **THEN** it contains the 2.x-only statement, the Node 22.20.0 floor, and the unsupported stores sentence
+- **THEN** it contains the 2.x-only statement, the Node floor that task 0.2 confirmed from the 2.1.0 package (22.20.0 if confirmed), and the unsupported stores sentence
 
 ### Requirement: The project-stamp drift check is retired
 
@@ -66,8 +66,14 @@ global OpenSpec lockfile SHALL NOT be read.
 
 #### Scenario: No project-stamp read remains
 
-- **WHEN** `scripts/lib` is scanned for `generatedBy`, `.claude/skills/openspec`, `.claude/commands/opsx` and `isDirectory()` in `tool-currency.mjs`
-- **THEN** none is found outside comments and the CHANGELOG-style allowlist
+- **WHEN** `scripts/lib` is scanned for `generatedBy`, `.claude/skills/openspec` and `.claude/commands/opsx`, and `tool-currency.mjs` and `openspec-addenda.mjs` are scanned for the
+  deleted skills-directory scan (a `readdirSync` of `.claude/skills` filtered by `isDirectory()` and the `openspec-` prefix)
+- **THEN** none is found outside comments; the allowlist is the comment lines only (the `statSync(...).isDirectory()` that tests for the `openspec/` directory itself is a different call and is not in the scan)
+
+#### Scenario: No openspec directory means no probe and no support line
+
+- **WHEN** the brief or `upgrade` runs in a repo with no `openspec/` directory
+- **THEN** `openspec --version` is not spawned and no support line is emitted, because the existence check precedes the version question
 
 #### Scenario: A repo with symlinked skills is not misread
 
@@ -94,17 +100,17 @@ for the new text.
 #### Scenario: The clause carries no step number
 
 - **WHEN** the section text is read
-- **THEN** it contains the post-sync comparison clause and no `step 6`
+- **THEN** it contains the literal text `the archive skill's post-sync comparison` and does not contain `step 6` or any `step <digit>`
 
 #### Scenario: Missing section is still reported
 
 - **WHEN** a managed block lacks the addenda section in a repo with `openspec/`
-- **THEN** the MISSING finding is reported, and no finding is produced by reading any generated skill file
+- **THEN** the MISSING finding is reported, it carries no `openspec update --dry-run` line, and no finding is produced by reading any generated skill file
 
 #### Scenario: Byte caps hold
 
 - **WHEN** the section is rendered in full form
-- **THEN** its size and each bullet's size are within the caps the module declares, and the declared caps equal the values asserted by the test
+- **THEN** the section's size and each bullet's size are within the exported cap constants of `openspec-addenda.mjs` (the section cap and the per-bullet cap), and the test imports those constants and also pins their numeric values
 
 ### Requirement: Every engine spawn of openspec runs with telemetry and update checks off
 

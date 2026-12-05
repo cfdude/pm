@@ -2,7 +2,7 @@
 
 ### Requirement: One module spells the record directory name
 
-`scripts/lib/pm-paths.mjs` SHALL be the only engine module containing the literal `.conductor` outside a comment, a migration
+`scripts/lib/pm-paths.mjs` SHALL be the only engine module (`scripts/lib/*.mjs` and `scripts/conductor.mjs`) containing the literal `.conductor` outside a comment, a migration
 entry or a historical fixture. It SHALL be a leaf module taking the root per call, exporting `recordDirName`, `recordDir`,
 `recordFile`, `repoRel`, `recordPathRegex`, `readCandidates` and `hasRecordDir` over one frozen layout
 `{ current: ".conductor", legacy: [] }`.
@@ -14,7 +14,7 @@ entry or a historical fixture. It SHALL be a leaf module taking the root per cal
 
 #### Scenario: A second spelling fails the sweep
 
-- **WHEN** a `scripts/lib/*.mjs` file other than `pm-paths.mjs` contains `.conductor` outside a comment and outside the allowlist
+- **WHEN** a `scripts/lib/*.mjs` file or `scripts/conductor.mjs` other than `pm-paths.mjs` contains `.conductor` outside a comment and outside the allowlist
 - **THEN** the sweep fails, naming the file and line
 
 #### Scenario: No path built from the literal remains
@@ -29,19 +29,24 @@ entry or a historical fixture. It SHALL be a leaf module taking the root per cal
 
 ### Requirement: The resolver is a refactor and changes no emitted or written byte
 
-Every file the engine writes SHALL keep its path and bytes, and every refusal, warning, brief line, ignore line, pathspec and
-rules-text line naming a record path SHALL be byte-identical to the pre-change engine. `constants.mjs` SHALL keep its six path
-exports as wrappers over `pm-paths.mjs`. Machine-local artifacts SHALL carry `local: true` with no behavioural effect.
+Every file the engine writes SHALL keep its path and bytes, and every PATH-BEARING refusal, warning, brief line, ignore line, pathspec and
+rules-text line (text that spells a record path) SHALL be byte-identical to the engine before the path refactor (goldens captured at task 2.1).
+`constants.mjs` SHALL keep its six path exports as wrappers over `pm-paths.mjs`. Machine-local artifacts SHALL carry `local: true` with no behavioural effect.
+
+#### Scenario: The byte-identity claim is scoped to the refactor
+
+- **WHEN** groups 3 and 5 of this release reword non-path text (OpenSpec skill names, the addenda, the removed drift line, floor item 9)
+- **THEN** the goldens are re-baselined after each group (tasks 3.7 and 5.5) with the diff reviewed, and no path-bearing line appears in either diff
 
 #### Scenario: The rules block is byte-identical
 
-- **WHEN** `rulesBlock()` is rendered for every platform and opt-in combination the existing rules fixtures cover
-- **THEN** each output equals the output captured from the engine before the refactor
+- **WHEN** `rulesBlock()` is rendered for every platform and opt-in combination the existing rules fixtures cover, once the group-2 refactor is complete and before any group-3 or group-5 wording change
+- **THEN** each output equals the output captured at task 2.1 byte for byte
 
 #### Scenario: Upgrade on a current repo writes no diff
 
 - **WHEN** `upgrade` runs twice on a repo already at the current version, with the real git gateway
-- **THEN** the working tree is unchanged by both runs
+- **THEN** the working tree is unchanged by both runs (this scenario holds at the end of group 2; after groups 3 and 5 it is re-checked against the re-baselined goldens)
 
 #### Scenario: The gate-guard adversarial set still passes unchanged
 

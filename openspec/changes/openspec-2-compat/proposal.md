@@ -7,7 +7,7 @@ false on 2.x, so the drift line can never fire again and the guardrail bullets s
 scope. Rob and the agent are the only users of pm, so pm moves to OpenSpec 2.x outright: no 1.x compatibility.
 
 Two prerequisites for the releases after this one (0.59.0 `.conductor/` to `.pm/`, 0.60.0 global install) ride along because
-neither can be tested without them: one module that owns every `.conductor/` path (150 hard-coded hits in 35 files), and a
+neither can be tested without them: one module that owns every `.conductor/` path (158 hard-coded lines in 35 files under `scripts/lib` and `scripts/conductor.mjs`, verified with `rg -c`), and a
 frozen version-field reader plus a fixtures-from-history harness (71 of 71 historical versions migrated in the prototype).
 Issue cfdude/pm#288 adds one small wording fix to the always-on floor item, folded in because it touches the same
 rules text.
@@ -27,7 +27,7 @@ rules text.
 - **Frozen version reader and history harness.** `scripts/lib/version-field.mjs` (zero imports) reads the `pmVersion` stamp from
   state-file TEXT; four call sites migrate to it. `applyMigrations` is extracted from `upgrade`. 71 committed fixtures,
   goldens, an assertion-rung twin on every commit and a triggered functional run.
-- **Floor wording (#288).** Item 9 reads "At or above that tier: ask the user" in the rules text, `mustSay`, the test claim and
+- **Floor wording (#288).** Item 9 (748 bytes today, 749 after, cap 750) reads "At or above that tier: ask the user" in the rules text, `mustSay`, the test claim and
   every mirror. The spec already says "at or above"; the emitted text did not.
 - **BREAKING (documented, not enforced).** pm 0.58 supports OpenSpec 2.x only; pm no longer nudges `openspec update`, and
   ignores OpenSpec stores and a relocated `changes/` root.
@@ -55,6 +55,10 @@ rules text.
 ## Non-goals
 
 - No `.pm/` folder, no `.conductor/` rename, no global install, no session-start maintenance (0.59.0 and 0.60.0).
+- This repo's own tracked OpenSpec 1.x generated files (`.claude/commands/opsx/*`, `.claude/skills/openspec-*`) and the repo-local
+  maintenance skills that name `/opsx:` (`.claude/skills/release-checklist/SKILL.md`, `.claude/skills/cross-spec-review/SKILL.md`)
+  are left alone: they are not shipped to users, the first two are `openspec update` territory (pm never edits them), and the sweeps
+  scan only shipped surfaces. They are refreshed by running `openspec update` with the 2.x CLI, which is the user's step.
 - No 1.x compatibility, no version-branching resolver, no reading of OpenSpec's global lockfile, no OpenSpec store support.
 - pm never edits files in OpenSpec-owned folders or `openspec/config.yaml`, and never runs `openspec init` or `openspec update`.
 - Shipped prose that names `.conductor/` stays literal (static markdown); it is rewritten in 0.59.0.

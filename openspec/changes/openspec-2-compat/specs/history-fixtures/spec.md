@@ -47,10 +47,11 @@ unchanged.
 The migration gate, the briefing, the changelog and the board SHALL obtain the stamp from `version-field.mjs`, not from
 `state.pmVersion` after `loadState`. The writer `stampVersion` SHALL remain the only code that writes the stamp.
 
-#### Scenario: A repo the strict reader refuses still reports its stamp
+#### Scenario: A file the strict reader refuses still reports its stamp
 
-- **WHEN** `upgrade` runs on a repo whose `state.json` fails `shapeProblem` and carries `pmVersion: "0.30.0"`
-- **THEN** the migration gate reads `0.30.0` from the frozen reader
+- **WHEN** the frozen reader is given the text of a `state.json` that fails `shapeProblem` and carries `pmVersion: "0.30.0"` (unit rung, no repository)
+- **THEN** it returns `{kind:"ok", version:"0.30.0"}`. This scenario claims nothing about `upgrade` on such a repo: `upgrade` calls `loadState()` (`migrations.mjs:228`) before it reads the
+  stamp (`:234`), and `loadState` throws `StateUnreadableError` on a shape refusal (`state.mjs:92-97`, `store.mjs:717`), so a refused file stops `upgrade` before the stamp is read.
 
 #### Scenario: Sweep over readers
 
@@ -103,7 +104,7 @@ unchanged by a second application.
 
 A functional test SHALL run the real `upgrade` twice and `verify-state` per fixture in a hermetic temp repository, excluded
 from the default run and triggered by changes to `migrations.mjs`, `version-field.mjs`, `store.mjs` or `rules.mjs`. Its
-assertion-rung twin of the same id SHALL run on every commit and add at most 2 seconds to the default run.
+assertion-rung twin of the same id SHALL run on every commit and add at most the budget task 1.6 enforces (set at 2 seconds, measured there with `/usr/bin/time -l`) to the default run.
 
 #### Scenario: Drift script demands the twin
 
