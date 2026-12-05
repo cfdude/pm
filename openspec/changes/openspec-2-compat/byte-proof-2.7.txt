@@ -1,0 +1,11 @@
+byte proof for the message rewrite: 9 rewritten literals, 0 mismatches
+
+OK   scripts/lib/rules.mjs:600 (string) "   are WRITES to `.conductor/state.json`, not sentences. Applying a communication preference"
+OK   scripts/lib/rules.mjs:674 (string) "2. For each item, check `.conductor/state.json` for an epic whose `externalUrl` matches that"
+OK   scripts/lib/rules.mjs:832 (template) "     then run ` --minimal \"<what>\"` so it is recorded in `.conductor/detours.log`."
+OK   scripts/lib/rules.mjs:838 (string) "     NEVER hand-edit `.conductor/state.json` to push or pop a frame. The verb IS the"
+OK   scripts/lib/rules.mjs:845 (string) "2. **State of record is `.conductor/state.json`.** After any change to epics, status,"
+OK   scripts/lib/rules.mjs:868 (string) "   `.conductor/honcho-memories.log`; paste it into your Honcho tool call. `pop-detour` prints"
+OK   scripts/lib/rules.mjs:924 (string) "An epic's `autonomy` block (`.conductor/state.json`) can grant it broad execution trust —"
+OK   scripts/lib/rules.mjs:1030 (string) "mode this guards against is silent: hand-editing `.conductor/state.json` to flip a story's"
+OK   scripts/lib/rules.mjs:1076 (string) "non-authoritative echo, `.conductor/state.json` stays the sole source of truth. If the"

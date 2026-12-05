@@ -9,8 +9,9 @@
 //
 // THE ALLOWLIST SHRINKS TASK BY TASK. It started (2.3) holding every file that spelled the name; each site task of group 2 moves its
 // file onto the resolver and deletes its row in the SAME commit. A row whose count no longer matches fails as STALE, so a row cannot
-// linger after its file moved and a second copy cannot hide behind a first. The migration chain and historical fixtures the design
-// allows to keep the literal are not engine modules under this scan, so the list is expected to end EMPTY after 2.7.
+// linger after its file moved and a second copy cannot hide behind a first. It is EMPTY since 2.7: the migration chain and the historical
+// fixtures the design allows to keep the literal are not engine modules under this scan, and no migration entry holds it (the design's
+// "allowlisting the migration chain" turned out to be needed by nobody).
 
 import "../fixtures/record-isolation.mjs";
 import { test } from "node:test";
@@ -31,9 +32,7 @@ const engineFiles = () => [
 ];
 
 /** Sweep (a)'s allowlist: `{ file, count, why }`, `count` being the code lines of that file that carry the literal. */
-export const ALLOWLIST = [
-  { file: "scripts/lib/rules.mjs", count: 9, why: "2.7 kind E: rules-text lines" },
-];
+export const ALLOWLIST = [];
 
 /** Sweep (a): every code line outside HOME that spells the directory, and every allowlist row whose count is wrong. `files` is `{ rel: code }`. */
 export function sweepLiteral(files, allowlist = ALLOWLIST) {

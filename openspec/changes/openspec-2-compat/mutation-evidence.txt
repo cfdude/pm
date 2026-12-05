@@ -674,3 +674,111 @@ result: SURVIVED (exit 0)
 - "an update-epic withdrawal refusal names the wrong file" SURVIVED: it is one of three read-back refusals (--attribute-commit, --withdraw-commit,
   --withdraw-gate-review did not land) that fire only when a concurrent writer undoes a save, a race no in-process test forges (update-epic.mjs comments say so).
   Nothing in the suite prints them. Those three sites are pinned by byte-proof-2.6.txt alone, which evaluates each rewritten literal against the original text.
+
+## 2.7 rules text line 1 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'WRITES to `" + repoRel("state.json")' -> 'WRITES to `" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (1.468875ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (0.509791ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (0.457917ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.407958ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (0.404334ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (0.414167ms)
+
+## 2.7 rules text line 2 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'check `" + repoRel("state.json")' -> 'check `" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (1.785375ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.655708ms)
+  ✖ 2.1 golden rules/hermes--github-inward.md is byte-identical to the committed capture (0.560709ms)
+  ✖ 2.1 golden rules/hermes--github-with-secondary.md is byte-identical to the committed capture (0.509291ms)
+  ✖ 2.1 golden rules/codex--github-inward.md is byte-identical to the committed capture (0.411625ms)
+  ✖ 2.1 golden rules/codex--github-with-secondary.md is byte-identical to the committed capture (0.337417ms)
+
+## 2.7 rules text line 3 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'recorded in \`${repoRel("detours.log")}\`' -> 'recorded in \`${repoRel("detour.log")}\`'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (1.850458ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (0.669667ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (0.63975ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.589083ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (0.593375ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (0.543667ms)
+
+## 2.7 rules text line 4 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'NEVER hand-edit `" + repoRel("state.json")' -> 'NEVER hand-edit `" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (1.757666ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (0.60525ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (0.565042ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.5345ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (0.533375ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (0.455958ms)
+
+## 2.7 rules text line 5 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'State of record is `" + repoRel("state.json")' -> 'State of record is `" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (1.87125ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (0.687084ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (0.636125ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.5895ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (0.596458ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (0.578208ms)
+
+## 2.7 rules text line 6 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'repoRel("honcho-memories.log")' -> 'repoRel("honcho-memory.log")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (1.241209ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (0.424417ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (0.407084ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.39175ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (0.385084ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (0.341917ms)
+
+## 2.7 rules text line 7 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'block (`" + repoRel("state.json")' -> 'block (`" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (1.248125ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (0.446666ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (0.409666ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (0.398375ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (0.388708ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (0.356ms)
+
+## 2.7 rules text line 8 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'hand-editing `" + repoRel("state.json")' -> 'hand-editing `" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--no-tracker.md is byte-identical to the committed capture (3.521792ms)
+  ✖ 2.1 golden rules/claude-code--github-inward.md is byte-identical to the committed capture (1.610125ms)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (1.221667ms)
+  ✖ 2.1 golden rules/claude-code--github-with-secondary.md is byte-identical to the committed capture (1.3485ms)
+  ✖ 2.1 golden rules/claude-code--review-off.md is byte-identical to the committed capture (1.278791ms)
+  ✖ 2.1 golden rules/claude-code--review-thorough.md is byte-identical to the committed capture (1.104ms)
+
+## 2.7 rules text line 9 names the wrong record file
+file: scripts/lib/rules.mjs
+mutation: 'non-authoritative echo, `" + repoRel("state.json")' -> 'non-authoritative echo, `" + repoRel("state.jsn")'
+command: node --test scripts/test/assert/path-goldens.test.mjs
+result: KILLED (exit 1)
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (1.388458ms)
+  ✖ 2.1 golden rules/hermes--jira-outward.md is byte-identical to the committed capture (0.485709ms)
+  ✖ 2.1 golden rules/codex--jira-outward.md is byte-identical to the committed capture (0.428375ms)
+  ℹ fail 3
+  ✖ failing tests:
+  ✖ 2.1 golden rules/claude-code--jira-outward.md is byte-identical to the committed capture (1.388458ms)

@@ -12,6 +12,7 @@
 import { DOCS_INDEX_URL, DOCS_MCP_URL, escapeControls } from "./constants.mjs";
 import { AGENT_OUTCOMES } from "./archive-gate.mjs";
 import { loadState, StateUnreadableError } from "./state.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** These readers fall back to a default when state cannot be consulted — EXCEPT when the file is
  *  present and unreadable. A rules block rendered from a guessed "no tracker, standard review" would
@@ -597,7 +598,7 @@ export const reportingLines = (platform = "claude-code") => [
   "   `--reason`, `--no-deferrals` or the deferrals it stands in for, a gate verdict or its",
   "   withdrawal (`--withdraw-gate-review`), `--attribute-commit` or `--withdraw-commit`,",
   "   `--notify`, `record-reconcile`, `record-cross-spec-review` — these",
-  "   are WRITES to `.conductor/state.json`, not sentences. Applying a communication preference",
+  "   are WRITES to `" + repoRel("state.json") + "`, not sentences. Applying a communication preference",
   "   to one is data loss, not brevity.",
   "2. **A report another AGENT reads back is a wire format and does not bend.** The",
   "   `hierarchy-child-executor`'s `STATUS/DONE/DECISIONS/CONCERNS` block, the",
@@ -671,7 +672,7 @@ function inwardListStep(tracker, sys, scope) {
  *  archived-holder rule cannot hold in one procedure and not the other). Reads the record; reading `.conductor/state.json` is not an edit, and pm
  *  ships no `/pm:epic list` command to point at. */
 const dedupStep = () => [
-  "2. For each item, check `.conductor/state.json` for an epic whose `externalUrl` matches that",
+  "2. For each item, check `" + repoRel("state.json") + "` for an epic whose `externalUrl` matches that",
   "   item's URL — if so, skip it (already mirrored; re-running sync must never create a duplicate",
   "   epic for the same item). Match on `externalUrl` when both sides carry one, never on a bare",
   "   `externalId`: item numbers are unique only within one tracker/repo, so two trackers can each",
@@ -829,20 +830,20 @@ export function rulesBlock(tracker, reviewMode, secondaryTrackers = [], platform
     "",
     "1. **Detours** — when something blocks the active epic, CLASSIFY before fixing:",
     "   - *Minimal* (small, self-contained, no design ambiguity): fix → test → commit → push,",
-    `     then run \`${pmCmd(platform, "detour")} --minimal "<what>"\` so it is recorded in \`.conductor/detours.log\`.`,
+    `     then run \`${pmCmd(platform, "detour")} --minimal "<what>"\` so it is recorded in \`${repoRel("detours.log")}\`.`,
     "     Then resume.",
     `   - *Substantial* (own design / changes shared behavior / multi-step): run \`${pmCmd(platform, "detour")}\`.`,
     "     It becomes its own epic in the appropriate lane (OpenSpec proposal, Superpowers plan,",
     "     etc.). Register that epic FIRST, then PUSH the current one onto the detour stack with",
     "     `push-detour <parent> --detour <new-id> --reason \"<why>\" (--reconcile | --no-reconcile)`.",
-    "     NEVER hand-edit `.conductor/state.json` to push or pop a frame. The verb IS the",
+    "     NEVER hand-edit `" + repoRel("state.json") + "` to push or pop a frame. The verb IS the",
     "     transition, and it is what supplies the validation, the write-conflict guard, the",
     "     read-back verification and the Honcho line a hand-edit has none of. Exactly one of the",
     "     two reconcile flags is REQUIRED and there is no default: whether the detour can",
     "     invalidate the paused epic's plan is a judgment, and a default makes an absent decision",
     "     look like a considered one. Say `--reconcile` unless you are certain the detour touches",
     "     nothing the paused epic depends on.",
-    "2. **State of record is `.conductor/state.json`.** After any change to epics, status,",
+    "2. **State of record is `" + repoRel("state.json") + "`.** After any change to epics, status,",
     `   priority, or the detour stack, re-render with \`${pmCmd(platform, "status")}\`. Never hand-edit \`PROJECT.md\`.`,
     `3. **Resuming after a detour** — use \`${pmCmd(platform, "resume")}\`, which pops the frame with`,
     "   `pop-detour [<paused-id>]` — again a verb, never a hand-edit. It removes the frame,",
@@ -865,7 +866,7 @@ export function rulesBlock(tracker, reviewMode, secondaryTrackers = [], platform
     "4. **Honcho** — on every PUSH and POP, also write a one-line memory to Honcho",
     "   (\"paused X for Y\" / \"resumed X, reconciled vs Y\") so the relationship survives outside",
     "   this repo. `push-detour` prints the PUSH line for you and logs it to",
-    "   `.conductor/honcho-memories.log`; paste it into your Honcho tool call. `pop-detour` prints",
+    "   `" + repoRel("honcho-memories.log") + "`; paste it into your Honcho tool call. `pop-detour` prints",
     "   the POP line only when nothing needs reconciling — with a gate armed, \"reconciled vs Y\" is",
     "   not yet true, so emit it with `honcho-memory pop <id> \"<detour>; reconcile = …\"` after the",
     "   verdict. The engine formats and logs; it never calls Honcho itself.",
@@ -921,7 +922,7 @@ export function rulesBlock(tracker, reviewMode, secondaryTrackers = [], platform
     ...(usage.autonomy ? [
     "## Epic-level autonomy",
     "",
-    "An epic's `autonomy` block (`.conductor/state.json`) can grant it broad execution trust —",
+    "An epic's `autonomy` block (`" + repoRel("state.json") + "`) can grant it broad execution trust —",
     "`level: \"off\"` by default (today's behavior, unchanged). Setting `level: \"autonomous\"`",
     "removes the need to ask before each phase transition, but NEVER removes a genuine safety stop.",
     "This is development-time only — it never covers actions with irreversible EXTERNAL side",
@@ -1027,7 +1028,7 @@ export function rulesBlock(tracker, reviewMode, secondaryTrackers = [], platform
     "working with this plugin — in this repo or any repo using it — don't just work around it",
     `and move on. File it: \`${pmCmd(platform, "feedback")} [bug|feature] "<summary>"\` against \`cfdude/pm\`, or ask`,
     "the user \"want me to file this as feedback?\" if you're not sure it's worth it. The failure",
-    "mode this guards against is silent: hand-editing `.conductor/state.json` to flip a story's",
+    "mode this guards against is silent: hand-editing `" + repoRel("state.json") + "` to flip a story's",
     "`done` flag (no CLI verb exists for it) recurred across several separate sessions before",
     `anyone reported it, even though \`${pmCmd(platform, "feedback")}\` existed the whole time. A filed issue is`,
     "cheap; an unreported recurring papercut is not — silent pain is where a product fails its",
@@ -1073,7 +1074,7 @@ export function rulesBlock(tracker, reviewMode, secondaryTrackers = [], platform
         `tracker-linked epic, pull the ${sys} issue + its child stories/subtasks with your own`,
         "tracker tools (the same ones you use for status sync) — that IS its source, not a local",
         "file alone. Mirror the preflight Q&A as a comment on the issue for visibility — this is a",
-        "non-authoritative echo, `.conductor/state.json` stays the sole source of truth. If the",
+        "non-authoritative echo, `" + repoRel("state.json") + "` stays the sole source of truth. If the",
         "tracker issue changes materially after the preflight snapshot, treat that as decision-rule",
         "item (d) — mid-run drift is a new genuine unknown, not something autonomy silently absorbs.",
       );
