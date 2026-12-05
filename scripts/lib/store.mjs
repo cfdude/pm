@@ -71,7 +71,7 @@ import {
   renderStampPath, statePath, writeConflictsLog,
 } from "./constants.mjs";
 import { currentArgv, currentCwd, currentEnv, currentSession, installedInvocation, invocation } from "./invocation.mjs";
-import { recordFile } from "./pm-paths.mjs";
+import { recordFile, repoRel } from "./pm-paths.mjs";
 
 // ─────────────────────────────── the artifact names ───────────────────────────────
 //
@@ -160,7 +160,7 @@ export class StatePersistError extends Error {
 
 /** The path every refusal names. Always this, relative to the project root, because STATE_PATH is
  *  always `<root>/.conductor/state.json` and every remedy below is a command run from that root. */
-export const STATE_DISPLAY_PATH = ".conductor/state.json";
+export const STATE_DISPLAY_PATH = repoRel("state.json");
 
 /** The whole refusal, as the top-level catch prints it (design D2). Every remedy is a SHELL command:
  *  gate-guard blocks the editing tools while the file is unreadable, and since the-guard-covers-every-
@@ -1004,7 +1004,7 @@ export function memoryStore(seed = undefined) {
       const { onConflict = "throw" } = opts;
       const expected = Number.isInteger(state.revision) ? state.revision : 0;
       const disk = readRecord();
-      if (disk.kind === "unreadable") throw new StateUnreadableError(`<memory>.conductor/${ARTIFACT.RECORD}`, disk.reason);
+      if (disk.kind === "unreadable") throw new StateUnreadableError(`<memory>${repoRel()}${ARTIFACT.RECORD}`, disk.reason);
       const diskBody = disk.kind === "ok" ? disk.state : {};
       const found = Number.isInteger(diskBody.revision) ? diskBody.revision : 0;
       const forced = currentArgv(invocation()).includes("--force");

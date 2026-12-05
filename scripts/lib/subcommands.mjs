@@ -174,12 +174,12 @@ export function init() {
   // is resolved with the platform this init would use, WITHOUT recording it.
   assertRulesBlockWritable(resolvePlatform({ platform: platformFlag(currentArgv().slice(3)) }, recorded));
   if (isInitialized()) {
-    errStream().write("conductor: already initialized (.conductor/state.json exists)\n");
+    errStream().write("conductor: already initialized (" + repoRel("state.json") + " exists)\n");
   } else {
     // save-report: exempt — the file does not exist on this branch (isInitialized() is false), so
     // the first write of defaultState() cannot compare equal to a disk pre-image there is none of.
     saveState(defaultState());
-    errStream().write("conductor: created .conductor/state.json\n");
+    errStream().write("conductor: created " + repoRel("state.json") + "\n");
   }
   ensureGitignore();
   for (const l of untrackInstruction()) errStream().write(l + "\n");
@@ -692,7 +692,7 @@ export function attributionNudge(state, ctx, commits, { short } = {}) {
   const bookkeeping = all.filter(c => !real.includes(c));
   if (!real.length) {
     return `ATTRIBUTION — ${shown(bookkeeping)} ${bookkeeping.length === 1 ? "is" : "are"} pm bookkeeping (only ` +
-      "`.conductor/` files, `PROJECT.md` and/or a change moved under `openspec/changes/archive/`) and needs no attribution." +
+      "`" + repoRel() + "` files, `PROJECT.md` and/or a change moved under `openspec/changes/archive/`) and needs no attribution." +
       heldNote;
   }
   const list = real.map(c => c.sha);
@@ -912,7 +912,7 @@ function runNudge(state, ctx, commits, attribution = null, event = "PostToolUse"
       "RECONCILE check on the paused parent epic. Write a one-line Honcho memory on resume." + retractPointer
     : autoLogged
     ? `${detected}. Diff shape (small, fix/chore-prefixed, unrelated to the active ` +
-      "epic) looks like a MINIMAL detour, so it was auto-logged to `.conductor/detours.log` " +
+      "epic) looks like a MINIMAL detour, so it was auto-logged to `" + repoRel("detours.log") + "` " +
       "as an AUTO-DETOUR entry." + retractPointer +
       // The attribution paragraph below names commits as the active epic's candidates; for a commit
       // named in both, the two are ALTERNATIVES, and saying so is what stops an agent doing both (#213).
@@ -1264,7 +1264,7 @@ export function logDetour() {
   render();
   errStream().write(logged
     ? "conductor: logged minimal detour\n"
-    : "conductor: NOT logged — this tree is detached, so nothing was written to .conductor/detours.log\n");
+    : "conductor: NOT logged — this tree is detached, so nothing was written to " + repoRel("detours.log") + "\n");
   if (logged && priorAtHead.length) {
     errStream().write(`conductor: note — HEAD ${escapeControls(priorAtHead[0].sha)} already carried ${priorAtHead.length} MINIMAL row(s) ` +
       "(the last reads: " + `"${escapeControls(priorAtHead[priorAtHead.length - 1].note || "")}"). ` +
@@ -1314,10 +1314,10 @@ export function retractDetour() {
         "nothing to retract (it may already be retracted, or the text differs)");
     }
     const row = candidates[candidates.length - 1];
-    if (!appendMinimalRetraction(row, reason)) die("conductor: this tree is detached, so no retraction was written to .conductor/detours.log\n");
+    if (!appendMinimalRetraction(row, reason)) die("conductor: this tree is detached, so no retraction was written to " + repoRel("detours.log") + "\n");
     render();
     errStream().write(`conductor: retracted the MINIMAL row for ${escapeControls(row.sha)} ("${wanted}") — ` +
-      "kept in .conductor/detours.log, hidden from PROJECT.md\n");
+      "kept in " + repoRel("detours.log") + ", hidden from PROJECT.md\n");
     return;
   }
 
@@ -1355,8 +1355,8 @@ export function retractDetour() {
   // mistakes: the first is the wrong commit, the second the wrong value.
   if (!matching.length) {
     refuse(full
-      ? `commit ${label} has no AUTO-DETOUR or DETOUR-COMMIT row to retract (it has no row in .conductor/detours.log)`
-      : `'${escapeControls(sha)}' resolves to no commit and matches no row in .conductor/detours.log`);
+      ? `commit ${label} has no AUTO-DETOUR or DETOUR-COMMIT row to retract (it has no row in ${repoRel("detours.log")})`
+      : `'${escapeControls(sha)}' resolves to no commit and matches no row in ${repoRel("detours.log")}`);
   }
   const derived = matching.filter(r => COMMIT_DERIVED_KINDS.has(r.kind));
   if (!derived.length) {
@@ -1371,7 +1371,7 @@ export function retractDetour() {
   }
   if (!full && !derived.some(r => r.sha === label)) label = derived[0].sha;
   if (!appendRetraction(label, derived.map(r => r.epic), reason)) {
-    die("conductor: this tree is detached, so no retraction was written to .conductor/detours.log\n");
+    die("conductor: this tree is detached, so no retraction was written to " + repoRel("detours.log") + "\n");
   }
   render();
   // Two stored shas where one begins with the other, for a commit that resolves to nothing, cannot be
@@ -1380,7 +1380,7 @@ export function retractDetour() {
   const shas = [...new Set(derived.map(r => r.sha))];
   const together = full ? [] : shas.filter(s => s !== label);
   errStream().write(`conductor: retracted ${derived.length} automatic row(s) for ${label} — ` +
-    "kept in .conductor/detours.log, hidden from PROJECT.md\n" +
+    "kept in " + repoRel("detours.log") + ", hidden from PROJECT.md\n" +
     (together.length
       ? `conductor: note — rows with sha ${together.map(escapeControls).join(", ")} were retracted together with ${label}: ` +
         "the commits no longer exist, so the log text cannot say whether they are one commit or two.\n"

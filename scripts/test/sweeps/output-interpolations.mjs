@@ -254,6 +254,26 @@ function builtRemedy(expr, names) {
   const stringy = ops.some(o => { const t = lex(o).contexts[0].tokens; return t.length === 1 && isStringy(t[0]); });
   return stringy && ops.every(o => { const t = lex(o).contexts[0].tokens; return (t.length === 1 && isLiteral(t[0])) || escapedCall(o.trim(), names); });
 }
+/** Is `e` (its tokens `toks`) a `+` chain, at depth 0, whose every operand is one literal token or a whole resolver call with literal arguments? */
+function plusChainOfLiteralsAndResolvers(e, toks, names) {
+  const operands = [];
+  let depth = 0, from = 0, sawPlus = false;
+  for (let k = 0; k < toks.length; k++) {
+    const t = toks[k];
+    if (t.kind === "punct" && ["(", "[", "{"].includes(t.text)) depth++;
+    else if (t.kind === "punct" && [")", "]", "}"].includes(t.text)) depth--;
+    else if (depth === 0 && t.kind === "punct" && t.text === "+") {
+      if (k === from) return false;
+      operands.push(e.slice(toks[from].start, toks[k - 1].end)); from = k + 1; sawPlus = true;
+    }
+  }
+  if (!sawPlus || from >= toks.length) return false;
+  operands.push(e.slice(toks[from].start, toks[toks.length - 1].end));
+  return operands.every((o) => {
+    const ot = lex(o).contexts[0].tokens;
+    return (ot.length === 1 && isLiteral(ot[0])) || resolverCall(o.trim(), names);
+  });
+}
 /** A whole call to a trusted RESOLVER whose arguments are all string literals (or none): `repoRel("state.json")`, `repoRel()`. Every value it
  *  can print is engine text. A non-literal argument (`repoRel(held.session)`) is not literal, and neither is a local that shadows the import. */
 function resolverCall(expr, names) {
@@ -413,6 +433,8 @@ function literalOnly(expr, names) {
   // A `+` chain of literals and templates only.
   const plusToks = lex(e).contexts[0].tokens;
   if (plusToks.length > 1 && plusToks.every((tk, k) => (k % 2 === 0 ? isLiteral(tk) : tk.kind === "punct" && tk.text === "+"))) return true;
+  // The same chain with a call to the trusted resolver among its operands: `"a " + repoRel("state.json") + " b"` (openspec-2-compat 2.6).
+  if (plusToks.length > 1 && plusChainOfLiteralsAndResolvers(e, plusToks, names)) return true;
   if (SIMPLE_ENGINE.some(r => r.test(e))) return true;
   const constant = CONSTANT_NAME.exec(e);
   if (constant && names.constant && names.constant(constant[1])) return true;

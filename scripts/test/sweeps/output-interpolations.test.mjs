@@ -234,3 +234,14 @@ test("mutant (2.5): repoRel is trusted only as the real import, and only with li
   const constantOfDynamic = sweepClaimWith(`${PM_PATHS_IMPORT}\nconst SHOWN = repoRel(globalThis.held.session);`, "SHOWN");
   assert.ok(unclassifiedInClaim(constantOfDynamic.findings, "SHOWN"), constantOfDynamic.findings.join("\n"));
 });
+
+test("2.6 a + chain of literals and repoRel calls is literal (alone and as a ternary branch); a dynamic operand makes it UNCLASSIFIED", () => {
+  const chain = sweepClaimWith(PM_PATHS_IMPORT, '"a " + repoRel("state.json") + " b"');
+  assert.deepEqual(chain.findings, [], chain.findings.join("\n"));
+  const ternary = sweepClaimWith(PM_PATHS_IMPORT, 'globalThis.held ? "a " + repoRel("spend/") + ")." : " none"');
+  assert.deepEqual(ternary.findings, [], ternary.findings.join("\n"));
+  const dynamic = sweepClaimWith(PM_PATHS_IMPORT, '"a " + repoRel(globalThis.held.session) + " b"');
+  assert.ok(unclassifiedInClaim(dynamic.findings, '"a " + repoRel(globalThis.held.session) + " b"'), dynamic.findings.join("\n"));
+  const rawOperand = sweepClaimWith(PM_PATHS_IMPORT, '"a " + repoRel("state.json") + globalThis.held.session');
+  assert.ok(unclassifiedInClaim(rawOperand.findings, '"a " + repoRel("state.json") + globalThis.held.session'), rawOperand.findings.join("\n"));
+});

@@ -188,6 +188,6 @@ export function recoverCreatedAt() {
   if (unrecoverable) {
     errStream().write(
       "   Unrecoverable means UNKNOWN, not unknowable: no commit in THIS checkout introduces " +
-      "those ids into .conductor/state.json. Re-run after fetching more history.\n");
+      "those ids into " + repoRel("state.json") + ". Re-run after fetching more history.\n");
   }
 }

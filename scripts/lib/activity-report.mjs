@@ -36,6 +36,7 @@ import { parseFlags, requireFlagValues } from "./add-epic.mjs";
 import { escapeControls, jsonText } from "./constants.mjs";
 import { die } from "./command-exit.mjs";
 import { currentArgv, errStream, outStream } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** Every event, oldest first, optionally scoped. Returns `{events, malformed, segmentsRead}`.
  *
@@ -238,11 +239,11 @@ export function buildReport(events, { currentRevision = null, malformed = 0 } = 
 }
 
 export function formatReport(r, { enabled = true, dir = activityDir() } = {}) {
-  const L = ["ACTIVITY — what this conductor actually did, from .conductor/activity/.", ""];
+  const L = ["ACTIVITY — what this conductor actually did, from " + repoRel("activity/") + ".", ""];
   // `enabled: null` is UNKNOWN — .conductor/state.json could not be read — and must read as neither
   // on nor off: a report silent about the flag reads as a log that is on.
   if (enabled === null) {
-    L.push("Whether the activity log is on is UNKNOWN: .conductor/state.json cannot be read.");
+    L.push("Whether the activity log is on is UNKNOWN: " + repoRel("state.json") + " cannot be read.");
     L.push("");
   } else if (!enabled) {
     L.push("The activity log is OFF for this repo (the default).");

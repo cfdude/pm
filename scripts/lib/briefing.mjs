@@ -25,6 +25,7 @@ import { resolvePlatform } from "./platform.mjs";
 import { briefProfileLines, resolveProfile } from "./execution-profile.mjs";
 import { briefGuardLines } from "./spend-guard.mjs";
 import { spendEnabled } from "./spend-switch.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** Every brief warning that prints an engine invocation, each `{id, render}` — THE registry
  *  buildBrief() renders them from, exported so the suite's Layer B builds a fixture for each entry
@@ -243,7 +244,7 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     // Name the count actually found, never the threshold: under >= they are the same number only
     // in the mildest case, and reporting "3" after a burst of 7 understates the very thing the
     // reader is being told to go look at.
-    L.push(`⚠ ${skipped} state writes skipped on conflict — a writer may be wedged (.conductor/write-conflicts.log)`);
+    L.push(`⚠ ${skipped} state writes skipped on conflict — a writer may be wedged (${repoRel("write-conflicts.log")})`);
     if (consume) consumeConflictWarning();
   }
 

@@ -32,22 +32,7 @@ const engineFiles = () => [
 
 /** Sweep (a)'s allowlist: `{ file, count, why }`, `count` being the code lines of that file that carry the literal. */
 export const ALLOWLIST = [
-  { file: "scripts/lib/activity-report.mjs", count: 2, why: "2.6 kind C: report text" },
-  { file: "scripts/lib/briefing.mjs", count: 1, why: "2.6 kind C: brief warning text" },
-  { file: "scripts/lib/created-at.mjs", count: 1, why: "2.6 kind C: a message" },
-  { file: "scripts/lib/dev-log.mjs", count: 1, why: "2.6 kind C: dev-log text" },
-  { file: "scripts/lib/overhead.mjs", count: 1, why: "2.6 kind C: overhead note" },
-  { file: "scripts/lib/refusal.mjs", count: 1, why: "2.6 kind C: refusal text" },
-  { file: "scripts/lib/render.mjs", count: 1, why: "2.6 kind C: the PROJECT.md source line" },
   { file: "scripts/lib/rules.mjs", count: 9, why: "2.7 kind E: rules-text lines" },
-  { file: "scripts/lib/save-report.mjs", count: 1, why: "2.6 kind C: STATE_UNCHANGED" },
-  { file: "scripts/lib/spend-tracking.mjs", count: 5, why: "2.6 kind C: warning and note text" },
-  { file: "scripts/lib/state.mjs", count: 1, why: "2.6 kind C: refusal path fallback" },
-  { file: "scripts/lib/store.mjs", count: 2, why: "2.6 kind C: STATE_DISPLAY_PATH and the memory-store label" },
-  { file: "scripts/lib/subcommands.mjs", count: 11, why: "2.6 kind C: messages" },
-  { file: "scripts/lib/update-epic.mjs", count: 3, why: "2.6 kind C: refusal text" },
-  { file: "scripts/lib/verb-effects.mjs", count: 21, why: "2.6 kind D: writes descriptions" },
-  { file: "scripts/lib/worktree-hygiene.mjs", count: 3, why: "2.6 kind C: refusal text" },
 ];
 
 /** Sweep (a): every code line outside HOME that spells the directory, and every allowlist row whose count is wrong. `files` is `{ rel: code }`. */

@@ -38,6 +38,7 @@ import { currentArgv, outStream } from "./invocation.mjs";
 import { parseFlags, requireFlagValues } from "./add-epic.mjs";
 import { isInitialized, loadState } from "./state.mjs";
 import { die } from "./command-exit.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 export const METHOD = "bytes/4";
 export const CORE = "core";
@@ -208,7 +209,7 @@ export function collectSurfaces(state, { platform = "claude-code", listings = []
   out.push(surface("brief:boards", boardsBytes));
   // The snapshot is WRITTEN to .conductor/brief.txt on PreCompact and read by nothing: it is not injected.
   out.push(surface("snapshot", byteSize(plain + "\n"), {
-    conditional: true, note: "written to .conductor/brief.txt on PreCompact; not injected into the context",
+    conditional: true, note: "written to " + repoRel("brief.txt") + " on PreCompact; not injected into the context",
   }));
   if (hooks.includes("gate-guard")) {
     out.push(surface("hook:gate-guard", byteSize(reconcileBlockMessage({ id: "<epic-id>" }, null)), {

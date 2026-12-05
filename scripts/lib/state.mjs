@@ -29,6 +29,7 @@ import {
   lockContent, lockHolderAlive, persistFailure, revisionOfText, sameLock, shapeProblem, storeOps,
   TIMEKEEPING_FIELDS, unreadableStateMessage, ARTIFACT,
 } from "./store.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 // RE-EXPORTED, so every existing importer of these from state.mjs is unchanged: `refusal.mjs`
 // (conflictExitCode, StateUnreadableError, unreadableStateMessage), `rules.mjs` and
@@ -120,7 +121,7 @@ export function loadState() {
   const store = storeOps();
   const read = store.readRecord();
   if (read.kind === "unreadable") {
-    throw new StateUnreadableError(store.resolve("state.json") || ".conductor/state.json", read.reason);
+    throw new StateUnreadableError(store.resolve("state.json") || repoRel("state.json"), read.reason);
   }
   const s = read.kind === "ok" ? read.state : null;
   const base = s ? { ...defaultState(), ...s } : defaultState();

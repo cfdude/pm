@@ -25,6 +25,7 @@ import { mainTreeDetached, resolveMainTree } from "./spend-tree.mjs";
 import { spendEnabled } from "./spend-switch.mjs";
 import { buildReport, hookVerbs, readListings } from "./overhead.mjs";
 import { matchableLessons } from "./lessons.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 export { DEVLOG_FILE } from "./dev-log-capture.mjs";
 
@@ -67,7 +68,7 @@ export function setDevLog() {
   const saved = saveState(state);
   reportSave(saved, {
     changed: `conductor: developer log ${arg}${arg === "on"
-      ? " — composition entries are captured by `spend`'s ingest into .conductor/spend/devlog.jsonl (counts only, never text)."
+      ? " — composition entries are captured by `spend`'s ingest into " + repoRel("spend/devlog.jsonl") + " (counts only, never text)."
       : " — nothing further is captured. What was already recorded is kept; `dev-log --clear --yes` removes it."}`,
     unchanged: `conductor: the developer log was already ${arg} — ${STATE_UNCHANGED}`,
   });
