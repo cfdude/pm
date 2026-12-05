@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": null,
+  "active": "openspec-2-compat",
   "epics": [
     {
       "id": "pm-fix-link-flag-validation-and-update",
@@ -17542,7 +17542,7 @@
       "id": "openspec-2-compat",
       "title": "Move pm to OpenSpec 2.x outright",
       "priority": "P1",
-      "status": "planned",
+      "status": "active",
       "role": "epic",
       "lane": "openspec",
       "links": [],
@@ -17559,10 +17559,11 @@
       "attributedCommits": [],
       "createdAt": "2026-11-23T04:23:01.633Z",
       "number": 1209,
-      "touchedAt": "2026-11-23T04:23:13.762Z",
+      "touchedAt": "2026-12-05T06:21:19.715Z",
       "whyNow": "OpenSpec 2.x is the new baseline; the other two releases build on its path resolver and version reader.",
       "release": "0.58.0",
-      "releaseJoinedAt": "2026-11-23T04:23:13.756Z"
+      "releaseJoinedAt": "2026-11-23T04:23:13.756Z",
+      "startedAt": "2026-12-05T06:21:19.711Z"
     },
     {
       "id": "pm-global-install",
@@ -17668,7 +17669,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2536,
+  "revision": 2537,
   "reviewMode": "standard",
   "releases": [
     {
