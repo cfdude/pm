@@ -46,3 +46,33 @@ result: KILLED (exit 1)
   ✖ failing tests:
   ✖ version-field: a suffix after the patch is ignored (0.508792ms)
   ✖ version-field: a build suffix is ignored (0.114916ms)
+
+## 1.3 applyMigrations made non-idempotent (re-runs migrations at the stamp)
+file: scripts/lib/migrations.mjs
+mutation: 'if (cmpVer(m.release, stamped) > 0) { m.apply(state); applied++; }' -> 'if (cmpVer(m.release, stamped) >= 0) { m.apply(state); applied++; }'
+command: node --test scripts/test/unit/apply-migrations.test.mjs
+result: KILLED (exit 1)
+  ✖ applyMigrations: skips migrations at or below the stamp (4.811125ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ applyMigrations: skips migrations at or below the stamp (4.811125ms)
+
+## 1.3 a MIGRATIONS entry removed (0.5.0)
+file: scripts/lib/migrations.mjs
+mutation: 'release: "0.5.0",' -> 'release: "0.5.1",'
+command: node --test scripts/test/unit/apply-migrations.test.mjs
+result: KILLED (exit 1)
+  ✖ applyMigrations: MIGRATIONS entries are never removed or reordered (the first eight releases are pinned; later ones append) (0.5365ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ applyMigrations: MIGRATIONS entries are never removed or reordered (the first eight releases are pinned; later ones append) (0.5365ms)
+
+## 1.3 a migration made non-idempotent (0.5.0 appends a link every run)
+file: scripts/lib/migrations.mjs
+mutation: 'e.links = (Array.isArray(e.links) ? e.links : []).map(normalizeLink).filter(Boolean);' -> 'e.links = (Array.isArray(e.links) ? e.links : []).map(normalizeLink).filter(Boolean); e.links.push("relates-to:zz:x");'
+command: node --test scripts/test/unit/apply-migrations.test.mjs
+result: KILLED (exit 1)
+  ✖ applyMigrations: re-running the WHOLE chain over its own output is still a no-op (each migration is idempotent) (0.896875ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ applyMigrations: re-running the WHOLE chain over its own output is still a no-op (each migration is idempotent) (0.896875ms)
