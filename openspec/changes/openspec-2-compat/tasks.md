@@ -12,6 +12,7 @@
 - **Rungs.** A VALUE the engine produced is a UNIT test (`scripts/test/unit/`, `unitTest()`); BYTES on disk (fixtures, docs,
   README, rules text files) are the assert rung (`scripts/test/assert/`); real git or a process is functional
   (`scripts/test/functional/`, twin of the same id); sweeps over source are `scripts/test/sweeps/`. See `.claude/agent-startup.md`.
+- **A deleting task lands its test dispositions in the SAME commit.** 3.3 and 3.4 delete the HOLD text and the RESIDUAL code; the tests that pin them are dispositioned by 3.5 and 3.6. Per-commit green is impossible if they land separately, so 3.3-3.6 are written task by task but committed together, or each deleting task carries its own tests.
 - **Certify.** Stage exactly, `node scripts/test/drift.mjs --phase pre-commit`, certify each bucket it names, commit plainly. Never `--no-verify`.
 - **Changeset.** `.changesets/openspec-2-compat.md`; `CHANGELOG.md` is consolidated at the cut. Zero runtime dependencies in the engine.
 - **Order (design D1).** Group 1 harness, group 2 resolver, groups 3 and 4 OpenSpec 2.x, group 5 floor wording, group 6 prose.
@@ -104,7 +105,7 @@
       `scripts/test/unit/openspec-addenda-rules.test.mjs` kept (rulesBlock's 13th-input contract is unchanged by 2.x); `scripts/test/functional/emitted-invocations.test.mjs` kept, with the
       `.claude/skills/openspec-bulk-archive-change/SKILL.md` fixture (~:3055) removed or repointed, since no engine path reads that file any more; the fixtures
       `scripts/test/fixtures/git-gateway-repo.mjs` (the `.claude/skills` and `.claude/commands/opsx` lsFiles op, :284) and `scripts/test/fixtures/git-gateway-capture.json` (the matching
-      capture, :385) lose that op TOGETHER, and the capture is regenerated, never hand-edited. Run the drift script after each deletion.
+      capture, :385) lose that op TOGETHER, and the capture is regenerated, never hand-edited. Also key a judged entry for `openspecSupportLine` in `scripts/test/sweeps/output-interpolations.judged.mjs` (:832 keys the deleted `openspecCurrencyLines()`). `openspecSupportLine` and the addenda use ONE directory predicate (`statSync().isDirectory()`), and each caller of the stamp reader keeps its own `absent` fallback (`changelog.mjs:25` null, `board.mjs:433` `pluginVersion()`, the migration gate `0.0.0`). Run the drift script after each deletion.
 - [ ] 3.7 **Size checks and golden re-baseline (group 3).** (a) Run `node scripts/conductor.mjs overhead --json` and record the WHOLE rules block bytes before and after group 3 (the unconditional
       addenda section grows every `openspec/` repo's block); (b) assert the session brief stays within `BRIEF_BYTE_CAP` (`scripts/lib/session-cost.mjs:25`, 16384) in the fullest brief fixture with the
       support line present; (c) re-baseline the 2.1 goldens (`generate.mjs --update-golden` for the history goldens; the hand-regenerated `scripts/test/fixtures/rules-0.5*.txt` captures per their
