@@ -830,3 +830,71 @@ result: KILLED (exit 1)
   ✖ failing tests:
   ✖ the local tag names exactly the machine-local artifacts (1.006792ms)
   ✖ isLocalArtifact answers for a name, and for a segment under a local prefix (0.159584ms)
+
+## 2.9 the bullet class drops +
+file: scripts/lib/epic-progress.mjs
+mutation: '(?:[-*+]|\d{1,9}[.)])' -> '(?:[-*]|\d{1,9}[.)])'
+command: node --test scripts/test/unit/checkbox-counter.test.mjs
+result: KILLED (exit 1)
+  ✖ checkbox counter: "+ [ ] a" counts 1, done 0 (0.472375ms)
+  ✖ checkbox counter: "+ [x] a" counts 1, done 1 (0.121417ms)
+  ✖ checkbox counter: the 8-shape probe file of verification-2x.txt counts 8 with 1 done, as OpenSpec 2.1.0 does (0.097584ms)
+  ✖ checkbox counter: CRLF line endings count the same as LF (0.065375ms)
+  ✖ checkbox counter: the lifecycle marker still excludes a task, on every bullet shape, and a marker inside a code span does not (0.074292ms)
+  ℹ fail 5
+
+## 2.9 ordered markers drop the paren form
+file: scripts/lib/epic-progress.mjs
+mutation: '\d{1,9}[.)])\s*\[' -> '\d{1,9}[.])\s*\['
+command: node --test scripts/test/unit/checkbox-counter.test.mjs
+result: KILLED (exit 1)
+  ✖ checkbox counter: "1) [ ] a" counts 1, done 0 (0.473541ms)
+  ✖ checkbox counter: "1) [X] a" counts 1, done 1 (0.109125ms)
+  ✖ checkbox counter: the 8-shape probe file of verification-2x.txt counts 8 with 1 done, as OpenSpec 2.1.0 does (0.09075ms)
+  ℹ fail 3
+  ✖ failing tests:
+  ✖ checkbox counter: "1) [ ] a" counts 1, done 0 (0.473541ms)
+
+## 2.9 the link guard is removed
+file: scripts/lib/epic-progress.mjs
+mutation: '\](?![([])|' -> '\]|'
+command: node --test scripts/test/unit/checkbox-counter.test.mjs
+result: KILLED (exit 1)
+  ✖ checkbox counter: "- [A](https://example.com)" counts 0, done 0 (0.469375ms)
+  ✖ checkbox counter: "- [1](./one)" counts 0, done 0 (0.103417ms)
+  ℹ fail 2
+  ✖ failing tests:
+  ✖ checkbox counter: "- [A](https://example.com)" counts 0, done 0 (0.469375ms)
+  ✖ checkbox counter: "- [1](./one)" counts 0, done 0 (0.103417ms)
+
+## 2.9 any marker counts as done
+file: scripts/lib/epic-progress.mjs
+mutation: '(m[1] ?? "").toLowerCase() === "x"' -> '(m[1] ?? "") !== ""'
+command: node --test scripts/test/unit/checkbox-counter.test.mjs
+result: KILLED (exit 1)
+  ✖ checkbox counter: "- [~] a" counts 1, done 0 (0.478958ms)
+  ✖ checkbox counter: "- [-] a" counts 1, done 0 (0.141375ms)
+  ✖ checkbox counter: "- [!] a" counts 1, done 0 (0.115666ms)
+  ✖ checkbox counter: the 8-shape probe file of verification-2x.txt counts 8 with 1 done, as OpenSpec 2.1.0 does (0.082958ms)
+  ✖ checkbox counter: CRLF line endings count the same as LF (0.069291ms)
+  ℹ fail 5
+
+## 2.9 the lifecycle exclusion is dropped
+file: scripts/lib/epic-progress.mjs
+mutation: '.includes(LIFECYCLE_MARKER)) { excluded++; continue; }' -> '.includes(LIFECYCLE_MARKER) && false) { excluded++; continue; }'
+command: node --test scripts/test/unit/checkbox-counter.test.mjs
+result: KILLED (exit 1)
+  ✖ checkbox counter: the lifecycle marker still excludes a task, on every bullet shape, and a marker inside a code span does not (0.500625ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ checkbox counter: the lifecycle marker still excludes a task, on every bullet shape, and a marker inside a code span does not (0.500625ms)
+
+## 2.9 a code-span marker excludes
+file: scripts/lib/epic-progress.mjs
+mutation: 'line.replace(/`[^`]*`/g, "").includes' -> 'line.includes'
+command: node --test scripts/test/unit/checkbox-counter.test.mjs
+result: KILLED (exit 1)
+  ✖ checkbox counter: the lifecycle marker still excludes a task, on every bullet shape, and a marker inside a code span does not (0.51375ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ checkbox counter: the lifecycle marker still excludes a task, on every bullet shape, and a marker inside a code span does not (0.51375ms)
