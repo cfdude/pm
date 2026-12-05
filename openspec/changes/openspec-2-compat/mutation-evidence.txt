@@ -177,3 +177,67 @@ result: KILLED (exit 1)
   ℹ fail 1
   ✖ failing tests:
   ✖ no engine module reads the version stamp except the frozen reader, the writer and the named allowlist (61.668291ms)
+
+## 2.2 recordPathRegex stops escaping the dot
+file: scripts/lib/pm-paths.mjs
+mutation: '${escapeRegex(LAYOUT.current)}' -> '${LAYOUT.current}'
+command: node --test scripts/test/unit/pm-paths.test.mjs scripts/test/assert/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ pm-paths: recordPathRegex has the gate-guard's exact source and matches the same arguments (0.519875ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ pm-paths: recordPathRegex has the gate-guard's exact source and matches the same arguments (0.519875ms)
+
+## 2.2 repoRel drops the separator for a bare call
+file: scripts/lib/pm-paths.mjs
+mutation: '`${LAYOUT.current}/${name}`' -> '`${LAYOUT.current}${name ? "/" + name : ""}`'
+command: node --test scripts/test/unit/pm-paths.test.mjs scripts/test/assert/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ pm-paths: repoRel is relative text with a forward slash, a trailing slash and a glob kept (0.471167ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ pm-paths: repoRel is relative text with a forward slash, a trailing slash and a glob kept (0.471167ms)
+
+## 2.2 hasRecordDir answers true for anything
+file: scripts/lib/pm-paths.mjs
+mutation: 'some((dir) => fs.existsSync(path.join(root, dir)))' -> 'some((dir) => fs.existsSync(path.join(root, dir)) || true)'
+command: node --test scripts/test/unit/pm-paths.test.mjs scripts/test/assert/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ pm-paths: hasRecordDir is true only once the record directory exists, and per root (0.815ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ pm-paths: hasRecordDir is true only once the record directory exists, and per root (0.815ms)
+
+## 2.2 recordFile ignores its root
+file: scripts/lib/pm-paths.mjs
+mutation: 'path.join(recordDir(root), name)' -> 'path.join(recordDir("/fixed"), name)'
+command: node --test scripts/test/unit/pm-paths.test.mjs scripts/test/assert/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ pm-paths: recordDir and recordFile are the paths the engine always built (0.412791ms)
+  ✖ pm-paths: readCandidates is the current path alone while the layout has no legacy folder (0.24125ms)
+  ✖ pm-paths: the root is per call, so two roots in one process each get their own result (0.084416ms)
+  ✖ constants: the six path names are wrappers that keep their pre-refactor values and their invocation default (0.115084ms)
+  ℹ fail 4
+  ✖ failing tests:
+
+## 2.2 a wrapper stops defaulting to the invocation root
+file: scripts/lib/constants.mjs
+mutation: 'statePath = (root = engineRoot()) => recordFile(root, "state.json")' -> 'statePath = (root = "/frozen") => recordFile(root, "state.json")'
+command: node --test scripts/test/unit/pm-paths.test.mjs scripts/test/assert/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ constants: the six path names are wrappers that keep their pre-refactor values and their invocation default (0.676416ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ constants: the six path names are wrappers that keep their pre-refactor values and their invocation default (0.676416ms)
+
+## 2.2 the layout gains a legacy folder
+file: scripts/lib/pm-paths.mjs
+mutation: 'legacy: Object.freeze([])' -> 'legacy: Object.freeze([".old"])'
+command: node --test scripts/test/unit/pm-paths.test.mjs scripts/test/assert/pm-paths.test.mjs
+result: KILLED (exit 1)
+  ✖ pm-paths: the layout is frozen and its legacy list is empty (1.424208ms)
+  ✖ pm-paths: readCandidates is the current path alone while the layout has no legacy folder (0.157666ms)
+  ✖ pm-paths: the root is per call, so two roots in one process each get their own result (0.124416ms)
+  ℹ fail 3
+  ✖ failing tests:
+  ✖ pm-paths: the layout is frozen and its legacy list is empty (1.424208ms)

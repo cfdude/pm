@@ -1286,3 +1286,9 @@ x("subcommands.mjs", "attributionNudge", { "untiedOutlet(state, epic, list, cmd)
 
 // ── gh#262: the OpenSpec addenda check
 j("openspec-addenda.mjs", "readGeneratedFiles", ALL, "sink-flow", "the directory-entry names it joins into repo-relative paths reach only openspecAddendaFindingLines, whose every line is returned through L.map(escapeControls); file CONTENT is never interpolated");
+
+// ── pm-paths.mjs (openspec-2-compat 2.2): the one module that spells the record directory's name
+x("pm-paths.mjs", "repoRel", {
+  "LAYOUT.current": 1,
+  "name": 1,
+}, "engine", "repoRel builds a repository-relative record path: the frozen layout's directory name and the name argument, which every call site passes as a string literal naming an engine artifact (state.json, activity/, spend/...); it reads no stored text and no user input");
