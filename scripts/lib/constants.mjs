@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { currentCwd, currentEnv, errStream, gitOps, invocation } from "./invocation.mjs";
 import { VERB_EFFECTS } from "./verb-effects.mjs";
-import { recordDir, recordFile } from "./pm-paths.mjs";
+import { hasRecordDir, recordDir, recordFile } from "./pm-paths.mjs";
 
 // ── the invocation's paths, as FUNCTIONS OF A CURRENT ROOT ────────────────────────────────────
 //
@@ -1901,7 +1901,7 @@ export function rootDivergence({ env = currentEnv(), cwd = currentCwd() } = {}) 
   const target = real(declared);
   const here = real(cwd);
   if (target === here) return null;
-  if (!fs.existsSync(path.join(here, ".conductor"))) return null;
+  if (!hasRecordDir(here)) return null;
   return { target, cwd: here };
 }
 

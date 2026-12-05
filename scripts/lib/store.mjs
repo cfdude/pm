@@ -71,6 +71,7 @@ import {
   renderStampPath, statePath, writeConflictsLog,
 } from "./constants.mjs";
 import { currentArgv, currentCwd, currentEnv, currentSession, installedInvocation, invocation } from "./invocation.mjs";
+import { recordFile } from "./pm-paths.mjs";
 
 // ─────────────────────────────── the artifact names ───────────────────────────────
 //
@@ -670,16 +671,16 @@ export function diskStore(ctx = invocation()) {
     if (name === ARTIFACT.RENDER_STAMP) return renderStampPath(root());
     if (name === ARTIFACT.DETOURS_LOG) return detoursLog(root());
     if (name === ARTIFACT.WRITE_CONFLICTS_LOG) return writeConflictsLog(root());
-    if (name === ARTIFACT.WRITE_CONFLICTS_LATCH) return path.join(conductorDir(root()), "write-conflicts.latch");
+    if (name === ARTIFACT.WRITE_CONFLICTS_LATCH) return recordFile(root(), "write-conflicts.latch");
     // NO CONSTANT DERIVES THIS ONE — it is built inline in subcommands.mjs today, which is why
     // task 5.1's constants sweep (twelve exported paths) does NOT reach it and why it is spelled
     // out here rather than imported. See 5.1's finding: a sweep that starts from the path
     // constants is a superset of nothing, and this artifact is the instance that proves it.
-    if (name === ARTIFACT.HONCHO_MEMORIES_LOG) return path.join(conductorDir(root()), "honcho-memories.log");
+    if (name === ARTIFACT.HONCHO_MEMORIES_LOG) return recordFile(root(), "honcho-memories.log");
     if (name === ARTIFACT.BRIEF) return briefPath(root());
-    if (name === ARTIFACT.SESSION_CLAIM) return path.join(conductorDir(root()), "session-claim.json");
+    if (name === ARTIFACT.SESSION_CLAIM) return recordFile(root(), "session-claim.json");
     if (name === ARTIFACT.PROJECT_MD) return projectMd(root());
-    return path.join(conductorDir(root()), name);   // activity/<segment>
+    return recordFile(root(), name);   // activity/<segment>
   };
 
   return {

@@ -38,6 +38,7 @@ import { checkedPositionals } from "./argv-surface.mjs";
 import { die } from "./command-exit.mjs";
 import { currentCwd, currentEnv } from "./invocation.mjs";
 import { profileDeltas } from "./execution-profile.mjs";
+import { recordFile } from "./pm-paths.mjs";
 
 /** Re-derived per call, like write-conflicts.mjs's: the tests cache-bust by moving
  *  CLAUDE_PROJECT_DIR, and a module-scope constant would freeze the first repo seen. */
@@ -45,7 +46,7 @@ export function activityRoot() {
   return currentEnv().CLAUDE_PROJECT_DIR || currentCwd();
 }
 export function activityDir() {
-  return path.join(activityRoot(), ".conductor", "activity");
+  return recordFile(activityRoot(), "activity");
 }
 
 /** Is the log on for this repo? Absent config means OFF — the issue's stated posture, and the
