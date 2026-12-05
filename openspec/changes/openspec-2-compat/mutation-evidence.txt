@@ -76,3 +76,30 @@ result: KILLED (exit 1)
   ℹ fail 1
   ✖ failing tests:
   ✖ applyMigrations: re-running the WHOLE chain over its own output is still a no-op (each migration is idempotent) (0.896875ms)
+
+## 1.5 one golden byte changed
+file: scripts/test/fixtures/history/expected/rich-0.26.0-jira-tracker.state.json
+mutation: one byte of the golden altered
+command: node --test scripts/test/assert/history-fixtures.test.mjs
+result: KILLED (exit 1)
+  AssertionError [ERR_ASSERTION]: rich-0.26.0-jira-tracker: the migrated state differs from its golden (regenerate with generate.mjs --update-golden and review the diff)
+
+## 1.5 a migration changes its output (0.3.0 stamps a different lane)
+file: scripts/lib/migrations.mjs
+mutation: 'if (!e.lane) e.lane = "openspec";' -> 'if (!e.lane) e.lane = "decision";'
+command: node --test scripts/test/assert/history-fixtures.test.mjs
+result: KILLED (exit 1)
+  ✖ history-fixtures: each fixture migrates to the current release, passes shapeProblem, equals its golden (15.082ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ history-fixtures: each fixture migrates to the current release, passes shapeProblem, equals its golden (15.082ms)
+
+## 1.5 reader answers wrong for the 0.2.0 shape
+file: scripts/lib/version-field.mjs
+mutation: 'return m ? { kind: "ok", version: m[1] } : { kind: "absent" };' -> 'return m ? { kind: "ok", version: m[1] } : { kind: "ok", version: "0.0.0" };'
+command: node --test scripts/test/assert/history-fixtures.test.mjs
+result: KILLED (exit 1)
+  ✖ history-fixtures: the reader's answer is pinned per fixture, with 0.2.0 as absent (0.57425ms)
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ history-fixtures: the reader's answer is pinned per fixture, with 0.2.0 as absent (0.57425ms)

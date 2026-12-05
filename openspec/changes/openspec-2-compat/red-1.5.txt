@@ -1,0 +1,11 @@
+RED for task 1.5: scripts/test/assert/history-fixtures.test.mjs run with the goldens absent (expected/ moved aside, the state before 1.4's goldens exist). It fails after 1.4 and before the goldens are in place; GREEN is the committed goldens plus this test, in the same commit.
+
+4:✖ history-fixtures: each fixture migrates to the current release, passes shapeProblem, equals its golden (1.322042ms)
+7:✖ history-fixtures: a golden that differs by one byte is a failure that names its fixture (0.224708ms)
+17:✖ failing tests:
+20:✖ history-fixtures: each fixture migrates to the current release, passes shapeProblem, equals its golden (1.322042ms)
+21:  Error: ENOENT: no such file or directory, open '/Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/history/expected/0.2.0.state.json'
+28:    code: 'ENOENT',
+34:✖ history-fixtures: a golden that differs by one byte is a failure that names its fixture (0.224708ms)
+35:  Error: ENOENT: no such file or directory, open '/Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/history/expected/rich-0.2.0-empty-epic-list-no-stamp.state.json'
+42:    code: 'ENOENT',
