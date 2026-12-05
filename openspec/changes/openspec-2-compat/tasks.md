@@ -39,12 +39,12 @@
 - [ ] 1.1 RED then GREEN (UNIT): `version-field.mjs` table: ok, suffix ignored, absent (no key, non-string, no semver, `{"version":1}`),
       unreadable (empty, truncated, array, `null`), file `shapeProblem` refuses still yields the stamp. Move `cmpVer` beside it, re-exported by
       `plugin-meta.mjs`. Save `red-1.1.txt`.
-- [ ] 1.2 Measure the distinct managed-block epochs across the 71 versions (design Q6) and record the count in `design.md`; fall back
-      to all 71 `CLAUDE.md` files only if the count makes content-addressing pointless.
+- [ ] 1.2 Measure the distinct managed-block epochs across the 72 versions (design Q6) and record the count in `design.md`; fall back
+      to all 72 `CLAUDE.md` files only if the count makes content-addressing pointless.
 - [ ] 1.3 RED then GREEN (UNIT/assert): extract `applyMigrations(state, stamped)` from `upgrade`; idempotence test; existing
       upgrade and migration tests pass unchanged. Save `red-1.3.txt`.
 - [ ] 1.4 Write `scripts/test/fixtures/history/generate.mjs` (Node built-ins, hand-run, never in a default run; flags: default = write fixtures, `--update-golden` = rewrite
-      goldens only, the single golden-regeneration mechanism for this change), generate the 71
+      goldens only, the single golden-regeneration mechanism for this change), generate the 72
       fixtures and goldens, hand-build about 15 rich fixtures (one per migration-bearing version), commit them.
 - [ ] 1.5 RED then GREEN (assert rung): migration twin and reader-table test over every fixture; mutate one golden byte and see
       it fail (R.8). Save `red-1.5.txt`.
@@ -78,11 +78,15 @@
       No `red-2.7.txt`.
 - [ ] 2.8 Tag machine-local `ARTIFACT` entries `local: true` (logs, brief, session claim, `spend/`, `commit-observe.json`, activity segments) with no effect;
       a test pins that the tag changes nothing (path, write and git-ignore treatment). RED `red-2.8.txt`.
+- [ ] 2.9 **Checkbox-counter parity (found by 0.2, `verification-2x.txt`).** OpenSpec 2.1.0 counts `+`, `1.` and `1)` bullets and `[~]` and `[]` boxes as tasks;
+      pm's `epic-progress.mjs` counts only `-`/`*` bullets with `[ xX]` (on an 8-task probe file OpenSpec counted 8 and pm 4). Decide at task start, from the 0.2 record: either match
+      OpenSpec's counter (RED then GREEN, UNIT, one table of bullet and box shapes) or state the difference in README and `commands/status.md` and pin it with a test. pm's own tasks.md uses only `- [ ]`
+      and is unaffected. Save `red-2.9.txt` if code changes.
 
 ## 3. OpenSpec 2.x (spec: openspec-2-support, emitted-instructions)
 
 - [ ] 3.1 RED then GREEN (UNIT): `openspec-ops.mjs` frozen map for `propose`, `apply`, `archive`, `sync`, `update`, `explore`; unit test per entry
-      (`skill` from 0.2's record; `invoke` from 0.2's record, or marked UNVERIFIED in the entry's comment where 0.2 could not confirm it). Save `red-3.1.txt`.
+      (`skill` from 0.2's record; `invoke` from 0.2's record, or marked UNVERIFIED in the entry's comment where 0.2 could not confirm it; 0.2 confirmed only `/openspec-propose`, so the other five `invoke` entries are marked UNVERIFIED). Save `red-3.1.txt`.
 - [ ] 3.2 RED then GREEN (UNIT, plus a SWEEP over `scripts/`): every engine emitter interpolates the map (`rules.mjs:369`, `briefing.mjs:283`, `subcommands.mjs:604,715`, `openspec-addenda.mjs:44-46`);
       comments that only describe archiving are reworded. Add the `scripts/` sweep (`scripts/test/sweeps/`): the SLASH-FORM PATTERN is `/opsx:[a-z-]+` (any `opsx` slash command, not only
       `archive`); it scans `scripts/` EXCLUDING `scripts/test/`, comments INCLUDED, and its ALLOWLIST is exactly `scripts/lib/openspec-ops.mjs` (the one home of the slash form). Engine hits today:
@@ -118,7 +122,7 @@
 
 ## 4. Spawn env (spec: openspec-2-support)
 
-- [ ] 4.1 RED then GREEN (UNIT): rename `validateSpawnEnv` to `openspecSpawnEnv`, set the three variables over any input, apply at the validate site and the
+- [ ] 4.1 RED then GREEN (UNIT): rename `validateSpawnEnv` to `openspecSpawnEnv`, set the three variables over any input (0.2: `OPENSPEC_NO_UPDATE_CHECK=1` alone does NOT stop the telemetry call; `OPENSPEC_TELEMETRY=0` or `DO_NOT_TRACK=1` does, so all three stay set), apply at the validate site and the
       `--version` fallback; update `scripts/test/assert/gate1-validate-guard.test.mjs` (no alias). Save `red-4.1.txt`.
 - [ ] 4.2 RED then GREEN (sweep, via `fixtures/spawn-derivation.mjs`): every `execFileSync("openspec"` passes `env: openspecSpawnEnv(`; the existing
       "exactly two spawn sites" assert in `tool-currency.test.mjs` stays green. Save `red-4.2.txt`.
