@@ -144,13 +144,13 @@
 
 ## 6. Prose, README, docs (after group 3 is green)
 
-- [ ] 6.1 Name the operation and its `openspec-*` skill in the roughly 31 shipped mentions (`README.md`, `commands/{status,epic,upgrade,sync,cross-spec-review}.md`,
+- [x] 6.1 Name the operation and its `openspec-*` skill in the roughly 31 shipped mentions (`README.md`, `commands/{status,epic,upgrade,sync,cross-spec-review}.md`,
       `skills/`, `agents/reconciler.md`), derived with `rg -n "/opsx:" commands skills agents README.md`. RED: the shipped-surface sweep (zero `/opsx:` outside the
       allowlist) fails first. Save `red-6.1.txt`.
-- [ ] 6.2 README: the 2.x-only statement (DD section 6 draft), the Node floor (22.20.0 only if 0.2 confirmed it, else marked UNVERIFIED and cut), the unsupported-stores sentence, the telemetry gap (Q8),
+- [x] 6.2 README: the 2.x-only statement (DD section 6 draft), the Node floor (22.20.0 only if 0.2 confirmed it, else marked UNVERIFIED and cut), the unsupported-stores sentence, the telemetry gap (Q8),
       and the rewritten "Tool currency" passage: all of `README.md:1921-1955` (the drift and `--dry-run` bullets, the "about 260 bytes ... RESIDUAL" and MISSING prose, the closing
       "cannot tell" sentence) is rewritten to the 2.x behaviour; no `openspec update --dry-run` nudge survives (design D3).
-- [ ] 6.3 `.changesets/openspec-2-compat.md` with a Breaking line; claim any new command, skill or agent file in `docs/parity-ledger.json` (none expected; state it).
+- [x] 6.3 `.changesets/openspec-2-compat.md` with a Breaking line; claim any new command, skill or agent file in `docs/parity-ledger.json` (none expected; state it).
 
 ## R. Required task items (CLAUDE.md "The gate procedure", items 1 to 9)
 
