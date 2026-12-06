@@ -714,7 +714,7 @@ export function attributionNudge(state, ctx, commits, { short } = {}) {
   // would damage, since it lands after the reviewed range and makes the epic's own Gate 2 stale.
   const exclusion =
     "ONE exclusion: a commit that only moves or deletes a change's artifacts — the " +
-    `the \`${OPENSPEC_OPS.archive.skill}\` skill's move above all — is lifecycle bookkeeping and must NOT be attributed; it ` +
+    `\`${OPENSPEC_OPS.archive.skill}\` skill's move above all — is lifecycle bookkeeping and must NOT be attributed; it ` +
     "lands after the reviewed range, so attributing it makes this epic's own Gate 2 read stale.";
 
   if (candidates.length > 1) {

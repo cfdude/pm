@@ -178,3 +178,12 @@ unitTest("a hostile release id never reaches the nudge as a runnable command", a
   const out = attributionNudge(s, { active: false }, untiedCommit, { short: (x) => x.slice(0, 7) });
   assert.ok(!out.includes("\nINJECT"));
 });
+
+unitTest("the emitted exclusion names the archive skill once, with no doubled word", async () => {
+  const { attributionNudge } = await load();
+  const short = (sha) => sha.slice(0, 7);
+  const out = attributionNudge(suppressionState(), { active: false }, [{ sha: SHA(4), subject: "feat: fresh", files: ["b.md"] }], { short });
+  assert.match(out, /ONE exclusion/, "the exclusion clause is emitted");
+  assert.doesNotMatch(out, /\bthe the\b/i, "no doubled article in the emitted text");
+  assert.match(out, /— the `[^`]+` skill's move above all —/);
+});
