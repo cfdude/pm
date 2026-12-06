@@ -1,0 +1,69 @@
+✖ 4.1 the old export name does not exist (no alias) (0.939708ms)
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.107209ms)
+✖ 4.1 an update-check value the caller held is overridden (0.074ms)
+✖ 4.1 an empty env gets exactly the three variables (0.061917ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.693709
+
+✖ failing tests:
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 4.1 the old export name does not exist (no alias) (0.939708ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs]
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + [Function: validateSpawnEnv]
+  - undefined
+  
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs:13:10
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.107209ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs]
+  TypeError: openspecSpawnEnv is not a function
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs:19:15
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 4.1 an update-check value the caller held is overridden (0.074ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs]
+  TypeError: openspecSpawnEnv is not a function
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs:29:16
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 4.1 an empty env gets exactly the three variables (0.061917ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs]
+  TypeError: openspecSpawnEnv is not a function
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-spawn-env.test.mjs:33:20
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)

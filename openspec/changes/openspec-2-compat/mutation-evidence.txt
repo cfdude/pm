@@ -1167,3 +1167,75 @@ result: KILLED (exit 1)
 ℹ fail 1
 ✖ failing tests:
 ✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (53.472625ms)
+
+## 4.1 openspecSpawnEnv drops OPENSPEC_NO_UPDATE_CHECK
+file: scripts/lib/tool-currency.mjs
+mutation: ', OPENSPEC_NO_UPDATE_CHECK: "1" }' -> ' }'
+command: node --test scripts/test/unit/openspec-spawn-env.test.mjs
+result: KILLED (exit 1)
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.433042ms)
+✖ 4.1 an update-check value the caller held is overridden (0.108792ms)
+✖ 4.1 an empty env gets exactly the three variables (0.233833ms)
+ℹ fail 3
+✖ failing tests:
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.433042ms)
+
+## 4.1 openspecSpawnEnv drops DO_NOT_TRACK
+file: scripts/lib/tool-currency.mjs
+mutation: ', DO_NOT_TRACK: "1",' -> ','
+command: node --test scripts/test/unit/openspec-spawn-env.test.mjs
+result: KILLED (exit 1)
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.444083ms)
+✖ 4.1 an empty env gets exactly the three variables (0.252125ms)
+ℹ fail 2
+✖ failing tests:
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.444083ms)
+✖ 4.1 an empty env gets exactly the three variables (0.252125ms)
+
+## 4.1 openspecSpawnEnv drops OPENSPEC_TELEMETRY
+file: scripts/lib/tool-currency.mjs
+mutation: 'OPENSPEC_TELEMETRY: "0", DO_NOT_TRACK: "1", OPENSPEC_NO_UPDATE_CHECK' -> 'DO_NOT_TRACK: "1", OPENSPEC_NO_UPDATE_CHECK'
+command: node --test scripts/test/unit/openspec-spawn-env.test.mjs
+result: KILLED (exit 1)
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.436ms)
+✖ 4.1 an empty env gets exactly the three variables (0.261834ms)
+ℹ fail 2
+✖ failing tests:
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.436ms)
+✖ 4.1 an empty env gets exactly the three variables (0.261834ms)
+
+## 4.2 the --version spawn reverts to raw currentEnv()
+file: scripts/lib/tool-currency.mjs
+mutation: 'env: openspecSpawnEnv(currentEnv()),
+      });' -> 'env: currentEnv(),
+      });'
+command: node --test scripts/test/sweeps/openspec-spawn-env.test.mjs
+result: KILLED (exit 1)
+✖ 4.2 every execFileSync("openspec" in the engine passes env: openspecSpawnEnv( (10.974917ms)
+ℹ fail 1
+✖ failing tests:
+✖ 4.2 every execFileSync("openspec" in the engine passes env: openspecSpawnEnv( (10.974917ms)
+
+## 4.2 the validate spawn reverts to raw currentEnv()
+file: scripts/lib/tool-currency.mjs
+mutation: 'env: openspecSpawnEnv(currentEnv()),
+    });
+    return { state: "pass" }' -> 'env: currentEnv(),
+    });
+    return { state: "pass" }'
+command: node --test scripts/test/sweeps/openspec-spawn-env.test.mjs
+result: KILLED (exit 1)
+✖ 4.2 every execFileSync("openspec" in the engine passes env: openspecSpawnEnv( (11.221166ms)
+ℹ fail 1
+✖ failing tests:
+✖ 4.2 every execFileSync("openspec" in the engine passes env: openspecSpawnEnv( (11.221166ms)
+
+## 4.1 openspecSpawnEnv mutates its input instead of copying
+file: scripts/lib/tool-currency.mjs
+mutation: 'return { ...env, OPENSPEC_TELEMETRY: "0", DO_NOT_TRACK: "1", OPENSPEC_NO_UPDATE_CHECK: "1" };' -> 'return Object.assign(env, { OPENSPEC_TELEMETRY: "0", DO_NOT_TRACK: "1", OPENSPEC_NO_UPDATE_CHECK: "1" });'
+command: node --test scripts/test/unit/openspec-spawn-env.test.mjs
+result: KILLED (exit 1)
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.605208ms)
+ℹ fail 1
+✖ failing tests:
+✖ 4.1 all three variables are set over any input, and the input is unmodified (0.605208ms)

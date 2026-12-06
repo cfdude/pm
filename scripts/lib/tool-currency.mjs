@@ -65,12 +65,13 @@ const spawnTimeoutMs = () => {
 // either side of a timeout is exactly what made the drift line flap (gh#196).
 const spawnAnswers = new Map();
 
-/** The environment `openspec validate` is spawned with: the caller's, with OpenSpec's telemetry switched off.
- *  `validate` runs OpenSpec's preAction hook, which POSTs usage telemetry unless `OPENSPEC_TELEMETRY=0` or
- *  `DO_NOT_TRACK=1` (or `CI`) is set. pm is an instruction layer and opens no network connection, so it sets
- *  both, overriding whatever the user's shell says. (The old `--version` probe never ran that hook.) */
-export function validateSpawnEnv(env) {
-  return { ...env, OPENSPEC_TELEMETRY: "0", DO_NOT_TRACK: "1" };
+/** The environment EVERY engine spawn of `openspec` runs with: the caller's, with OpenSpec's telemetry and update check switched off.
+ *  `validate` runs OpenSpec's preAction hook, which POSTs usage telemetry unless `OPENSPEC_TELEMETRY=0` or `DO_NOT_TRACK=1` is set. pm is an
+ *  instruction layer and opens no network connection, so it sets all three, overriding whatever the user's shell says. Measured on 2.1.0
+ *  (verification-2x.txt item 8): `OPENSPEC_NO_UPDATE_CHECK=1` ALONE still calls the telemetry endpoint; either of the other two stops it.
+ *  A copy: the input object is never modified. Applied at both spawn sites (validate and `--version`). */
+export function openspecSpawnEnv(env) {
+  return { ...env, OPENSPEC_TELEMETRY: "0", DO_NOT_TRACK: "1", OPENSPEC_NO_UPDATE_CHECK: "1" };
 }
 
 /** Does `openspec validate <id> --strict` pass? `{state:"pass"}`, `{state:"fail", output}` (validate ANSWERED with a
@@ -82,7 +83,7 @@ export function runOpenspecValidate(id) {
   try {
     execFileSync("openspec", ["validate", id, "--strict"], {
       cwd: engineRoot(), encoding: "utf8", timeout: spawnTimeoutMs(), stdio: ["ignore", "pipe", "pipe"],
-      env: validateSpawnEnv(currentEnv()),
+      env: openspecSpawnEnv(currentEnv()),
     });
     return { state: "pass" };
   } catch (e) {
@@ -146,7 +147,7 @@ export function installedOpenspec() {
     try {
       const out = execFileSync("openspec", ["--version"], {
         cwd: engineRoot(), encoding: "utf8", timeout: spawnTimeoutMs(), stdio: ["ignore", "pipe", "ignore"],
-        env: currentEnv(),
+        env: openspecSpawnEnv(currentEnv()),
       });
       const m = String(out).match(SEMVER);
       answer = m ? { version: m[1] } : { unknown: true };

@@ -9,7 +9,7 @@
 // pm is an INSTRUCTION layer, never an INTEGRATION layer: it opens no network connection and calls no
 // external system. `openspec validate` is a LOCAL, READ-ONLY check of files on disk; it writes nothing. It DOES run
 // OpenSpec's preAction hook, which sends telemetry unless disabled, so the spawn sets OPENSPEC_TELEMETRY=0 and
-// DO_NOT_TRACK=1 (the spawn env in tool-currency.mjs). The ONLY argv this file passes
+// DO_NOT_TRACK=1 (`openspecSpawnEnv` in tool-currency.mjs). The ONLY argv this file passes
 // to the `openspec` binary besides `--version` is `validate <change-id> --strict`, and it is spawned from
 // tool-currency.mjs, the ONE module that owns the `openspec` spawn allowlist (conductor-35). The source scans in
 // scripts/test/functional/tool-currency.test.mjs (and its twin) name exactly
