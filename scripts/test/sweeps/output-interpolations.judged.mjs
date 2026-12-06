@@ -829,7 +829,13 @@ x("migrations.mjs", "upgrade", {
 }, "engine", "sections of the shipped CHANGELOG.md");
 x("migrations.mjs", "upgrade", {
   "l": 2,
-}, "escaped", "openspecCurrencyLines() returns its lines escaped (Gate 2 T-S2); optInLines() (gh#210) builds its lines from OPT_INS registry literals and state values it passes through escapeControls");
+}, "escaped", "openspecSupportLine() and openspecAddendaLines() return their lines escaped (Gate 2 T-S2; openspec-2-compat 3.3); optInLines() (gh#210) builds its lines from OPT_INS registry literals and state values it passes through escapeControls");
+x("rules.mjs", "GATE_PROCEDURE_ITEMS", {
+  "OPENSPEC_OPS.apply.skill": 1,
+}, "engine", "a string from the frozen map in openspec-ops.mjs (openspec-2-compat 3.2): the 2.x apply skill's name, engine text, never caller text");
+x("subcommands.mjs", "attributionNudge", {
+  "OPENSPEC_OPS.archive.skill": 1,
+}, "engine", "a string from the frozen map in openspec-ops.mjs (openspec-2-compat 3.2): the 2.x archive skill's name, engine text, never caller text");
 x("opt-ins.mjs", "optInLines", {
   "summary": 1,
   "o.missing": 1,
@@ -1285,4 +1291,9 @@ x("subcommands.mjs", "untiedOutlet", {
 x("subcommands.mjs", "attributionNudge", { "untiedOutlet(state, epic, list, cmd)": 1 }, "passthrough", "untiedOutlet()'s text, composed and escaped where it was built (see its judgment)");
 
 // ── gh#262: the OpenSpec addenda check
-j("openspec-addenda.mjs", "readGeneratedFiles", ALL, "sink-flow", "the directory-entry names it joins into repo-relative paths reach only openspecAddendaFindingLines, whose every line is returned through L.map(escapeControls); file CONTENT is never interpolated");
+
+// ── pm-paths.mjs (openspec-2-compat 2.2): the one module that spells the record directory's name
+x("pm-paths.mjs", "repoRel", {
+  "LAYOUT.current": 1,
+  "name": 1,
+}, "engine", "repoRel builds a repository-relative record path: the frozen layout's directory name and the name argument, which every call site passes as a string literal naming an engine artifact (state.json, activity/, spend/...); it reads no stored text and no user input");

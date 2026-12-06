@@ -1,0 +1,15 @@
+Task 1.6 cost record. Measured 2026-12-05 on macOS (Darwin 27.2.0), Node v26.13.1, with /usr/bin/time -l.
+Budget: the default tier (the assertion-rung twin) adds at most 2 s per run; it is enforced in the twin itself (its last test) and was inflated in R.8.
+
+== DEFAULT TIER: node --test scripts/test/assert/history-fixtures.test.mjs (87 fixtures through the migration chain, in-process), three runs
+ 0.30 real 0.25 user 0.05 sys  97861632 maximum resident set size 
+ 0.28 real 0.25 user 0.04 sys  98041856 maximum resident set size 
+ 0.28 real 0.25 user 0.05 sys  97861632 maximum resident set size 
+(for scale, one existing small test file: node --test scripts/test/unit/version-field.test.mjs)
+ 0.24 real 0.21 user 0.04 sys  85180416 maximum resident set size 
+
+== TRIGGERED TIER: node --test scripts/test/functional/history-fixtures.test.mjs (87 fixtures x two real upgrades + verify-state, real git)
+ 23.09 real 4.02 user 4.62 sys  195510272 maximum resident set size 
+
+Reading: the default tier's own cost is the 'real' of the first block minus Node start-up (the version-field line); that difference is well under 2 s, so the budget holds.
+The triggered tier took 16.6 s and 23.1 s on two runs and about 190 MB peak in one process plus its child git processes, against a functional half that took about 4.5 minutes on 2026-09-30.

@@ -1,0 +1,87 @@
+R.1 call-site completeness sweep for openspec-2-compat (CLAUDE.md gate item 1)
+Derived mechanically with rg at HEAD 57897e85's parent a66d2d2e plus the "the the" fix, 2026-12-05. Never typed from design.md; compared with it at the end.
+Raw outputs: every command below was run exactly as R.1 lists it (zsh, rg 15; tests and fixtures included).
+
+== 1. OpenSpec operation names: rg -n "/opsx:" scripts commands skills agents README.md
+Result: 55 hits.
+  Engine, shipped markdown, agents, README (non-test, non-fixture): 1 hit, scripts/lib/openspec-ops.mjs:4, a comment in the sweep's ONE allowlisted home explaining why the form is retired.
+    Design "Call sites" listed emitters rules.mjs:369, briefing.mjs:283, subcommands.mjs:604,715, openspec-addenda.mjs:44-46, comments in nine more files, ~31 shipped prose mentions: all zero now.
+  Tests (scripts/test): 38 hits in 14 files, none an emitter: sweeps (opsx-slash.test.mjs 9, opsx-slash-shipped.test.mjs 8: patterns and discrimination cases), unit tests asserting ABSENCE
+    (openspec-emitters 4, openspec-ops 1, openspec-addenda 1, theme-b3 1), and retained literals in fixtures that feed task text to the marker logic or in comments
+    (functional/conductor-13 6, assert/conductor-13 1, functional/attribution-nudge 1 (a test title), assert/{archive-heal-claim,archived-progress,cross-spec-review,detour-frame-drop} 1 each,
+    fixtures/state-pre-disposition-walk.json 2: recorded history text).
+  Frozen historical fixtures (scripts/test/fixtures/history/blocks/*/CLAUDE.md): 16 hits, one per distinct historical managed block that said /opsx:apply. Intended: they are what old repos carried.
+Where the rule holds: every engine emitter, comment, command doc, skill, agent and README line. Guards: scripts/test/sweeps/opsx-slash.test.mjs (scripts/, comments included, allowlist = openspec-ops.mjs only)
+  and scripts/test/sweeps/opsx-slash-shipped.test.mjs (README.md, commands/, skills/, agents/, .claude-plugin/).
+Omissions, justified: (a) openspec/specs/ keeps historical "/opsx:archive" (conductor-record 3, emitted-instructions 1, gate-integrity 9, epic-disposition 1 hits): archived specs, task says keep.
+  (b) test literals above: fixtures for marker/archive text, not emitters. (c) history fixtures: frozen on purpose.
+Design vs derived: design said 35 test lines in 16 files; now 38 in 14 files (the new sweeps and absence tests add lines, rewritten tests removed some). No emitter missed by the design.
+FINDING (POLISH): task 3.2 says each retained test literal is "listed by derivation at this task, with its reason"; no such list is recorded in the change directory. The list above is that derivation; consider keeping it.
+
+== 2. The record directory name: rg -n "\.conductor" scripts/lib scripts/conductor.mjs ; rg -n 'path\.join\([^)]*"\.conductor"' scripts
+Result: 74 lines in 25 files (design: 158 lines in 35 files before the refactor). The path.join form: 383 hits, ALL under scripts/test (tests build fixture paths with the literal); in engine code: 1 hit,
+  scripts/lib/pm-paths.mjs:13, a comment.
+Every remaining engine line outside pm-paths.mjs (68 lines) was read: all are comments or doc-comments (conductor.mjs header 8, store.mjs 11, subcommands.mjs 10, gate-guard.mjs 9, verb-effects.mjs 5, constants.mjs 4, and one
+  or two each in 19 more files). The only code-position spelling in scripts/lib is LAYOUT.current in scripts/lib/pm-paths.mjs:21. A check for the quoted spellings ('.conductor, `.conductor, ".conductor, .conductor" outside comment lines
+  returned only pm-paths.mjs:21.
+Where the rule holds: all 24 other engine files route through recordDir/recordFile/repoRel/recordPathRegex. Guard: scripts/test/sweeps/pm-paths.test.mjs sweeps (a) literal outside a comment and (b) path.join with a
+  ".conductor" or conductorDir( argument; ALLOWLIST is empty.
+Omissions, justified: shipped markdown (commands/, skills/, agents/, README) keeps ".conductor/" until 0.59.0 (task R.1's own statement); comments keep the name because they describe the on-disk layout the user sees.
+Design vs derived: design counted 158/35 at authoring; the 84 code-position lines are gone. Nothing missed.
+Possible gap (NOT a defect today): the sweeps scan scripts/lib and scripts/conductor.mjs only. Hooks (hooks/) and scripts outside lib were not part of the design; rg of hooks/ for the literal is covered by the next
+  0.59.0 migration, not this change.
+
+== 3. Stamp readers: rg -n "pmVersion" scripts/lib ; rg -n "\.pmVersion" scripts/lib
+Result: 22 and 8 hits.
+  Frozen reader: scripts/lib/version-field.mjs:23 (parsed.pmVersion, over the file TEXT, no imports). Wrapped by state.mjs readStamp (97), stampOfRecord (113).
+  The four readers (design: migrations.mjs:234 gate, briefing.mjs:156, changelog.mjs:25, board.mjs:433): briefing.mjs:159 stampOfRecord; board.mjs:432 readStamp; changelog.mjs:25 stampedVersionOr; the migration gate through
+    stampedVersionOr/stampOfRecord (state.mjs). None reads .pmVersion directly any more.
+  Writer: scripts/lib/plugin-meta.mjs:110 `state.pmVersion = v` (design said :117).
+  Post-stamp OUTPUT reads, the sweep's named allowlist: migrations.mjs:274,276,282,293,336 (design said 260,262,268,279,324; lines moved).
+  Other mentions are comments or text (migrations.mjs:91,249,256, git.mjs:29, verb-effects.mjs:176, rules.mjs:809,1310, created-at.mjs:12, board.mjs:115-118 an option NAME, 387 a field name).
+Where the rule holds: every state-file stamp read. Guards: scripts/test/sweeps/version-field.test.mjs (reader has no imports; no .pmVersion read outside module, writer, allowlist), scripts/test/assert/stamp-readers.test.mjs.
+Omissions, justified: board.mjs:387 emits an option value it was handed, not a read of a record. Each caller keeps its own `absent` fallback (changelog null, board pluginVersion(), migration gate 0.0.0), per 3.6.
+Design vs derived: line numbers in design/tasks are stale (the file moved); the SET is the same.
+
+== 4. Spawns of openspec: rg -n 'execFileSync\("openspec"' scripts/lib ; rg -n "validateSpawnEnv" .
+Result: 2 spawn sites, both scripts/lib/tool-currency.mjs: :84 (validate, env at :86) and :148 (--version, env at :150); BOTH pass env: openspecSpawnEnv(currentEnv()). A wider search for other spawn forms of "openspec"
+  (execFile, spawn, spawnSync, execSync, array form) across scripts/ and hooks/ found none besides these two (the other hit is KNOWN_LANES, not a spawn).
+validateSpawnEnv: no code reference remains; hits are the proposal, design and plan docs, red-4.1.txt, and scripts/test/unit/openspec-spawn-env.test.mjs:13 asserting it is undefined (no alias, per 4.1).
+  The stale comment openspec-validate.mjs:12 now names openspecSpawnEnv.
+Where the rule holds: both sites. Guards: scripts/test/sweeps/openspec-spawn-env.test.mjs (every execFileSync("openspec" passes env: openspecSpawnEnv( ) and the "exactly two spawn sites" assert.
+Omissions: none. Design said line numbers 104/106 and 168/170: moved (84/86, 148/150).
+
+== 5. Directory predicate: rg -n "isDirectory\(\)" scripts/lib/tool-currency.mjs scripts/lib/openspec-addenda.mjs
+Result: 1 hit, tool-currency.mjs:32, inside hasOpenspecDir (the `openspec/` existence predicate). The two symlink-defect sites (tool-currency.mjs:216 and openspec-addenda.mjs:118, the deleted-skills scans) are GONE.
+  openspec-addenda.mjs:83 and :91 now import hasOpenspecDir from tool-currency.mjs.
+Design vs derived: the design/R.1 text says openspec-addenda.mjs:112 `hasOpenspecDir` "stays" as a different call. It no longer exists as a separate copy: 3.6 consolidated both into the ONE predicate in tool-currency.mjs. Same
+  behaviour (statSync().isDirectory() on openspec/), one site fewer. No symlink-dir scan of .claude/skills remains anywhere in scripts/lib.
+
+== 6. Floor wording: rg -n "Already at that tier" .
+Result: 25 hits, NONE in shipped surfaces. The design/R.1 expectation of a managed-block hit at CLAUDE.md:348 is STALE: CLAUDE.md:348 reads "At or above that tier: ask the user" (refreshed by `rules` in 5.2).
+  Remaining hits: change artifacts (design.md, tasks.md, specs/failure-floor/spec.md, red-5.1.txt, mutation-evidence.txt), the archived change stop-and-escalate-floor (design.md:67, mutation-evidence.txt:12), the guard code
+  and tests that FORBID the phrase (scripts/test/unit/stop-and-escalate-floor.test.mjs:59,62; scripts/test/assert/floor-mirrors.test.mjs:4,17), and the frozen historical block
+  scripts/test/fixtures/history/blocks/91de2dcc6c758691/CLAUDE.md:240.
+  skills/conductor/SKILL.md, commands/epic.md, commands/status.md, scripts/lib/rules.mjs: zero (the four former mirrors are fixed).
+Where the rule holds: rules.mjs item 9 on every platform, three shipped mirrors, managed block. Guards: stop-and-escalate-floor unit test, floor-mirrors assert test (4 mirrors).
+Omissions, justified: the archived change and the history fixture are records of what was said.
+
+== 7. Inverses (design "Inverses" re-examined)
+- Emit an op name: static frozen map (OPENSPEC_OPS), no inverse needed. Holds.
+- Set the spawn env (openspecSpawnEnv): no unset. Justified: a spawn that leaks telemetry has no use case; it copies, it does not mutate its input (mutation "openspecSpawnEnv mutates its input" killed).
+- Write the version stamp (stampVersion): no reset. Justified: a repo is never downgraded.
+- Retire the drift check and RESIDUAL detector: no un-retire. Justified: the state it measured does not exist under 2.x.
+- Add a fixture: removal is git revert; goldens regenerate with generate.mjs --update-golden. Holds.
+- LAYOUT.legacy is empty; reading a legacy folder is 0.59.0's inverse analysis. Holds.
+- ARTIFACT_LOCAL tag (2.8): its inverse is "untag": removing an entry. Not shipped as a verb, justified: it is a source table with no runtime setter. The tag has no effect (isLocalArtifact has no engine caller), pinned by test and
+  by the R.8 mutation added to mutation-evidence.txt.
+- Inverses the design did NOT name: (a) deleting the HOLD/drift text removed an operation ("hold generated artifacts"); its inverse (release a hold) went with it; nothing to ship. (b) PM_OPENSPEC_ADDENDA and the
+  RESIDUAL detector had a way to switch the section on; with the section unconditional on `openspec/` there is no off switch and none is wanted. Neither is a finding; stated for completeness.
+- DATA references: this change adds no field holding another record's id. Confirmed: no new state.json field in the diff (git diff 73ff3057^..HEAD -- scripts/lib/migrations.mjs shows no MIGRATIONS entry).
+
+== 8. Findings
+No unguarded sibling call site found. No code fixed under R.1.
+1. POLISH: retained /opsx: test literals have no recorded per-line reason (task 3.2 asked for it). Section 1 above is the derivation.
+2. POLISH: design/tasks line numbers (pmVersion, spawn, isDirectory, CLAUDE.md:348 expectation) are stale; the sets are right.
+3. NOTE: the design's "openspec-addenda.mjs:112 hasOpenspecDir stays" is superseded by 3.6's single predicate in tool-currency.mjs.
+4. DELIBERATE OMISSION (Gate 2 round 1): the shell scripts spell the record directory themselves and do not route through the resolver, e.g. scripts/agent-log.sh:15 (`dir="$root/.conductor/agent-logs"`). A shell script cannot import pm-paths.mjs; the .conductor literal is correct under the only layout 0.58.0 supports. Held for 0.59.0, with the layout-aware resolver work.

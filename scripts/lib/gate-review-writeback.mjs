@@ -68,7 +68,7 @@ export function recordGateReview() {
   // everything. (A Gate 2 `fail` carries its range too — refused below; only a Gate 1 `fail` may omit it.)
   // gh#177 — WHICH evidence a pass requires depends on WHICH GATE it is, because the two gates
   // review different things. Gate 2 reads an implementation range and must record it. Gate 1 is
-  // the SPEC review and runs before `/opsx:apply`, so at the moment its verdict is truthful there
+  // the SPEC review and runs before the `openspec-apply-change` skill, so at the moment its verdict is truthful there
   // is no implementation range in existence: demanding one produced a field satisfiable only with
   // a value of the wrong kind, and 0.40.0's own Gate 1 duly recorded its ARTIFACT commits, which
   // every consumer reading `baseSha..headSha` as an implementation range then read as one.

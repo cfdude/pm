@@ -20,6 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isInitialized } from "./state.mjs";
+import { recordDir } from "./pm-paths.mjs";
 import { ARTIFACT, storeOps } from "./store.mjs";
 import { die } from "./command-exit.mjs";
 import { activityDir, segments } from "./activity-log.mjs";
@@ -34,7 +35,7 @@ import { currentArgv, currentCwd, currentEnv, outStream } from "./invocation.mjs
 export { PURGE_KINDS };
 
 function conductorDir() {
-  return path.join(currentEnv().CLAUDE_PROJECT_DIR || currentCwd(), ".conductor");
+  return recordDir(currentEnv().CLAUDE_PROJECT_DIR || currentCwd());
 }
 
 /** `100`, `4K`, `10M`, `1G` → bytes; null when unparseable. */

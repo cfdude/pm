@@ -10,6 +10,7 @@ import { checkedPositionals } from "./argv-surface.mjs";
 import { escapeControls } from "./constants.mjs";
 import { die } from "./command-exit.mjs";
 import { outStream } from "./invocation.mjs";
+import { recordPathRegex } from "./pm-paths.mjs";
 
 /** `set-gate-guard <on|off>` — repo-level opt-in for a hard PreToolUse guard blocking
  *  source writes while the active epic still owes a reconcile. Off by default. This is
@@ -114,7 +115,7 @@ const NEVER_A_FILE = /^(\/dev\/|&)/;
  *  to the record: `.conductor/state.json.lock` is a different file and `.conductor/state.json.*`
  *  reaches only such files, and the engine's own lock refusal prints the literal path. A trailing
  *  `*` and only `*` — `?` and `[…]` are out of scope under the incomplete-by-construction rule. */
-const RECORD_PATH = /(^|\/)\.conductor(\*|\/(state\.json\*?|\*))?\/?$/;
+const RECORD_PATH = recordPathRegex();
 const ENGINE_PATH = /(^|\/)conductor\.mjs$/;
 const VARIABLE_REF = /^\$(\{[A-Za-z_][A-Za-z0-9_]*\}|[A-Za-z_][A-Za-z0-9_]*)$/;
 const IN_PLACE_EDITORS = ["sed", "gsed", "perl", "ruby"];

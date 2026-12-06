@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "active": "child",
+  "pmVersion": "<current>",
+  "platform": "claude-code",
+  "detourStack": [
+    {
+      "epic": "parent",
+      "detour": "child",
+      "reconcileOnResume": false
+    }
+  ],
+  "releases": [
+    {
+      "id": "0.51.0",
+      "status": "planned",
+      "members": [
+        "parent"
+      ]
+    }
+  ],
+  "mission": "keep work visible",
+  "projectName": "demo",
+  "epics": [
+    {
+      "id": "parent",
+      "title": "Epic parent",
+      "priority": "P2",
+      "status": "paused",
+      "role": "epic",
+      "lane": "superpowers",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1001
+    },
+    {
+      "id": "child",
+      "title": "Epic child",
+      "priority": "P0",
+      "status": "active",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1000
+    }
+  ],
+  "nextEpicNumber": 1002
+}

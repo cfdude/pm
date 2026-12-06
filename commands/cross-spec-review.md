@@ -18,7 +18,7 @@ and a shared flag allowlist four capabilities all needed to grow.
 
 ## When this fires
 
-**Any release holding two or more spec files, before `/opsx:apply`.** The count is FLAT across the
+**Any release holding two or more spec files, before the `openspec-apply-change` skill.** The count is FLAT across the
 release's member changes, so one change carrying six specs qualifies exactly as six changes
 carrying one each do. Also after any round of **concurrent amendment** — several agents editing
 interdependent specs in parallel is a distinct failure generator, and it is the case this gate was

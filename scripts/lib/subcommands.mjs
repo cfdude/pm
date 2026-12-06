@@ -31,6 +31,8 @@ import { requirePlatformFlag } from "./add-epic.mjs";
 import { checkedPositionals } from "./argv-surface.mjs";
 import { saveHookHeal } from "./hook-write.mjs";
 import { die } from "./command-exit.mjs";
+import { repoRel } from "./pm-paths.mjs";
+import { OPENSPEC_OPS } from "./openspec-ops.mjs";
 
 /** Ensure the conductor's GENERATED artifacts are git-ignored.
  *
@@ -46,37 +48,37 @@ import { die } from "./command-exit.mjs";
  *  EXPORTED so the untrack instruction reads the SAME list the ignore file is written from: a
  *  second copy would drift the first time an entry is added to one of them. */
 export const ENGINE_IGNORED = Object.freeze([
-  ".conductor/detours.log",
-  ".conductor/write-conflicts.log",
+  repoRel("detours.log"),
+  repoRel("write-conflicts.log"),
   // Its ROTATION (store.rotate(), rotateWriteConflictsLog). No `*.log` rule matches `.log.prev`,
   // so without this line it was an untracked file on every machine, the maintainer's included.
-  ".conductor/write-conflicts.log.prev",
+  repoRel("write-conflicts.log.prev"),
   // The Honcho outbox (`honcho-memory`, and every PUSH/POP line). Machine-local and append-only, so a
   // tracked copy conflicts on every merge. It was never listed: it stayed untracked only where a
   // GLOBAL `*.log` rule happened to cover it (the maintainer's ~/.gitignore_global does), and was a
   // permanently untracked file everywhere else — #106 again. A repo that already tracks it is now told
   // to untrack it (`untrackInstruction`), the same as for brief.txt.
-  ".conductor/honcho-memories.log",
+  repoRel("honcho-memories.log"),
   // The brief the SessionStart `brief` and PreCompact `snapshot` hooks rewrite (briefPath). It was
   // never here, so 14 of 24 pm-managed repos had COMMITTED it and every snapshot churned a tracked
   // file (0.50.0 Gate 2). Derived from state.json, which stays tracked, so nothing is lost. A repo
   // that already tracks it is told how to untrack it (untrackInstruction below) — an ignore line
   // alone does nothing for a file already in the index.
-  ".conductor/brief.txt",
+  repoRel("brief.txt"),
   // The contention latch is engine-written too (write-conflicts.mjs). Left out, every
   // pm-managed repo grows a permanently untracked file the moment writes contend — #106
   // exactly, in the release that fixes #106's sibling. upgrade() re-runs this
   // (migrations.mjs:71), so repos initialized before the latch existed pick it up.
-  ".conductor/write-conflicts.latch",
+  repoRel("write-conflicts.latch"),
   // The commit-nudge HEAD watermark (commit-watch.mjs). Engine-written on every Bash tool
   // call and per-checkout by nature — a worktree has its own HEAD — so tracking it would be
   // a merge conflict per commit as well as #106's untracked-file complaint.
-  ".conductor/commit-watch.json",
+  repoRel("commit-watch.json"),
   // commit-nudge-reads-the-whole-move: the observation record that replaces the watermark above
   // (commit-watch.mjs). A GLOB: its O_EXCL lock and the temp file of its rename start with its
   // name, and a hook killed mid-write leaves either behind. The exact commit-watch.json line
   // stays — 0.44.0 engines still write that file, and this function never removes a line.
-  ".conductor/commit-observe.json*",
+  repoRel("commit-observe.json*"),
   // #84's repo-level quiescence marker (claims.mjs). Per-checkout and per-session by nature —
   // it says "THIS session is mid-operation in THIS working tree" — so committing it would
   // publish one machine's transient state to everybody, on top of #106's untracked-file
@@ -87,22 +89,22 @@ export const ENGINE_IGNORED = Object.freeze([
   // in the same directory (claims.mjs), and the temp name starts with the marker's own name.
   // An existing exact `.conductor/session-claim.json` line is left in place — it is harmless, and
   // this function never removes a line it manages.
-  ".conductor/session-claim.json*",
+  repoRel("session-claim.json*"),
   // The state.json lock and its break file (state.mjs, design D4). Per-checkout and live only
   // for the duration of one save, so a stray one must never show up as an untracked file.
-  ".conductor/state.json.lock*",
+  repoRel("state.json.lock*"),
   // The save's temp file (state.mjs). Removed on every failure the process survives; a save
   // killed by a signal between its write and its rename still leaves one behind.
-  ".conductor/state.json.tmp*",
+  repoRel("state.json.tmp*"),
   // #111's activity segments. The whole DIRECTORY, not a glob of segment names: the names are
   // timestamped, so a per-file entry would need one line per segment forever. Same #106 rule —
   // engine-written, per-checkout, and useless to anyone but this working tree.
-  ".conductor/activity/",
+  repoRel("activity/"),
   // #106 + token-spend-tracking-per-epic: the spend ledger (rows, cursor, markers, timeline, lock).
   // Derived from Claude Code's own transcripts, machine-local and large, so it must never be
   // committed. The directory, not a file list, for the activity log's reason: it is written in the
   // MAIN working tree and its contents are the engine's to name.
-  ".conductor/spend/",
+  repoRel("spend/"),
 ]);
 
 /** Append every ENGINE_IGNORED entry the repository's .gitignore lacks. Never removes a line. */
@@ -173,12 +175,12 @@ export function init() {
   // is resolved with the platform this init would use, WITHOUT recording it.
   assertRulesBlockWritable(resolvePlatform({ platform: platformFlag(currentArgv().slice(3)) }, recorded));
   if (isInitialized()) {
-    errStream().write("conductor: already initialized (.conductor/state.json exists)\n");
+    errStream().write("conductor: already initialized (" + repoRel("state.json") + " exists)\n");
   } else {
     // save-report: exempt — the file does not exist on this branch (isInitialized() is false), so
     // the first write of defaultState() cannot compare equal to a disk pre-image there is none of.
     saveState(defaultState());
-    errStream().write("conductor: created .conductor/state.json\n");
+    errStream().write("conductor: created " + repoRel("state.json") + "\n");
   }
   ensureGitignore();
   for (const l of untrackInstruction()) errStream().write(l + "\n");
@@ -329,12 +331,12 @@ export function headSubject() {
  *  excluded: it's user-authored content, not purely engine-generated output, so a commit
  *  touching it could still be a real detour. */
 const CONDUCTOR_OWN_FILES = new Set([
-  ".conductor/state.json", "PROJECT.md", ".conductor/render-stamp.json",
+  repoRel("state.json"), "PROJECT.md", repoRel("render-stamp.json"),
   // Belt-and-braces: ensureGitignore() ignores the watermark, so it cannot normally appear in a
   // diff. It can in a repo that force-added it before the ignore existed, and a bookkeeping-only
   // commit must not stop looking like bookkeeping because an engine-written cache rode along.
-  ".conductor/commit-watch.json",
-  ".conductor/commit-observe.json",
+  repoRel("commit-watch.json"),
+  repoRel("commit-observe.json"),
 ]);
 
 /** Does this file list consist ENTIRELY of pm's own generated output?
@@ -601,7 +603,7 @@ export function isRecordedEpicWork(state, sha, subject, files, { filesOf = chang
   return files.every(f => touched.has(f));
 }
 
-/** A change archived by `/opsx:archive`: `openspec/changes/archive/<YYYY-MM-DD>-<id>/<rest>`. */
+/** A change archived by the `openspec-archive-change` skill: `openspec/changes/archive/<YYYY-MM-DD>-<id>/<rest>`. */
 const ARCHIVED_CHANGE_PATH = /^openspec\/changes\/archive\/(?:\d{4}-\d{2}-\d{2}-)?([^/]+)\/(.+)$/;
 const LIVE_CHANGE_PATH = /^openspec\/changes\/(?!archive\/)([^/]+)\/(.+)$/;
 
@@ -619,7 +621,7 @@ export function isAttributionBookkeeping(files) {
   if (!Array.isArray(files) || files.length === 0) return false;
   const archived = files.map(f => ARCHIVED_CHANGE_PATH.exec(f)).filter(Boolean);
   return files.every((f) => {
-    if (f === "PROJECT.md" || f.startsWith(".conductor/")) return true;
+    if (f === "PROJECT.md" || f.startsWith(repoRel())) return true;
     const a = ARCHIVED_CHANGE_PATH.exec(f);
     if (a) return files.includes(`openspec/changes/${a[1]}/${a[2]}`);
     const live = LIVE_CHANGE_PATH.exec(f);
@@ -691,7 +693,7 @@ export function attributionNudge(state, ctx, commits, { short } = {}) {
   const bookkeeping = all.filter(c => !real.includes(c));
   if (!real.length) {
     return `ATTRIBUTION — ${shown(bookkeeping)} ${bookkeeping.length === 1 ? "is" : "are"} pm bookkeeping (only ` +
-      "`.conductor/` files, `PROJECT.md` and/or a change moved under `openspec/changes/archive/`) and needs no attribution." +
+      "`" + repoRel() + "` files, `PROJECT.md` and/or a change moved under `openspec/changes/archive/`) and needs no attribution." +
       heldNote;
   }
   const list = real.map(c => c.sha);
@@ -712,7 +714,7 @@ export function attributionNudge(state, ctx, commits, { short } = {}) {
   // would damage, since it lands after the reviewed range and makes the epic's own Gate 2 stale.
   const exclusion =
     "ONE exclusion: a commit that only moves or deletes a change's artifacts — the " +
-    "`/opsx:archive` move above all — is lifecycle bookkeeping and must NOT be attributed; it " +
+    `\`${OPENSPEC_OPS.archive.skill}\` skill's move above all — is lifecycle bookkeeping and must NOT be attributed; it ` +
     "lands after the reviewed range, so attributing it makes this epic's own Gate 2 read stale.";
 
   if (candidates.length > 1) {
@@ -911,7 +913,7 @@ function runNudge(state, ctx, commits, attribution = null, event = "PostToolUse"
       "RECONCILE check on the paused parent epic. Write a one-line Honcho memory on resume." + retractPointer
     : autoLogged
     ? `${detected}. Diff shape (small, fix/chore-prefixed, unrelated to the active ` +
-      "epic) looks like a MINIMAL detour, so it was auto-logged to `.conductor/detours.log` " +
+      "epic) looks like a MINIMAL detour, so it was auto-logged to `" + repoRel("detours.log") + "` " +
       "as an AUTO-DETOUR entry." + retractPointer +
       // The attribution paragraph below names commits as the active epic's candidates; for a commit
       // named in both, the two are ALTERNATIVES, and saying so is what stops an agent doing both (#213).
@@ -1263,7 +1265,7 @@ export function logDetour() {
   render();
   errStream().write(logged
     ? "conductor: logged minimal detour\n"
-    : "conductor: NOT logged — this tree is detached, so nothing was written to .conductor/detours.log\n");
+    : "conductor: NOT logged — this tree is detached, so nothing was written to " + repoRel("detours.log") + "\n");
   if (logged && priorAtHead.length) {
     errStream().write(`conductor: note — HEAD ${escapeControls(priorAtHead[0].sha)} already carried ${priorAtHead.length} MINIMAL row(s) ` +
       "(the last reads: " + `"${escapeControls(priorAtHead[priorAtHead.length - 1].note || "")}"). ` +
@@ -1313,10 +1315,10 @@ export function retractDetour() {
         "nothing to retract (it may already be retracted, or the text differs)");
     }
     const row = candidates[candidates.length - 1];
-    if (!appendMinimalRetraction(row, reason)) die("conductor: this tree is detached, so no retraction was written to .conductor/detours.log\n");
+    if (!appendMinimalRetraction(row, reason)) die("conductor: this tree is detached, so no retraction was written to " + repoRel("detours.log") + "\n");
     render();
     errStream().write(`conductor: retracted the MINIMAL row for ${escapeControls(row.sha)} ("${wanted}") — ` +
-      "kept in .conductor/detours.log, hidden from PROJECT.md\n");
+      "kept in " + repoRel("detours.log") + ", hidden from PROJECT.md\n");
     return;
   }
 
@@ -1354,8 +1356,8 @@ export function retractDetour() {
   // mistakes: the first is the wrong commit, the second the wrong value.
   if (!matching.length) {
     refuse(full
-      ? `commit ${label} has no AUTO-DETOUR or DETOUR-COMMIT row to retract (it has no row in .conductor/detours.log)`
-      : `'${escapeControls(sha)}' resolves to no commit and matches no row in .conductor/detours.log`);
+      ? `commit ${label} has no AUTO-DETOUR or DETOUR-COMMIT row to retract (it has no row in ${repoRel("detours.log")})`
+      : `'${escapeControls(sha)}' resolves to no commit and matches no row in ${repoRel("detours.log")}`);
   }
   const derived = matching.filter(r => COMMIT_DERIVED_KINDS.has(r.kind));
   if (!derived.length) {
@@ -1370,7 +1372,7 @@ export function retractDetour() {
   }
   if (!full && !derived.some(r => r.sha === label)) label = derived[0].sha;
   if (!appendRetraction(label, derived.map(r => r.epic), reason)) {
-    die("conductor: this tree is detached, so no retraction was written to .conductor/detours.log\n");
+    die("conductor: this tree is detached, so no retraction was written to " + repoRel("detours.log") + "\n");
   }
   render();
   // Two stored shas where one begins with the other, for a commit that resolves to nothing, cannot be
@@ -1379,7 +1381,7 @@ export function retractDetour() {
   const shas = [...new Set(derived.map(r => r.sha))];
   const together = full ? [] : shas.filter(s => s !== label);
   errStream().write(`conductor: retracted ${derived.length} automatic row(s) for ${label} — ` +
-    "kept in .conductor/detours.log, hidden from PROJECT.md\n" +
+    "kept in " + repoRel("detours.log") + ", hidden from PROJECT.md\n" +
     (together.length
       ? `conductor: note — rows with sha ${together.map(escapeControls).join(", ")} were retracted together with ${label}: ` +
         "the commits no longer exist, so the log text cannot say whether they are one commit or two.\n"

@@ -9,6 +9,7 @@ import { conflictExitCode, StateUnreadableError, unreadableStateMessage } from "
 import { UNREADABLE_INPUT_EXIT_CODE, jsonText } from "./constants.mjs";
 import { VERB_EFFECTS } from "./verb-effects.mjs";
 import { RulesBlockAmbiguousError, rulesBlockAmbiguousMessage } from "./rules.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** What each HOOK verb does on an unreadable state file, decided by what its hook EVENT does with
  *  an exit status (state-file-refuses-to-guess design D3, against Claude Code's hook docs):
@@ -85,7 +86,7 @@ export function refusalFor(verb, err) {
             hookEventName: "SessionStart",
             additionalContext:
               "⚠ pm conductor: THE CONDUCTOR IS TRACKING NOTHING in this repository until " +
-              ".conductor/state.json is fixed. No briefing follows, because the " +
+              repoRel("state.json") + " is fixed. No briefing follows, because the " +
               "record it would be built from cannot be read.\n\n" + message,
           },
         }),

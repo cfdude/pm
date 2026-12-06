@@ -3,7 +3,7 @@
 // automatically. One-directional dependencies only.
 
 import { changelogBetween } from "./plugin-meta.mjs";
-import { isInitialized, loadState } from "./state.mjs";
+import { isInitialized, stampedVersionOr } from "./state.mjs";
 import { parseFlags, requireFlagValues } from "./add-epic.mjs";
 import { escapeControls } from "./constants.mjs";
 import { currentArgv, outStream } from "./invocation.mjs";
@@ -22,7 +22,7 @@ export function changelog() {
   }
   const since = typeof f.since === "string"
     ? f.since
-    : (isInitialized() ? (loadState().pmVersion || null) : null);
+    : (isInitialized() ? stampedVersionOr(null) : null);
   const secs = changelogBetween(since, null);
   if (secs === null) {
     outStream().write("conductor: no CHANGELOG.md ships with this pm version\n"); return;

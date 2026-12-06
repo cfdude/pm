@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.26.1",
+  "platform": "claude-code",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "old",
+      "title": "Epic old",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "older",
+      "title": "Epic older",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    }
+  ]
+}

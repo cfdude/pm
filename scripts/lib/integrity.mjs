@@ -177,7 +177,7 @@ export function ungatedArchives(epics) {
     // the heal would have stamped. Disjoint from the ungated kind by construction, because a gate
     // carrying `ungated` is never withdrawn (withdrawnGate). "Archived" is the stored status OR the
     // change archived on disk: integrity reads stored epics and the brief reads epics resolved
-    // against disk, and without the OR they disagree between `/opsx:archive` and the next heal.
+    // against disk, and without the OR they disagree between the `openspec-archive-change` skill's move and the next heal.
     // The disk test runs LAST — isArchived() reads a directory per epic.
     if (!isOpenspecLane(e) || !inCompletionScope(e)) continue;
     const withdrawal = withdrawnGate(e, 2);

@@ -21,6 +21,7 @@
 // it, and those CAN change while state does not — so an `unchanged` line for such a verb names the
 // state file rather than claiming the invocation did nothing at all.
 import { errStream } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** Print the outcome of a save from the save's OWN answer, never from an assumption.
  *
@@ -42,4 +43,4 @@ export function reportSave(saved, { changed, unchanged, stream = errStream(), qu
  *  rewritten anyway. Kept here so twenty verbs cannot come to describe one situation twenty ways,
  *  and so the distinction between "state.json is unchanged" and "the invocation did nothing" is
  *  made in one place rather than re-decided per call site. */
-export const STATE_UNCHANGED = "nothing was written to .conductor/state.json";
+export const STATE_UNCHANGED = "nothing was written to " + repoRel("state.json");

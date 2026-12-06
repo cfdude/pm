@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.39.0",
+  "platform": "claude-code",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "n1",
+      "title": "N1",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": []
+    },
+    {
+      "id": "n2",
+      "title": "Epic n2",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    }
+  ]
+}

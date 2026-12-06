@@ -1,14 +1,16 @@
 // scripts/lib/constants.mjs
 // Shared path/enum constants for the conductor engine. No dependencies on any other
-// lib module — every other module may import from here. TWO exceptions, both of which import
+// lib module — every other module may import from here. THREE exceptions, each of which import
 // nothing that could cycle back here: `verb-effects.mjs` (the `--force` row below derives the
-// verbs it is accepted on from VERB_EFFECTS rather than restating them) and `invocation.mjs`
-// (the per-call root the path functions below default to).
+// verbs it is accepted on from VERB_EFFECTS rather than restating them), `invocation.mjs`
+// (the per-call root the path functions below default to) and `pm-paths.mjs` (a leaf: the one module
+// that spells the record directory's name, which the six record-path wrappers below delegate to).
 
 import fs from "node:fs";
 import path from "node:path";
 import { currentCwd, currentEnv, errStream, gitOps, invocation } from "./invocation.mjs";
 import { VERB_EFFECTS } from "./verb-effects.mjs";
+import { hasRecordDir, recordDir, recordFile } from "./pm-paths.mjs";
 
 // ── the invocation's paths, as FUNCTIONS OF A CURRENT ROOT ────────────────────────────────────
 //
@@ -34,12 +36,12 @@ import { VERB_EFFECTS } from "./verb-effects.mjs";
 // invocation's root, which is what makes every other call site inherit the per-call guarantee for
 // free.
 export const engineRoot = (ctx = invocation()) => ctx.root;
-export const conductorDir = (root = engineRoot()) => path.join(root, ".conductor");
-export const statePath = (root = engineRoot()) => path.join(conductorDir(root), "state.json");
-export const briefPath = (root = engineRoot()) => path.join(conductorDir(root), "brief.txt");
-export const renderStampPath = (root = engineRoot()) => path.join(conductorDir(root), "render-stamp.json");
-export const detoursLog = (root = engineRoot()) => path.join(conductorDir(root), "detours.log");
-export const writeConflictsLog = (root = engineRoot()) => path.join(conductorDir(root), "write-conflicts.log");
+export const conductorDir = (root = engineRoot()) => recordDir(root);
+export const statePath = (root = engineRoot()) => recordFile(root, "state.json");
+export const briefPath = (root = engineRoot()) => recordFile(root, "brief.txt");
+export const renderStampPath = (root = engineRoot()) => recordFile(root, "render-stamp.json");
+export const detoursLog = (root = engineRoot()) => recordFile(root, "detours.log");
+export const writeConflictsLog = (root = engineRoot()) => recordFile(root, "write-conflicts.log");
 // Distinct from the 1 that every validation failure already uses (14 sites in update-epic.mjs
 // alone), so an agent can tell "someone else wrote" from "you passed a bad flag" and retry
 // rather than guess.
@@ -560,7 +562,7 @@ export const EPIC_FLAGS = [
   { flag: "head-sha", key: null, commands: ["record-gate-review"], write: "custom",
     placeholder: "a sha — REQUIRED for a gate 2 verdict (pass or fail), optional otherwise" },
   // GATE 1's evidence, and the reason the sha pair above stopped being unconditional (gh#177).
-  // Gate 1 is the SPEC review and runs before `/opsx:apply`, so at the moment its verdict is
+  // Gate 1 is the SPEC review and runs before the `openspec-apply-change` skill, so at the moment its verdict is
   // truthful there is by construction no implementation range to point at — the emitted procedure
   // says reviewers are dispatched "on the artifacts (file paths, not a SHA range)". A required
   // field satisfiable only with a value of the wrong kind produces a confidently wrong record:
@@ -1899,7 +1901,7 @@ export function rootDivergence({ env = currentEnv(), cwd = currentCwd() } = {}) 
   const target = real(declared);
   const here = real(cwd);
   if (target === here) return null;
-  if (!fs.existsSync(path.join(here, ".conductor"))) return null;
+  if (!hasRecordDir(here)) return null;
   return { target, cwd: here };
 }
 

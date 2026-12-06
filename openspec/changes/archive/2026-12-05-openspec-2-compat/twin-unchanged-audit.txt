@@ -1,0 +1,19 @@
+Twin-Unchanged audit for openspec-2-compat (Gate 2 input)
+Command: git log --format='%H %(trailers:key=Twin-Unchanged)' 73ff3057^..HEAD   (37 commits in range; run before the audit commits of this session)
+Count read: 2 commits carry a Twin-Unchanged trailer (a count of lines holding the key). Both name the same id, emitted-invocations.
+
+1. d6e71181 refactor(ops) (3.2). Trailer: "emitted-invocations - the edit renames one printer-fixture key (a label); what the file asserts is untouched".
+   Functional-test diff (scripts/test/functional/emitted-invocations.test.mjs, one hunk at :3048): the PRINTER_FIXTURES key
+   "the OpenSpec addenda bullet for /opsx:bulk-archive names ..." became "... for the bulk-archive skill names ...". Body unchanged.
+   Checked how the key is used: only `for (const [name, build] of Object.entries(PRINTER_FIXTURES))` (:3251) and the unreached-printer message (:3334); no other file references the string (rg over scripts and docs).
+   VERDICT: TRUE. A label rename; the fixture, its expectation regex and the Layer A reach check are unchanged.
+
+2. 6ca95a45 feat(openspec) (3.3-3.6). Trailer: "emitted-invocations - the edit removes one fixture line the retired bulk-archive condition needed; what the file asserts is untouched".
+   Functional-test diff (same file, one hunk at :3049): the comment line is reworded and one setup line
+   `repo.file(".claude/skills/openspec-bulk-archive-change/SKILL.md", "x");` is removed. The return line, `[[repo.run(["rules"]), /update-epic <id> --status archived --outcome <outcome> --reason "<why>"/]]`, is unchanged.
+   Judgement: the removed line was the precondition of the RETIRED condition (addenda bullets only when the generated skill file exists); 3.4 made the bullets unconditional on `openspec/`, so the same expectation holds without it.
+   The assertion (the printed bullet names the per-member disposition call) is identical; the fixture now proves it WITHOUT the skill file, which is slightly stronger, not weaker.
+   VERDICT: TRUE. It changes setup, not what the file asserts. Residual note for Gate 2: the Layer A reach check and the file's other tests ran in the commit's certified functional run (a functional certify run this session passed 1444/1444 over
+   the current functional subject), so no regression is hidden by the declaration.
+
+Overall: 2 declarations, 2 TRUE, 0 FALSE.

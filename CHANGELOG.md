@@ -6,6 +6,30 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.58.0] — 2026-12-05
+
+pm moves to OpenSpec 2.x outright. There is no 1.x compatibility. Run `/reload-plugins` after updating, then `/pm:upgrade` in
+each repo to refresh the managed rules block. No new verb, flag or `state.json` field, so no migration: `schemaVersion` stays 1
+and no `MIGRATIONS` entry is keyed to 0.58.0.
+
+### Changed
+
+* **Breaking: pm supports OpenSpec 2.x only.** Every operation pm names is the 2.x skill (`openspec-propose`, `openspec-apply-change`, `openspec-archive-change`, `openspec-sync-specs`, `openspec-update-change`, `openspec-explore`) from one map, never `/opsx:*`. Only `/openspec-propose` is a confirmed invoke form on OpenSpec 2.1.0; the other five are unverified. OpenSpec 2.1.0's npm install needs Node 22.20.0 or newer. pm does not run `openspec update`, edit OpenSpec's files, or support stores or a relocated `changes/` root.
+* **The project-stamp drift check is gone.** The drift line, its hold wording and `--dry-run` nudge, and the `OpenSpec addenda RESIDUAL` detector no longer exist. The brief and `/pm:upgrade` print one support line only when the installed OpenSpec major is below 2; `OpenSpec addenda MISSING` stays.
+* **The stop-and-escalate floor says "At or above that tier: ask the user"** (cfdude/pm#288). The old "Already at that tier" wording is gone from the rules block and its mirrors.
+
+### Fixed
+
+* **The task counter now matches OpenSpec 2.1.0.** A list item under `-`, `*`, `+`, `1.` or `1)` holding `[ ]`, `[x]`, `[X]`, `[~]` or `[]` is a task, and only `x` or `X` is done, so an epic can no longer read complete over tasks `openspec archive` still counts as open.
+* **Spawned `openspec` commands run with telemetry off.** The engine's two spawns set `OPENSPEC_TELEMETRY=0`, `DO_NOT_TRACK=1` and `OPENSPEC_NO_UPDATE_CHECK=1`. Commands an agent runs itself are not covered.
+* **A doubled word in the attribution nudge** ("the the") is fixed.
+
+### Internal
+
+* A path resolver and a frozen `pmVersion` reader prepare the `.conductor/` to `.pm/` move; no verb, flag or `state.json` field changed. A migration harness replays 72 historical versions against golden outputs.
+
+---
+
 ## [0.57.0] — 2026-12-03
 
 pm stops editing OpenSpec's generated files, and the gate procedure gains an always-on stop after the second failure. Both change

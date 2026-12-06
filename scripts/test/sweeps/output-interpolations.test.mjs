@@ -209,3 +209,39 @@ test("normaliseExpr never collapses whitespace inside a string or template liter
   assert.equal(normaliseExpr("f(\"a  b\",\n    `c   ${d}`)"), "f(\"a  b\", `c   ${d}`)");
   assert.notEqual(normaliseExpr("f(\"a  b\")"), normaliseExpr("f(\"a b\")"));
 });
+
+// ── openspec-2-compat 2.5: a call to the trusted resolver is literal, and only as the real import with literal arguments ──
+const PM_PATHS_IMPORT = 'import { repoRel } from "./pm-paths.mjs";';
+
+test("2.5 repoRel(\"state.json\") imported from pm-paths.mjs is literal, in a template, in a + chain and in a constant", () => {
+  const inTemplate = sweepClaimWith(PM_PATHS_IMPORT, 'repoRel("state.json")');
+  assert.deepEqual(inTemplate.findings, [], inTemplate.findings.join("\n"));
+  const bare = sweepClaimWith(PM_PATHS_IMPORT, "repoRel()");
+  assert.deepEqual(bare.findings, [], bare.findings.join("\n"));
+  const inConstant = sweepClaimWith(`${PM_PATHS_IMPORT}\nconst SHOWN = repoRel("state.json");`, "SHOWN");
+  assert.deepEqual(inConstant.findings, [], inConstant.findings.join("\n"));
+  const inArray = sweepClaimWith(`${PM_PATHS_IMPORT}\nconst SHOWN = Object.freeze([repoRel("a"), repoRel("b/")]);`, 'SHOWN.join(", ")');
+  assert.deepEqual(inArray.findings, [], inArray.findings.join("\n"));
+});
+
+test("mutant (2.5): repoRel is trusted only as the real import, and only with literal arguments", () => {
+  const shadowed = sweepClaimWith('const repoRel = (n) => globalThis.held.session + n;', 'repoRel("state.json")');
+  assert.ok(unclassifiedInClaim(shadowed.findings, 'repoRel("state.json")'), shadowed.findings.join("\n"));
+  const fromElsewhere = sweepClaimWith('import { repoRel } from "./constants.mjs";', 'repoRel("state.json")');
+  assert.ok(unclassifiedInClaim(fromElsewhere.findings, 'repoRel("state.json")'), fromElsewhere.findings.join("\n"));
+  const dynamic = sweepClaimWith(PM_PATHS_IMPORT, "repoRel(held.session)");
+  assert.ok(unclassifiedInClaim(dynamic.findings, "repoRel(held.session)"), dynamic.findings.join("\n"));
+  const constantOfDynamic = sweepClaimWith(`${PM_PATHS_IMPORT}\nconst SHOWN = repoRel(globalThis.held.session);`, "SHOWN");
+  assert.ok(unclassifiedInClaim(constantOfDynamic.findings, "SHOWN"), constantOfDynamic.findings.join("\n"));
+});
+
+test("2.6 a + chain of literals and repoRel calls is literal (alone and as a ternary branch); a dynamic operand makes it UNCLASSIFIED", () => {
+  const chain = sweepClaimWith(PM_PATHS_IMPORT, '"a " + repoRel("state.json") + " b"');
+  assert.deepEqual(chain.findings, [], chain.findings.join("\n"));
+  const ternary = sweepClaimWith(PM_PATHS_IMPORT, 'globalThis.held ? "a " + repoRel("spend/") + ")." : " none"');
+  assert.deepEqual(ternary.findings, [], ternary.findings.join("\n"));
+  const dynamic = sweepClaimWith(PM_PATHS_IMPORT, '"a " + repoRel(globalThis.held.session) + " b"');
+  assert.ok(unclassifiedInClaim(dynamic.findings, '"a " + repoRel(globalThis.held.session) + " b"'), dynamic.findings.join("\n"));
+  const rawOperand = sweepClaimWith(PM_PATHS_IMPORT, '"a " + repoRel("state.json") + globalThis.held.session');
+  assert.ok(unclassifiedInClaim(rawOperand.findings, '"a " + repoRel("state.json") + globalThis.held.session'), rawOperand.findings.join("\n"));
+});

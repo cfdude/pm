@@ -6,6 +6,7 @@ import { missionBriefLine } from "./mission-record.mjs";
 import { boardsBriefLine } from "./boards-switch.mjs";
 import { resolveEpics, missing, orderQueueWithDependencies, bar, CLAIMED_COMPLETION_NOTE } from "./epic-progress.mjs";
 import { changelogAddedHeadlines, cmpVer, newestInstalledVersion, pluginVersion } from "./plugin-meta.mjs";
+import { stampOfRecord } from "./state.mjs";
 import { getAutonomy } from "./autonomy.mjs";
 import { staleMarker } from "./active-pointer.mjs";
 import { isRenderableLink, deferralHistory, deferralNote, daysSince } from "./links.mjs";
@@ -18,12 +19,14 @@ import { crossSpecLine } from "./cross-spec-review.mjs";
 import { blockedWithoutDependsOnNote, dependencyNotes } from "./dependency-order.mjs";
 import { conflictCount, conflictWarningLatched, consumeConflictWarning } from "./write-conflicts.mjs";
 import { CONFLICT_WARN_THRESHOLD } from "./constants.mjs";
-import { openspecCurrencyLines } from "./tool-currency.mjs";
+import { openspecSupportLine } from "./tool-currency.mjs";
 import { openspecAddendaLines } from "./openspec-addenda.mjs";
 import { resolvePlatform } from "./platform.mjs";
 import { briefProfileLines, resolveProfile } from "./execution-profile.mjs";
 import { briefGuardLines } from "./spend-guard.mjs";
 import { spendEnabled } from "./spend-switch.mjs";
+import { repoRel } from "./pm-paths.mjs";
+import { OPENSPEC_OPS } from "./openspec-ops.mjs";
 
 /** Every brief warning that prints an engine invocation, each `{id, render}` — THE registry
  *  buildBrief() renders them from, exported so the suite's Layer B builds a fixture for each entry
@@ -153,7 +156,7 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     boundedLists.push({ heading, items: boundedItems, boundedCap, fromEnd, more });
   };
 
-  const stamped = state.pmVersion || "0.0.0";
+  const stamped = stampOfRecord(state, "0.0.0");
   const newest = newestInstalledVersion();
   if (newest !== null) {
     if (cmpVer(stamped, newest) < 0) {
@@ -170,15 +173,13 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     }
   }
 
-  // gh#128 — the SAME question the block above asks, for a tool that cannot answer it itself.
-  // pm is a plugin and auto-updates; OpenSpec is a CLI the user upgrades by hand, and
-  // `openspec update` is a further manual per-project step nothing anywhere asks about. Sits
-  // here, immediately after pm's own version nudge, because it is the same class of finding and
-  // because a reader who scrolls past the top of a brief never sees a currency warning at all.
-  // Emits nothing (and spawns nothing) unless this repo has an `openspec/` directory AND a
-  // readable generated stamp — see tool-currency.mjs's guard-ordering note.
-  // gh#262 — the same class of finding, same sink: pm text left inside a generated file, or no addenda section in the block.
-  const openspecLines = [...openspecCurrencyLines(), ...openspecAddendaLines(resolvePlatform({}, state))];
+  // openspec-2-compat 3.3 — pm supports OpenSpec 2.x only, so an INSTALLED major below 2 gets one line. It sits here, immediately after pm's own
+  // version nudge, because a reader who scrolls past the top of a brief never sees a currency warning at all. Emits nothing (and spawns nothing)
+  // unless this repo has an `openspec/` directory — see openspecSupportLine's guard order. It replaces gh#128's drift line, which compared a stamp
+  // in OpenSpec's generated files that pm no longer reads.
+  // gh#262 — the same class of finding, same sink: no addenda section in the managed block.
+  const supportLine = openspecSupportLine();
+  const openspecLines = [...(supportLine ? [supportLine] : []), ...openspecAddendaLines(resolvePlatform({}, state))];
   if (openspecLines.length) {
     for (const l of openspecLines) L.push(l);
     L.push("");
@@ -242,7 +243,7 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     // Name the count actually found, never the threshold: under >= they are the same number only
     // in the mildest case, and reporting "3" after a burst of 7 understates the very thing the
     // reader is being told to go look at.
-    L.push(`⚠ ${skipped} state writes skipped on conflict — a writer may be wedged (.conductor/write-conflicts.log)`);
+    L.push(`⚠ ${skipped} state writes skipped on conflict — a writer may be wedged (${repoRel("write-conflicts.log")})`);
     if (consume) consumeConflictWarning();
   }
 
@@ -280,7 +281,7 @@ export function buildBriefParts(state, { consume = false, specSync = false, less
     L.push("NEXT UP (by priority, then lane):");
     for (const e of queued.slice(0, NEXT_CAP)) {
       const pa = e.parent ? `, parent: \`${e.parent}\`` : "";
-      L.push(`  • \`${e.id}\` (${e.priority}, ${e.lane}, ${e.status}${pa}) — ${bar(e.progress)}${staleMarker(e)}${missing(e) ? " ⚠ no change on disk — needs /opsx:propose" : ""}`);
+      L.push(`  • \`${e.id}\` (${e.priority}, ${e.lane}, ${e.status}${pa}) — ${bar(e.progress)}${staleMarker(e)}${missing(e) ? ` ⚠ no change on disk — needs the \`${OPENSPEC_OPS.propose.skill}\` skill` : ""}`);
     }
     if (queued.length > NEXT_CAP) L.push(`  (+${queued.length - NEXT_CAP} more — see PROJECT.md)`);
     for (const note of starvationNotes) L.push(`  ⚠ ${note}`);

@@ -50,14 +50,20 @@ constraint, not the headings: reshape freely, drop nothing.
 - each **release**'s `N epics, M deferred`.
 
 Story counts are derived live from each change's `tasks.md` — the one in the change's directory (`changeRoot` from `openspec status --change <id> --json`; by default `openspec/changes/<id>/`) while
-the change is in flight, and its archived copy once `/opsx:archive`
+the change is in flight, and its archived copy once the `openspec-archive-change` skill
 has moved it — if they look stale, the tasks.md checkboxes are the source of truth, not the index.
+
+**What counts as a task.** The counter (`epic-progress`) reads a `tasks.md` the way OpenSpec 2.1.0 does, so pm and
+`openspec archive` agree on the total: a list item under `-`, `*`, `+`, `1.` or `1)`, holding one box
+(`[ ]`, `[x]`, `[X]`, `[~]`, `[]`), counts as a task, and **only `x` or `X` is done**; any other marker,
+including `[~]`, reads as open. A wrapped task counts once, and the `<!-- pm:lifecycle -->` exclusion is
+unchanged.
 
 **Progress is the UNION of two parts, and an archived change is still read.** An epic's count sums
 its inline **stories** (a story recorded `--wont-do` leaves both sides of the ratio) and its
 **checkbox source** — its plan file, or for an openspec-lane epic the change's `tasks.md`. Neither
 hides the other: adding a story to an epic that has a `tasks.md` no longer makes the tasks unread,
-and the ratio then counts `items`. Once `/opsx:archive` has moved the change's directory, the
+and the ratio then counts `items`. Once the `openspec-archive-change` skill has moved the change's directory, the
 checkbox source is the ARCHIVED `tasks.md` (in its archived directory, by default `openspec/changes/archive/<YYYY-MM-DD>-<id>/`; the
 latest date winning where one id was archived twice) — for every epic, not only a backfilled one —
 so an archived epic renders its real counts instead of `0/0`, and the archive gate's handoff demand
@@ -163,7 +169,7 @@ carrying the handoff — tick the tasks, or record where they went with
 Before this, the printed archive was refused by the gate it was meant to satisfy.
 
 `delivered-epic-spec-deltas-absent` is the one that reads git's INDEX. For every `delivered`
-openspec-lane epic whose change sits in its archived directory (where `/opsx:archive` moved it), it reads each delta
+openspec-lane epic whose change sits in its archived directory (where the `openspec-archive-change` skill moved it), it reads each delta
 `specs/<capability>/spec.md` there and checks the main spec `openspec/specs/<capability>/spec.md`:
 every ADDED and MODIFIED requirement header, and each RENAMED `TO`, must be under its
 `## Requirements`; every REMOVED header, and each RENAMED `FROM`, must not be. Headers only, never
@@ -191,7 +197,7 @@ state): `integrity`, the SessionStart briefing and the `render` verb's printed o
 standing condition, **never a refusal**: no archive path is refused on it, because pm's own closeout
 records `delivered` before `openspec archive` moves the change. Where git cannot answer at all (no
 repository), no presence or absence finding is made. The remedy it prints runs against a change that
-is already archived (neither `openspec archive` nor `/opsx:sync` acts on one): edit the main spec's
+is already archived (neither `openspec archive` nor the `openspec-sync-specs` skill acts on one): edit the main spec's
 `## Requirements` so it holds what the archived delta requires — copy each block reported absent from
 that delta, delete each block reported present, rename a RENAMED `FROM` header to its `TO` — then
 `git -C <conductor root> add openspec/`.
@@ -225,7 +231,7 @@ remediation is a command you run — recording a real Gate 2 verdict, recording 
 epic actually ended with, or removing a duplicate registration.
 
 **On the first run after upgrading to 0.27.0, expect a burst of
-`heal-archived-epic-passed-gate-2`.** Every repo that followed the documented `/opsx:archive` →
+`heal-archived-epic-passed-gate-2`.** Every repo that followed the documented `openspec-archive-change` skill →
 heal flow lands on `outcome: unknown` rather than `delivered`: the migration only stamps epics
 already `archived` in state, and the heal flips the rest afterwards, so they miss it by one step.
 That is expected, not a bug. Each finding prints its step — at its simplest
@@ -526,7 +532,7 @@ bullet reached 3/15.
    where you cannot — the engine says so when an attribution turns the verdict stale, and
    `--withdraw-commit` undoes it.
 5. **Review a release's specs against each other.** Gate 1 and Gate 2 each take ONE CHANGE as
-   their unit, so nothing above them asks whether a release's specs AGREE. Before `/opsx:apply`
+   their unit, so nothing above them asks whether a release's specs AGREE. Before the `openspec-apply-change` skill runs
    on any release holding **two or more spec files** — counted FLAT across its member changes, so
    one change carrying six specs qualifies — and again after any round of concurrent amendment,
    dispatch FRESH-CONTEXT reviewers at the release's whole spec set (one under `standard`, two
@@ -596,7 +602,7 @@ bullet reached 3/15.
    kind (the same test, reviewer finding or error after a fix aimed at it, in any role, `certify` included)
    is a STOP. Stop same-tier retries, hand the evidence (output, what was tried, the diff) to the model the
    `review` role resolves to (`profile` prints it; default `opus`; the advisor tool if the platform has one)
-   and ask what is wrong and how to resolve it. Already at that tier: ask the user. No switch or autonomy
+   and ask what is wrong and how to resolve it. At or above that tier: ask the user. No switch or autonomy
    grant covers continuing; note a person's go-ahead with `record-decision`, or with
    `update-epic <id> --notes "floor override: <what/why/who>"` while tracking is off. A `spend-guard` STOP
    too: escalate once, to the stricter target (the user outranks a model tier). At closeout state each

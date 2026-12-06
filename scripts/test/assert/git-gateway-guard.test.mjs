@@ -138,7 +138,7 @@ test("gateway twin: the callers reach git through gitOps() in CODE — a comment
   // The functional half's check, read as code (final re-review): commit-watch.mjs's call replaced by a
   // comment naming it left the raw read GREEN.
   for (const f of ["git.mjs", "created-at.mjs", "subcommands.mjs", "commit-watch.mjs", "worktree-hygiene.mjs",
-    "tool-currency.mjs", "constants.mjs"]) {
+    "constants.mjs"]) {   // tool-currency.mjs left this list in 3.3: its tracked-ness probe was the only git call it made
     assert.match(read(path.join(LIB, f)), /gitOps\(\)/, `lib/${f} must reach git through the invocation's gateway`);
   }
   const call = "gi" + "tOps()";

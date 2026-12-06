@@ -137,8 +137,8 @@ test("gateway: nothing imports it — callers are HANDED it, through the invocat
   // And the callers really do go through the accessor rather than through a captured object: every
   // module that used to spawn git now names `gitOps()`.
   for (const rel of ["scripts/lib/git.mjs", "scripts/lib/created-at.mjs", "scripts/lib/subcommands.mjs",
-    "scripts/lib/commit-watch.mjs", "scripts/lib/worktree-hygiene.mjs", "scripts/lib/tool-currency.mjs",
-    "scripts/lib/constants.mjs"]) {
+    "scripts/lib/commit-watch.mjs", "scripts/lib/worktree-hygiene.mjs",
+    "scripts/lib/constants.mjs"]) {   // tool-currency.mjs left this list in 3.3: its tracked-ness probe was its only git call
     assert.match(sourceOf(rel), /gitOps\(\)/, `${rel} must reach git through the invocation's gateway`);
   }
 });

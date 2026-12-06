@@ -20,7 +20,7 @@
 
 import { escapeControls, jsonText, isOpenspecLane } from "./constants.mjs";
 import { parseFlags, requireFlagValues } from "./add-epic.mjs";
-import { isInitialized, loadState } from "./state.mjs";
+import { isInitialized, loadState, readStamp } from "./state.mjs";
 import { outcomeOf } from "./disposition.mjs";
 import { resolveEpics } from "./epic-progress.mjs";
 import {
@@ -429,8 +429,9 @@ export function board() {
     die(`conductor: --archived must be a positive integer or all (got ${escapeControls(JSON.stringify(f.archived))})\n`);
   }
   const state = loadState();
+  const stamp = readStamp();
   const snap = boardSnapshot(state, resolveEpics(state), {
-    pmVersion: state.pmVersion || pluginVersion(), asOf: new Date().toISOString(), archived: bound,
+    pmVersion: stamp.kind === "ok" ? stamp.version : pluginVersion(), asOf: new Date().toISOString(), archived: bound,
   });
   if (f.json === true) { outStream().write(jsonText(snap, null, 2) + "\n"); return; }
   outStream().write(boardText(snap));

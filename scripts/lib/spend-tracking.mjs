@@ -31,6 +31,7 @@ import { writeRules } from "./rules.mjs";
 import { resolvePlatform } from "./platform.mjs";
 import { mainTreeDetached, resolveMainTree } from "./spend-tree.mjs";
 import { spendEnabled } from "./spend-switch.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** The timeline's artifact name: `.conductor/spend/timeline.jsonl` under the store's root. */
 export const TIMELINE = `${ARTIFACT.SPEND_PREFIX}timeline.jsonl`;
@@ -49,11 +50,11 @@ export function appendTimeline(entry) {
 // the off period's spend to whichever epic was active. A lost `on` entry only leaves the window open
 // late. Both are said out loud, on stderr, with the consequence.
 const TIMELINE_LOST = {
-  off: "conductor: WARNING — spend tracking is now off, but its timeline entry could not be written (.conductor/spend/timeline.jsonl). " +
+  off: "conductor: WARNING — spend tracking is now off, but its timeline entry could not be written (" + repoRel("spend/timeline.jsonl") + "). " +
     "Until this is fixed, spend made while tracking is off may be credited to the epic that was active. " +
-    "Check that .conductor/spend/ is writable, then run set-spend-tracking on and off again.\n",
-  on: "conductor: WARNING — spend tracking is now on, but its timeline entry could not be written (.conductor/spend/timeline.jsonl). " +
-    "Orchestrator spend before the next set-active may read as before-timeline. Check that .conductor/spend/ is writable.\n",
+    "Check that " + repoRel("spend/") + " is writable, then run set-spend-tracking on and off again.\n",
+  on: "conductor: WARNING — spend tracking is now on, but its timeline entry could not be written (" + repoRel("spend/timeline.jsonl") + "). " +
+    "Orchestrator spend before the next set-active may read as before-timeline. Check that " + repoRel("spend/") + " is writable.\n",
 };
 
 /** The dispatch tail's one call (conductor.mjs). `beforeActive` is `state.active` at entry; `after` is
@@ -116,7 +117,7 @@ export function setSpendTracking() {
   writeRules(resolvePlatform({}, state));
   reportSave(saved, {
     changed: `conductor: spend tracking ${arg}${arg === "on"
-      ? " — the ledger is built by `spend` from Claude Code's own transcripts (git-ignored under .conductor/spend/)."
+      ? " — the ledger is built by `spend` from Claude Code's own transcripts (git-ignored under " + repoRel("spend/") + ")."
       : " — nothing further is read. What was already recorded is kept."}`,
     // NAMES THE STATE FILE, not the invocation: the rules block was re-rendered either way.
     unchanged: `conductor: spend tracking was already ${arg} — ${STATE_UNCHANGED} (the rules block was re-rendered)`,

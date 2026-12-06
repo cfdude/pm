@@ -1,0 +1,114 @@
+RED for task 3.3: scripts/test/unit/openspec-support-line.test.mjs after 3.2 and before tool-currency.mjs gains openspecSupportLine and loses the drift check.
+
+✖ 3.3 major 1: exactly one line, naming the installed version and OpenSpec 2.x (0.659459ms)
+✖ 3.3 major 0 is below 2 too (0.083792ms)
+✖ 3.3 major 2 and above: no line (0.070084ms)
+✖ 3.3 absent, unknown and unparseable are not a claim: no line (0.059958ms)
+✖ 3.3 GUARD ORDER: no openspec/ directory means the CLI is never asked, and there is no line (0.071ms)
+✖ 3.3 with openspec/ present the CLI is asked exactly once (0.057834ms)
+✖ 3.3 the project-stamp drift check is gone from the module's surface (0.29125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.691167
+✖ failing tests:
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 3.3 major 1: exactly one line, naming the installed version and OpenSpec 2.x (0.659459ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs]
+  TypeError: openspecSupportLine is not a function
+      at line (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:11:50)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:14:13
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 3.3 major 0 is below 2 too (0.083792ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs]
+  TypeError: openspecSupportLine is not a function
+      at line (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:11:50)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:24:13
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 3.3 major 2 and above: no line (0.070084ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs]
+  TypeError: openspecSupportLine is not a function
+      at line (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:11:50)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:28:16
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 3.3 absent, unknown and unparseable are not a claim: no line (0.059958ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs]
+  TypeError: openspecSupportLine is not a function
+      at line (file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:11:50)
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:35:16
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 3.3 GUARD ORDER: no openspec/ directory means the CLI is never asked, and there is no line (0.071ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs]
+  TypeError: openspecSupportLine is not a function
+      at file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs:44:13
+      at unitBody (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:147:13)
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/fixtures/unit-harness.mjs:129:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+test at scripts/test/fixtures/unit-harness.mjs:127:3
+✖ 3.3 with openspec/ present the CLI is asked exactly once (0.057834ms)
+  [unit-test-file: /Users/robsherman/Documents/Repos/pm/scripts/test/unit/openspec-support-line.test.mjs]
+  TypeError: openspecSupportLine is not a function
+RED for task 3.3: scripts/test/sweeps/openspec-no-stamp-read.test.mjs against the engine after 3.2, before tool-currency.mjs and openspec-addenda.mjs drop the stamp read and the skills scan.
+
+✖ 3.3a no engine code reads or names a generatedBy stamp or a generated OpenSpec file path (62.017958ms)
+✖ 3.3b tool-currency.mjs and openspec-addenda.mjs hold no skills-directory scan (0.660584ms)
+✔ 3.3 the sweeps DISCRIMINATE: a stamp read, a path, a comment, and the two scan shapes (0.145875ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.322
+✖ failing tests:
+test at scripts/test/sweeps/openspec-no-stamp-read.test.mjs:47:1
+✖ 3.3a no engine code reads or names a generatedBy stamp or a generated OpenSpec file path (62.017958ms)
+  AssertionError [ERR_ASSERTION]: pm does not read, scan or test git-tracking of OpenSpec's generated files (design D3)
+  + actual - expected
+  + [
+  +   'scripts/lib/openspec-addenda.mjs:56  "`openspec update` rewrites `.claude/skills/openspec-*` and `.claude/commands/opsx/*`; keep any pm clause here, never there.",',
+  +   'scripts/lib/openspec-addenda.mjs:124  const rel = ".claude/commands/opsx/" + name;',
+  +   'scripts/lib/tool-currency.mjs:54  export const OPENSPEC_GENERATED_PATHS = [".claude/skills/openspec-*", ".claude/commands/opsx/"];',
+  +   'scripts/lib/tool-currency.mjs:190  function generatedByOf(file) {',
+  +   `scripts/lib/tool-currency.mjs:196  const m = txt.slice(0, end).match(/^\\s*generatedBy:\\s*["']?(\\d+\\.\\d+\\.\\d+)["']?\\s*$/m);`,
+  +   'scripts/lib/tool-currency.mjs:217  const v = generatedByOf(path.join(skillsDir(), d.name, "SKILL.md"));',
+  +   'scripts/lib/tool-currency.mjs:252  const out = gitOps().lsFiles([".claude/skills", ".claude/commands/opsx"]);'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/sweeps/openspec-no-stamp-read.test.mjs:49:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'scripts/lib/openspec-addenda.mjs:56  "`openspec update` rewrites `.claude/skills/openspec-*` and `.claude/commands/opsx/*`; keep any pm clause here, never there.",', 'scripts/lib/openspec-addenda.mjs:124  const rel = ".claude/commands/opsx/" + name;', 'scripts/lib/tool-currency.mjs:54  export const OPENSPEC_GENERATED_PATHS = [".claude/skills/openspec-*", ".claude/commands/opsx/"];', 'scripts/lib/tool-currency.mjs:190  function generatedByOf(file) {', `scripts/lib/tool-currency.mjs:196  const m = txt.slice(0, end).match(/^\\s*generatedBy:\\s*["']?(\\d+\\.\\d+\\.\\d+)["']?\\s*$/m);`, 'scripts/lib/tool-currency.mjs:217  const v = generatedByOf(path.join(skillsDir(), d.name, "SKILL.md"));', 'scripts/lib/tool-currency.mjs:252  const out = gitOps().lsFiles([".claude/skills", ".claude/commands/opsx"]);' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+test at scripts/test/sweeps/openspec-no-stamp-read.test.mjs:52:1
+✖ 3.3b tool-currency.mjs and openspec-addenda.mjs hold no skills-directory scan (0.660584ms)

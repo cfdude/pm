@@ -46,6 +46,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { engineRoot } from "./constants.mjs";
+import { recordFile } from "./pm-paths.mjs";
 import { isDetachedTree } from "./git.mjs";
 import { breakStaleLockAt, inspectLock, lockContent, lockHolderAlive, sameLock } from "./state.mjs";
 import { gitOps } from "./invocation.mjs";
@@ -53,7 +54,7 @@ import { gitOps } from "./invocation.mjs";
 export const COMMIT_OBSERVE_FILE = "commit-observe.json";
 /** Where the observation record lives for a conductor root. Per-checkout (a worktree has its own
  *  HEAD reflog and its own .conductor/), so ensureGitignore() ignores it and its lock and temp. */
-export const commitObservePath = (root = engineRoot()) => path.join(root, ".conductor", COMMIT_OBSERVE_FILE);
+export const commitObservePath = (root = engineRoot()) => recordFile(root, COMMIT_OBSERVE_FILE);
 
 export const OBSERVE_LOCK_WAIT_MS = 200;
 export const OBSERVE_LOCK_STALE_MS = 10_000;

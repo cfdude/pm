@@ -70,6 +70,8 @@ const KNOWN = [
     how: "removed in the test's finally" },
   { file: "functional/runtime-support.test.mjs", token: "pm-node-version-preload-", cleanup: "fs.rmSync(dir", within: 15,
     how: "removed in the test's finally" },
+  { file: "fixtures/history/generate.mjs", token: "pm-history-", cleanup: "fs.rmSync(root", within: 30,
+    how: "removed in initWith()'s finally (a hand-run generator, never a test, so it cannot use removeAtExit)" },
 ];
 
 /** Every `.mjs` under scripts/test, repo-relative to it. */

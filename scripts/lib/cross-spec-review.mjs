@@ -81,7 +81,7 @@ function walkMarkdown(dir) {
  * asking for the list would make the gate's evidence a restatement of its own blind spot.
  *
  * Each entry is `{key, abs}`. `key` is CHANGE-RELATIVE (`<changeId>/specs/<cap>/spec.md`) and
- * never the on-disk path, because `/opsx:archive` relocates `openspec/changes/<id>/` under
+ * never the on-disk path, because the `openspec-archive-change` skill relocates `openspec/changes/<id>/` under
  * `archive/<date>-<id>/` — a path-keyed record would report every archived release stale
  * forever, the same trap `gateStaleness()` documents for the attributed-commit array.
  *

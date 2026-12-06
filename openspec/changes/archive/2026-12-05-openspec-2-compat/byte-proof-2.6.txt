@@ -1,0 +1,57 @@
+byte proof for the message rewrite: 55 rewritten literals, 0 mismatches
+
+OK   scripts/lib/activity-report.mjs:241 (string) "ACTIVITY — what this conductor actually did, from .conductor/activity/."
+OK   scripts/lib/activity-report.mjs:245 (string) "Whether the activity log is on is UNKNOWN: .conductor/state.json cannot be read."
+OK   scripts/lib/briefing.mjs:246 (template) "⚠  state writes skipped on conflict — a writer may be wedged (.conductor/write-conflicts.log)"
+OK   scripts/lib/created-at.mjs:191 (string) "those ids into .conductor/state.json. Re-run after fetching more history.\n"
+OK   scripts/lib/dev-log.mjs:70 (string) " — composition entries are captured by `spend`'s ingest into .conductor/spend/devlog.jsonl (counts only, neve
+OK   scripts/lib/overhead.mjs:211 (string) "written to .conductor/brief.txt on PreCompact; not injected into the context"
+OK   scripts/lib/refusal.mjs:88 (string) ".conductor/state.json is fixed. No briefing follows, because the "
+OK   scripts/lib/render.mjs:78 (string) "> `.conductor/state.json` (ordering, detours, links) + OpenSpec `tasks.md` (stories)."
+OK   scripts/lib/save-report.mjs:45 (string) "nothing was written to .conductor/state.json"
+OK   scripts/lib/spend-tracking.mjs:52 (string) "conductor: WARNING — spend tracking is now off, but its timeline entry could not be written (.conductor/spend
+OK   scripts/lib/spend-tracking.mjs:54 (string) "Check that .conductor/spend/ is writable, then run set-spend-tracking on and off again.\n"
+OK   scripts/lib/spend-tracking.mjs:55 (string) "conductor: WARNING — spend tracking is now on, but its timeline entry could not be written (.conductor/spend/
+OK   scripts/lib/spend-tracking.mjs:56 (string) "Orchestrator spend before the next set-active may read as before-timeline. Check that .conductor/spend/ is wr
+OK   scripts/lib/spend-tracking.mjs:119 (string) " — the ledger is built by `spend` from Claude Code's own transcripts (git-ignored under .conductor/spend/)."
+OK   scripts/lib/state.mjs:123 (string) ".conductor/state.json"
+OK   scripts/lib/store.mjs:163 (string) ".conductor/state.json"
+OK   scripts/lib/store.mjs:1007 (template) "<memory>.conductor/"
+OK   scripts/lib/subcommands.mjs:177 (string) "conductor: already initialized (.conductor/state.json exists)\n"
+OK   scripts/lib/subcommands.mjs:182 (string) "conductor: created .conductor/state.json\n"
+OK   scripts/lib/subcommands.mjs:695 (string) "`.conductor/` files, `PROJECT.md` and/or a change moved under `openspec/changes/archive/`) and needs no attri
+OK   scripts/lib/subcommands.mjs:915 (string) "epic) looks like a MINIMAL detour, so it was auto-logged to `.conductor/detours.log` "
+OK   scripts/lib/subcommands.mjs:1267 (string) "conductor: NOT logged — this tree is detached, so nothing was written to .conductor/detours.log\n"
+OK   scripts/lib/subcommands.mjs:1317 (string) "conductor: this tree is detached, so no retraction was written to .conductor/detours.log\n"
+OK   scripts/lib/subcommands.mjs:1320 (string) "kept in .conductor/detours.log, hidden from PROJECT.md\n"
+OK   scripts/lib/subcommands.mjs:1358 (template) "commit  has no AUTO-DETOUR or DETOUR-COMMIT row to retract (it has no row in .conductor/detours.log)"
+OK   scripts/lib/subcommands.mjs:1359 (template) "'' resolves to no commit and matches no row in .conductor/detours.log"
+OK   scripts/lib/subcommands.mjs:1374 (string) "conductor: this tree is detached, so no retraction was written to .conductor/detours.log\n"
+OK   scripts/lib/subcommands.mjs:1383 (string) "kept in .conductor/detours.log, hidden from PROJECT.md\n"
+OK   scripts/lib/update-epic.mjs:1240 (template) "  NOT in .conductor/state.json "
+OK   scripts/lib/update-epic.mjs:1260 (string) ".conductor/state.json holds no withdrawal record for them afterwards. Do not treat "
+OK   scripts/lib/update-epic.mjs:1273 (string) ".conductor/state.json still holds the verdict, or holds no withdrawal record for it, "
+OK   scripts/lib/verb-effects.mjs:90 (string) ".conductor/state.json, .gitignore, CLAUDE.md, PROJECT.md"
+OK   scripts/lib/verb-effects.mjs:91 (string) "PROJECT.md, .conductor/render-stamp.json (both skipped when the content would be identical)"
+OK   scripts/lib/verb-effects.mjs:92 (string) ".conductor/brief.txt, plus render()'s writes"
+OK   scripts/lib/verb-effects.mjs:100 (string) ".conductor/commit-observe.json (reflog anchor + reported set, under its .lock), .conductor/detours.log, state
+OK   scripts/lib/verb-effects.mjs:103 (string) ".conductor/detours.log (append-only)"
+OK   scripts/lib/verb-effects.mjs:104 (string) ".conductor/detours.log (append-only), PROJECT.md"
+OK   scripts/lib/verb-effects.mjs:109 (string) "state.json (the paused epic's status, the detour-stack frame, both protocol links and the active pointer), .c
+OK   scripts/lib/verb-effects.mjs:111 (string) "state.json (the popped frame, the resumed epic's status and reconcileNeeded, and the active pointer), .conduc
+OK   scripts/lib/verb-effects.mjs:112 (string) ".conductor/honcho-memories.log (append-only)"
+OK   scripts/lib/verb-effects.mjs:139 (string) ".conductor/spend/ in the MAIN working tree: the ingest `spend` runs (rows, cursor, markers, devlog.jsonl, ing
+OK   scripts/lib/verb-effects.mjs:145 (string) "state.json (the spendTracking switch), CLAUDE.md (the rules block), and the main working tree's .conductor/sp
+OK   scripts/lib/verb-effects.mjs:150 (string) ".conductor/spend/ in the MAIN working tree (rows, cursor, markers, ingest lock; with --clear/--rebuild also r
+OK   scripts/lib/verb-effects.mjs:153 (string) ".conductor/spend/ in the MAIN working tree, only while tracking is on (the same ingest `spend` runs; --no-ing
+OK   scripts/lib/verb-effects.mjs:158 (string) ".conductor/spend/ in the MAIN working tree, only while tracking is on and a live decision exists (the same in
+OK   scripts/lib/verb-effects.mjs:162 (string) "state.json (an epic's spendGuardOverrides: appended, or the latest marked revoked and kept), plus render()'s 
+OK   scripts/lib/verb-effects.mjs:166 (string) ".conductor/spend/ in the MAIN working tree, only while tracking is on (the same ingest `spend` runs; --no-ing
+OK   scripts/lib/verb-effects.mjs:168 (string) "removes .conductor/ log files — activity segments, write-conflicts.log(.prev), detours.log"
+OK   scripts/lib/verb-effects.mjs:169 (string) "state.json (an epic's advisory claim) — or .conductor/session-claim.json with --repo"
+OK   scripts/lib/verb-effects.mjs:170 (string) "state.json (clears an epic's advisory claim) — or removes .conductor/session-claim.json with --repo"
+OK   scripts/lib/verb-effects.mjs:173 (string) "state.json (registration dates recovered from local git history), PROJECT.md and .conductor/render-stamp.json
+OK   scripts/lib/verb-effects.mjs:174 (string) "state.json (migrations, pmVersion), the platform rules file (the rules block), PROJECT.md and .conductor/rend
+OK   scripts/lib/worktree-hygiene.mjs:138 (string) "conductor: not initialized (.conductor/state.json missing) — run /pm:init\n"
+OK   scripts/lib/worktree-hygiene.mjs:153 (string) "conductor: no render stamp found (.conductor/render-stamp.json) — state.json has never "
+OK   scripts/lib/worktree-hygiene.mjs:160 (string) "recorded on .conductor/render-stamp.json) at the same revision — this looks like an "

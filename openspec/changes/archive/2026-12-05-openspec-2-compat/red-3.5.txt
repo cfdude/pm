@@ -1,0 +1,42 @@
+RED for task 3.5: scripts/test/assert/upgrade-order-doc.test.mjs after 3.4 and before commands/upgrade.md loses step 4.
+
+✖ 3.5 the OpenSpec drift step is absent from the /pm:upgrade procedure (0.872834ms)
+✖ 3.5 the commit step is step 4 and the status step is step 5, with the numbered list unbroken (0.309334ms)
+✖ 3.5 the commit step's cross-reference points at the renumbered status step, and no sentence still cites the removed step (0.179958ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.934
+✖ failing tests:
+test at scripts/test/assert/upgrade-order-doc.test.mjs:19:1
+✖ 3.5 the OpenSpec drift step is absent from the /pm:upgrade procedure (0.872834ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Act on any OpenSpec drift line/. Input:
+  '---\n' +
+    "description: Upgrade this repo's conductor state/rules to the current pm plugin version\n" +
+    'allowed-tools: Bash, Read\n' +
+    '---\n' +
+    '\n' +
+    '> **Before running this command:** if the SessionStart briefing shows an upgrade is\n' +
+    '> available (e.g. "pm 0.4.0 → 0.4.1 available"), run `/reload-plugins` (or restart\n' +
+    '> Claude Code) **first** so this command uses the new engine. If you instead see a\n' +
+    '> message like "this is pm 0.4.0 but 0.4.1 is installed", that is the reload reminder —\n' +
+    '> the upgrade has not run yet. Reload, then come back and run `/pm:upgrade`.\n' +
+    '>\n' +
+    "> **If you're seeing this file's contents in your context right now, `/pm:upgrade` was\n" +
+    '> just invoked — execute it.** When `/reload-plugins` and `/pm:upgrade` land in the same\n' +
+    "> turn (exactly the sequence recommended above), the harness wraps that turn's local\n" +
+    '> command output in a caveat meant for passive stdout (e.g. `/reload-plugins`\'s "Reloaded:\n' +
+    `> N plugins" line) — it does NOT mean this command's instructions are passive output too.\n` +
+    `> This file being loaded is the user's request; do not respond with "no action needed" or\n` +
+    '> similar and skip the steps below.\n' +
+    '\n' +
+    'Bring this repository in line with the currently-installed `pm` plugin version. Safe to run\n' +
+    'anytime; idempotent. Use it when the briefing shows a "pm <old> → <new>" upgrade nudge.\n' +
+    '\n' +
+    "1. Run the engine's upgrade (applies any pending migrations, refreshes the managed rules block\n" +
+    '   in whichever file the recorded platform reads — `CLAUDE.md` for Claude Code, `AGENTS.md` for\n' +
+    '   Codex, first-match-wins over `HERMES.md` > `AGENTS.md` > `CLAUDE.md` for Hermes — re-renders\n' +

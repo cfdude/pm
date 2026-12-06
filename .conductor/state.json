@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "active": "release-0-57-0-cut",
+  "active": null,
   "epics": [
     {
       "id": "pm-fix-link-flag-validation-and-update",
@@ -17542,7 +17542,7 @@
       "id": "openspec-2-compat",
       "title": "Move pm to OpenSpec 2.x outright",
       "priority": "P1",
-      "status": "planned",
+      "status": "archived",
       "role": "epic",
       "lane": "openspec",
       "links": [],
@@ -17556,13 +17556,201 @@
           "text": "lane: openspec — >8h cross-system"
         }
       ],
-      "attributedCommits": [],
+      "attributedCommits": [
+        "73ff30572c4c96b5b5f1186b177ff31e5bba7eae",
+        "d6abd5a5b671ddcecc58d37919156843a8aaa52b",
+        "7adaab2c372a47746f53b06e5a5064566e094e3e",
+        "5162377c5e1c10c3b6133475f6e1bae35ec7725a",
+        "1e57375ccf9eae4e337dd43945a0b19f6bebd0e3",
+        "d266d6e51dbc83313f7ef280eb6a924b893e4837",
+        "e41505d738ed90413cc2520407af04eb768a242a",
+        "8b9043859b1fa0cbd7f54ed834465089d6b76f9b",
+        "1b82cfbceb3b8ea63e70c3cda7df9280e45ea2e8",
+        "81a503e023ffc5d2a63a93d36f0b9d31afe00e9e",
+        "cd221db36e38f9a27ab81db6729c62154ee2833a",
+        "9420becfc4b18be492cbe13b57591d8f9f3134a9",
+        "2f900e27384c9997e28bbc8e461299cdb6803078",
+        "0e5d6f155b53b3cb809351c1e01e762358e6e89e",
+        "4c08241144af8a63e13eeba5e2284f6e196a16d8",
+        "e3a8023d5498dfec534658a67d486964ccd2c8a7",
+        "5e8310b44b12b07b0db56fe21ba14fa1e8927a83",
+        "2c7bdb2395f2f7412304f71de29612431fa04bf9",
+        "1ded7c291f0aafe03c5f17a5562790d96dfdf427",
+        "b2b271d58d61321f6f820b78086ae923099b6cee",
+        "8137e8d8de527339b2ceea5b4f49972910387fb5",
+        "3714b39fbc621a9e3f1a8bf5259bf038a9b92b01",
+        "be8f6d4a6999bc6aa30bf5f4d4bfe9a46cc89f5d",
+        "d6e71181f7c11307109362add7404182df149209",
+        "6ca95a4598e3be192feb59a3c5cb98d876cdf097",
+        "538ae408eebe942c2281c2da16b83ac17368502e",
+        "050857a5d57cc79c9c809ac0cc63f8a251e532fd",
+        "bd88f5f2e6834e6c5f8a5bcf1bcc813a6dcae0ef",
+        "2f5ca6980b021dfabd45e305dbb8957e14729437",
+        "0f9481c4a69e494d90a8293780163c39b6505c44",
+        "692bc4dfd37970a43315441799ecc646185ece31",
+        "92769fa80bbfbb63a96b3949e75aed47d6fa9b10",
+        "57897e85ccb93200b8b778b926ef8a187eee02d6",
+        "a74cd4570ab20c960abd191d9ce44a691336cffb",
+        "f3fa6f211e55e9ec231afd54201f3d18f74828c5",
+        "ec05f1fbad22c1f2a77c49a307328f5aabe7b3e1",
+        "e244340e0000a80d580f7baa13a689c0f1a0f289",
+        "9fc57016c8bbbd2d1e3ec2974d1b56f6283de58c"
+      ],
       "createdAt": "2026-11-23T04:23:01.633Z",
       "number": 1209,
-      "touchedAt": "2026-11-23T04:23:13.762Z",
+      "touchedAt": "2026-12-06T03:00:23.285Z",
       "whyNow": "OpenSpec 2.x is the new baseline; the other two releases build on its path resolver and version reader.",
       "release": "0.58.0",
-      "releaseJoinedAt": "2026-11-23T04:23:13.756Z"
+      "releaseJoinedAt": "2026-11-23T04:23:13.756Z",
+      "startedAt": "2026-12-05T06:21:19.711Z",
+      "reviewMode": "thorough",
+      "gateReview": {
+        "gate1": {
+          "verdict": "pass",
+          "reviewedAt": "2026-12-06T01:36:51.377Z",
+          "artifacts": [
+            "openspec/changes/openspec-2-compat/proposal.md",
+            "openspec/changes/openspec-2-compat/design.md",
+            "openspec/changes/openspec-2-compat/tasks.md",
+            "openspec/changes/openspec-2-compat/specs/emitted-instructions/spec.md",
+            "openspec/changes/openspec-2-compat/specs/failure-floor/spec.md",
+            "openspec/changes/openspec-2-compat/specs/history-fixtures/spec.md",
+            "openspec/changes/openspec-2-compat/specs/openspec-2-support/spec.md",
+            "openspec/changes/openspec-2-compat/specs/pm-paths-resolver/spec.md"
+          ],
+          "artifactDigests": [
+            {
+              "path": "openspec/changes/openspec-2-compat/proposal.md",
+              "sha256": "585a236d50330aba3410b207e93d9c4069d462034869c07911d19dd47c7d96df"
+            },
+            {
+              "path": "openspec/changes/openspec-2-compat/design.md",
+              "sha256": "ba8c8f9aa0adfd24e5ff03095d08d5850dacee2bcdda910916b8b7a6b62652cf"
+            },
+            {
+              "path": "openspec/changes/openspec-2-compat/specs/emitted-instructions/spec.md",
+              "sha256": "16c26c149eb1ed85ddeeb05c0d42b196a6e7c3764a1bbe40eec5c82ee98adec1"
+            },
+            {
+              "path": "openspec/changes/openspec-2-compat/specs/failure-floor/spec.md",
+              "sha256": "f0f276020a4b5dd758178ae6a64a1e75a0f4f5d944e911a2f790c1fca1ea7709"
+            },
+            {
+              "path": "openspec/changes/openspec-2-compat/specs/history-fixtures/spec.md",
+              "sha256": "24bf53e41a0dc2d33db3da8df36bec67f3a0ea16bd8feb6c306871972b6e484d"
+            },
+            {
+              "path": "openspec/changes/openspec-2-compat/specs/openspec-2-support/spec.md",
+              "sha256": "bee3f8dacecd1160f271a0a1e64cfe5e3c7ef6f12442d64331a56759c49a4430"
+            },
+            {
+              "path": "openspec/changes/openspec-2-compat/specs/pm-paths-resolver/spec.md",
+              "sha256": "65956fd4206a241007f9bc469d44a8e3281c3cc4e0407b7ac921413f10f84e93"
+            }
+          ],
+          "reviewer": "orchestrator re-record after Gate 2 fixes (spec wording + ticks, #286)",
+          "superseded": {
+            "verdict": "pass",
+            "reviewedAt": "2026-12-06T00:41:40.682Z",
+            "artifacts": [
+              "openspec/changes/openspec-2-compat/proposal.md",
+              "openspec/changes/openspec-2-compat/design.md",
+              "openspec/changes/openspec-2-compat/tasks.md",
+              "openspec/changes/openspec-2-compat/specs/emitted-instructions/spec.md",
+              "openspec/changes/openspec-2-compat/specs/failure-floor/spec.md",
+              "openspec/changes/openspec-2-compat/specs/history-fixtures/spec.md",
+              "openspec/changes/openspec-2-compat/specs/openspec-2-support/spec.md",
+              "openspec/changes/openspec-2-compat/specs/pm-paths-resolver/spec.md"
+            ],
+            "artifactDigests": [
+              {
+                "path": "openspec/changes/openspec-2-compat/proposal.md",
+                "sha256": "585a236d50330aba3410b207e93d9c4069d462034869c07911d19dd47c7d96df"
+              },
+              {
+                "path": "openspec/changes/openspec-2-compat/design.md",
+                "sha256": "bb946c0cd79afe2899f67ea55dbe4d466fc839efd4d35657fb2252a3c499cdae"
+              },
+              {
+                "path": "openspec/changes/openspec-2-compat/specs/emitted-instructions/spec.md",
+                "sha256": "16c26c149eb1ed85ddeeb05c0d42b196a6e7c3764a1bbe40eec5c82ee98adec1"
+              },
+              {
+                "path": "openspec/changes/openspec-2-compat/specs/failure-floor/spec.md",
+                "sha256": "f0f276020a4b5dd758178ae6a64a1e75a0f4f5d944e911a2f790c1fca1ea7709"
+              },
+              {
+                "path": "openspec/changes/openspec-2-compat/specs/history-fixtures/spec.md",
+                "sha256": "24bf53e41a0dc2d33db3da8df36bec67f3a0ea16bd8feb6c306871972b6e484d"
+              },
+              {
+                "path": "openspec/changes/openspec-2-compat/specs/openspec-2-support/spec.md",
+                "sha256": "bee3f8dacecd1160f271a0a1e64cfe5e3c7ef6f12442d64331a56759c49a4430"
+              },
+              {
+                "path": "openspec/changes/openspec-2-compat/specs/pm-paths-resolver/spec.md",
+                "sha256": "15a57ccb30d684fcbfb1fe253494aff8576c44ecae16e933d1f4330090b9d7fa"
+              }
+            ],
+            "reviewer": "orchestrator re-record: tick-only edits (#286)"
+          }
+        },
+        "gate2": {
+          "verdict": "pass",
+          "reviewedAt": "2026-12-06T03:00:23.280Z",
+          "baseSha": "7adaab2c372a47746f53b06e5a5064566e094e3e",
+          "headSha": "9fc57016c8bbbd2d1e3ec2974d1b56f6283de58c",
+          "reviewer": "thorough: two opus fresh-context lenses (A spec alignment, B law/test quality/missed sites), 0 Critical, 2 Important fixed, minors fixed; Twin-Unchanged trailers read: 2, both true. Re-recorded unchanged, same range, to clear the 60s gate-proximity finding left by the #286 Gate 1 re-record",
+          "superseded": {
+            "verdict": "pass",
+            "reviewedAt": "2026-12-06T01:36:52.461Z",
+            "baseSha": "7adaab2c372a47746f53b06e5a5064566e094e3e",
+            "headSha": "9fc57016c8bbbd2d1e3ec2974d1b56f6283de58c",
+            "reviewer": "thorough: two opus fresh-context lenses (A spec alignment, B law/test quality/missed sites), 0 Critical, 2 Important fixed, minors fixed; Twin-Unchanged trailers read: 2, both true"
+          }
+        }
+      },
+      "gateRounds": {
+        "gate1": {
+          "fails": 0,
+          "passes": 7,
+          "failStreak": 0,
+          "lastVerdictAt": "2026-12-06T01:36:51.377Z",
+          "lastPassAt": "2026-12-06T01:36:51.377Z"
+        },
+        "gate2": {
+          "fails": 0,
+          "passes": 2,
+          "failStreak": 0,
+          "lastVerdictAt": "2026-12-06T03:00:23.280Z",
+          "lastPassAt": "2026-12-06T03:00:23.280Z"
+        }
+      },
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-12-06T01:38:45.286Z",
+        "reason": "Built and Gate 2 passed (thorough, 2 opus lenses): path resolver, frozen version reader and migration harness with 72-version history fixtures, OpenSpec 2.x ops map and support line, spawn-env telemetry off, floor wording #288, task counter parity, README. D.1 Mintlify, V.1 and V.2 carry to release-0-58-0-cut.",
+        "carriedTo": "release-0-58-0-cut"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-06T01:38:45.269Z",
+        "deferrals": [
+          {
+            "epic": "pm-folder-consolidation",
+            "section": "the .conductor to .pm rename and the prose and test-literal rewrite"
+          },
+          {
+            "epic": "pm-global-install",
+            "section": "global install and session-start maintenance"
+          },
+          {
+            "epic": "scripted-sequence-fixture-generator",
+            "section": "scripted-sequence history fixtures"
+          }
+        ],
+        "declined": []
+      },
+      "completedAt": "2026-12-06T01:38:45.286Z"
     },
     {
       "id": "pm-global-install",
@@ -17632,7 +17820,7 @@
       "id": "release-0-57-0-cut",
       "title": "Cut pm 0.57.0: version bump, CHANGELOG from .changesets, README and one Mintlify pass (stop-and-escalate floor item 9, #262 addenda), release PR, close the GitHub issues, fleet upgrade",
       "priority": "P1",
-      "status": "active",
+      "status": "archived",
       "role": "epic",
       "lane": "claude-code",
       "links": [],
@@ -17643,10 +17831,60 @@
       ],
       "createdAt": "2026-11-23T23:52:20.073Z",
       "number": 1212,
-      "touchedAt": "2026-12-03T21:32:59.506Z",
+      "touchedAt": "2026-12-03T21:57:52.706Z",
       "release": "0.57.0",
       "releaseJoinedAt": "2026-11-23T23:52:24.535Z",
-      "startedAt": "2026-12-03T21:21:03.283Z"
+      "startedAt": "2026-12-03T21:21:03.283Z",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-12-03T21:57:52.702Z",
+        "reason": "0.57.0 shipped: PR #287 squash-merged 824e8d33, docs PR cfdude/pm-docs#70 live, #262 closed"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-03T21:57:52.701Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-03T21:57:52.702Z"
+    },
+    {
+      "id": "release-0-58-0-cut",
+      "title": "Cut pm 0.58.0: version bump, CHANGELOG from .changesets, README and one Mintlify pass (OpenSpec 2.x only, Node floor, tool currency, telemetry gap, task counter), release PR, close issues, fleet upgrade",
+      "priority": "P1",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "reconcileNeeded": false,
+      "summary": "Release cut for 0.58.0; carries openspec-2-compat D.1, V.1, V.2",
+      "attributedCommits": [
+        "f927e41046460308797ee78c3c11dd376a0b5fb1"
+      ],
+      "createdAt": "2026-12-06T01:37:50.176Z",
+      "number": 1213,
+      "touchedAt": "2026-12-06T03:06:30.138Z"
+    },
+    {
+      "id": "scripted-sequence-fixture-generator",
+      "title": "Scripted-sequence generator for pm history fixtures",
+      "priority": "P3",
+      "status": "later",
+      "role": "epic",
+      "lane": "superpowers",
+      "links": [],
+      "reconcileNeeded": false,
+      "summary": "History fixtures are init-only; a scripted-sequence generator would cover state shapes only real use produces",
+      "notes": [
+        {
+          "at": "2026-12-06T01:37:51.249Z",
+          "actor": "agent",
+          "text": "lane: superpowers not routed(none) — test-tooling with its own plan; named as a deferral of openspec-2-compat (R.6)"
+        }
+      ],
+      "attributedCommits": [],
+      "createdAt": "2026-12-06T01:37:51.249Z",
+      "number": 1214,
+      "touchedAt": "2026-12-06T01:37:51.255Z"
     }
   ],
   "detourStack": [],
@@ -17657,7 +17895,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2534,
+  "revision": 2591,
   "reviewMode": "standard",
   "releases": [
     {
@@ -18835,13 +19073,70 @@
           "reason": "unbuilt backlog; 0.57.0 ships only the built #262 and stop-floor work",
           "at": "2026-12-03T21:20:10.905Z"
         }
-      ]
+      ],
+      "delivered": {
+        "recordedAt": "2026-12-03T21:58:02.170Z"
+      }
     },
     {
       "id": "0.58.0",
       "intent": "Move pm to OpenSpec 2.x outright, with path resolver, frozen version reader, migration harness.",
       "deferred": [],
-      "size": "minor"
+      "size": "minor",
+      "crossSpecReview": {
+        "verdict": "pass",
+        "reviewedAt": "2026-12-06T01:36:14.394Z",
+        "specs": [
+          {
+            "key": "openspec-2-compat/specs/emitted-instructions/spec.md",
+            "sha256": "16c26c149eb1ed85ddeeb05c0d42b196a6e7c3764a1bbe40eec5c82ee98adec1"
+          },
+          {
+            "key": "openspec-2-compat/specs/failure-floor/spec.md",
+            "sha256": "f0f276020a4b5dd758178ae6a64a1e75a0f4f5d944e911a2f790c1fca1ea7709"
+          },
+          {
+            "key": "openspec-2-compat/specs/history-fixtures/spec.md",
+            "sha256": "24bf53e41a0dc2d33db3da8df36bec67f3a0ea16bd8feb6c306871972b6e484d"
+          },
+          {
+            "key": "openspec-2-compat/specs/openspec-2-support/spec.md",
+            "sha256": "bee3f8dacecd1160f271a0a1e64cfe5e3c7ef6f12442d64331a56759c49a4430"
+          },
+          {
+            "key": "openspec-2-compat/specs/pm-paths-resolver/spec.md",
+            "sha256": "65956fd4206a241007f9bc469d44a8e3281c3cc4e0407b7ac921413f10f84e93"
+          }
+        ],
+        "reviewer": "opus fresh-context re-review 2026-12-06 after the ARTIFACT_LOCAL wording amendment: no BLOCKS",
+        "superseded": {
+          "verdict": "pass",
+          "reviewedAt": "2026-12-05T18:10:05.206Z",
+          "specs": [
+            {
+              "key": "openspec-2-compat/specs/emitted-instructions/spec.md",
+              "sha256": "16c26c149eb1ed85ddeeb05c0d42b196a6e7c3764a1bbe40eec5c82ee98adec1"
+            },
+            {
+              "key": "openspec-2-compat/specs/failure-floor/spec.md",
+              "sha256": "f0f276020a4b5dd758178ae6a64a1e75a0f4f5d944e911a2f790c1fca1ea7709"
+            },
+            {
+              "key": "openspec-2-compat/specs/history-fixtures/spec.md",
+              "sha256": "24bf53e41a0dc2d33db3da8df36bec67f3a0ea16bd8feb6c306871972b6e484d"
+            },
+            {
+              "key": "openspec-2-compat/specs/openspec-2-support/spec.md",
+              "sha256": "bee3f8dacecd1160f271a0a1e64cfe5e3c7ef6f12442d64331a56759c49a4430"
+            },
+            {
+              "key": "openspec-2-compat/specs/pm-paths-resolver/spec.md",
+              "sha256": "15a57ccb30d684fcbfb1fe253494aff8576c44ecae16e933d1f4330090b9d7fa"
+            }
+          ],
+          "reviewer": "Round 2 cross-spec re-review of the five 0.58.0 openspec-2-compat specs: both round-1 BLOCKS resolved, no new contradiction, item 9 748 bytes now and 749 after against the 750 cap; pass with six POLISH items folded into tasks.md"
+        }
+      }
     },
     {
       "id": "0.59.0",
@@ -18891,7 +19186,7 @@
   ],
   "projectName": "PM Plugin",
   "projectKey": "PM",
-  "nextEpicNumber": 1213,
+  "nextEpicNumber": 1215,
   "mission": {
     "current": {
       "statement": "Give AI-driven projects a project manager: one that survives context compaction, interruptions and pivots, keeps the work transparent and observable, and carries it through completion, release and deployment with proven project-management practice.",

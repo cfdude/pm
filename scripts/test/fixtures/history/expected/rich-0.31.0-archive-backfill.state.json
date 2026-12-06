@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "<current>",
+  "platform": "claude-code",
+  "detourStack": [],
+  "archiveBackfilledAt": "2026-06-01T12:00:00.000Z",
+  "epics": [
+    {
+      "id": "bf",
+      "title": "Epic bf",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-06-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-06-01T12:00:00.000Z",
+        "recordedBy": "archive-backfill"
+      },
+      "registeredBy": "archive-backfill",
+      "number": 1000
+    },
+    {
+      "id": "bf-human",
+      "title": "Epic bf-human",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-06-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "killed",
+        "recordedAt": "2026-06-01T12:00:00.000Z",
+        "reason": "no"
+      },
+      "number": 1001
+    }
+  ],
+  "nextEpicNumber": 1002
+}

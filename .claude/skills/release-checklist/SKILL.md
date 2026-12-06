@@ -55,6 +55,16 @@ skip straight to the branch dance at the bottom.
    add a `MIGRATIONS` entry (additive, idempotent — a state file from the prior version must
    still load).
 
+   **History fixtures — add the new release's (openspec-2-compat).** Once the bump commit exists,
+   run `node scripts/test/fixtures/history/generate.mjs`: it adds `scripts/test/fixtures/history/<new
+   version>/state.json` and its rules file from the new version's own `init`, leaves every existing
+   fixture byte-identical (the diff shows exactly one new directory and, if the rules text changed, one
+   new `blocks/<hash>/`), and writes its golden. If the release added a `MIGRATIONS` entry, run
+   `node scripts/test/fixtures/history/generate.mjs --update-golden` and REVIEW the golden diff: it is
+   what the new migration did to every historical shape. Commit the fixtures with the bump. They sit in the
+   functional subject, so `node scripts/test/certify.mjs functional` is demanded over them. Never hand-edit
+   a golden.
+
 3. **Agent-facing docs in this repo.** For anything user- or agent-visible (new subcommand,
    flag, epic-level-autonomy behavior, tracker behavior, rules-block wording):
    - `README.md` (the user-facing entry point — commands table, relevant guide section)

@@ -4,7 +4,7 @@
 
 import path from "node:path";
 import { escapeControls } from "./constants.mjs";
-import { isInitialized, loadState, saveState } from "./state.mjs";
+import { isInitialized, loadState, saveState, stampedVersionOr } from "./state.mjs";
 import { reportSave, STATE_UNCHANGED } from "./save-report.mjs";
 import { pluginVersion, newestInstalledVersion, cmpVer, changelogBetween, stampVersion } from "./plugin-meta.mjs";
 import { reconcileArchived } from "./epic-progress.mjs";
@@ -15,7 +15,7 @@ import { stampEpicNumbers } from "./epic-number.mjs";
 import { ARCHIVE_BACKFILL, engineStamp, stampedBy } from "./disposition.mjs";
 import { resolvePlatform } from "./platform.mjs";
 import { ensureGitignore, untrackInstruction } from "./subcommands.mjs";
-import { openspecCurrencyLines } from "./tool-currency.mjs";
+import { openspecSupportLine } from "./tool-currency.mjs";
 import { openspecAddendaLines } from "./openspec-addenda.mjs";
 import { sessionCostReport } from "./session-cost-report.mjs";
 import { differsFromHead } from "./git.mjs";
@@ -23,6 +23,7 @@ import { recoverCreatedAtDates } from "./created-at.mjs";
 import { die } from "./command-exit.mjs";
 import { boardsAnnouncement, optInLines } from "./opt-ins.mjs";
 import { errStream, outStream } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 // MIGRATIONS — APPEND-ONLY, each keyed by the release that introduced the change.
 // NEVER remove or reorder a shipped entry: a repo many versions behind replays every
@@ -214,6 +215,25 @@ function liftBackfillProvenance(state) {
   }
 }
 
+/** The release of every MIGRATIONS entry, in authoring order. Exported so a test can pin that no entry is removed or reordered. */
+export const MIGRATION_RELEASES = MIGRATIONS.map((m) => m.release);
+
+/** Run every migration whose release is above `stamped` over `state`, in ascending release order, mutating `state` in place.
+ *  Returns `{ applied }`, the number run. This is the loop `upgrade` runs, extracted unchanged so the history harness can drive
+ *  it over a fixture's state VALUE: it neither reads nor writes the stamp (the caller reads it with the frozen reader and
+ *  `stampVersion` writes it afterwards). A second application to its own output, stamped at the release it just reached,
+ *  runs nothing. */
+export function applyMigrations(state, stamped) {
+  let applied = 0;
+  // Apply in ascending release order (independent of array authoring order) so a
+  // repo several versions behind runs every missed migration in the correct sequence.
+  const ordered = [...MIGRATIONS].sort((a, b) => cmpVer(a.release, b.release));
+  for (const m of ordered) {
+    if (cmpVer(m.release, stamped) > 0) { m.apply(state); applied++; }
+  }
+  return { applied };
+}
+
 export function upgrade() {
   if (!isInitialized()) { die("conductor: run /pm:init first\n"); }
   const running = pluginVersion();
@@ -231,14 +251,8 @@ export function upgrade() {
   // would leave a repository reading as upgraded forever with a stale block, a stale PROJECT.md and
   // no lock gitignore line (managed-rules-block).
   assertRulesBlockWritable(resolvePlatform({}, state));
-  const stamped = state.pmVersion || "0.0.0";
-  let applied = 0;
-  // Apply in ascending release order (independent of array authoring order) so a
-  // repo several versions behind runs every missed migration in the correct sequence.
-  const ordered = [...MIGRATIONS].sort((a, b) => cmpVer(a.release, b.release));
-  for (const m of ordered) {
-    if (cmpVer(m.release, stamped) > 0) { m.apply(state); applied++; }
-  }
+  const stamped = stampedVersionOr("0.0.0");
+  const { applied } = applyMigrations(state, stamped);
   // EVERY non-refused run, not only the 0.44.0 bump: MIGRATIONS apply only when release > pmVersion,
   // and a keyless may-invalidate link can be written AFTER the stamp (an unreloaded older session, a
   // second machine sharing state.json). The refusal that names /pm:upgrade must never name a no-op.
@@ -279,14 +293,12 @@ export function upgrade() {
   const boardsNote = boardsAnnouncement(stamped, state.pmVersion || null);
   if (boardsNote) outStream().write(boardsNote + "\n");
 
-  // gh#128 — "is this repo current with pm?" is the question this verb exists to answer, and it
-  // is exactly the question nothing asks about the OpenSpec CLI. Same emitter as the brief, so
-  // the two surfaces cannot report the same drift differently. NOT a MIGRATIONS entry: nothing
-  // in `state.json` changes and there is nothing to transform — this is a READ of the working
-  // tree, reported. A migration that consulted disk would produce different results on machines
-  // whose checkouts sit at different commits, which is the one property a one-shot,
-  // never-replayed transformation may not have.
-  const openspecLines = [...openspecCurrencyLines(), ...openspecAddendaLines(resolvePlatform({}, state))];
+  // openspec-2-compat 3.3 — the support line (an INSTALLED OpenSpec major below 2), through the same emitter as the brief so the two surfaces
+  // cannot report it differently. NOT a MIGRATIONS entry: nothing in `state.json` changes and there is nothing to transform — this is a READ
+  // of the machine, reported. A migration that consulted the machine would produce different results where installs differ, which is the one
+  // property a one-shot, never-replayed transformation may not have.
+  const supportLine = openspecSupportLine();
+  const openspecLines = [...(supportLine ? [supportLine] : []), ...openspecAddendaLines(resolvePlatform({}, state))];
   for (const l of openspecLines) errStream().write(l + "\n");
 
   // rules-block-session-cost — what this repo's pm now costs every session: the managed block just
@@ -315,7 +327,7 @@ export function upgrade() {
   // wherever git cannot answer, like the COMMIT block below.
   for (const u of untrackInstruction()) errStream().write(u + "\n");
   const rewritten = differsFromHead(
-    [".conductor/state.json", rulesFile, "PROJECT.md", ".conductor/render-stamp.json", ".gitignore"]);
+    [repoRel("state.json"), rulesFile, "PROJECT.md", repoRel("render-stamp.json"), ".gitignore"]);
   if (rewritten.length) {
     errStream().write(
       `conductor: \u26a0 COMMIT THIS UPGRADE — it rewrote ${rewritten.length} tracked ` +

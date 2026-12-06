@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "active": "a",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "a",
+      "title": "A",
+      "priority": "P1",
+      "status": "active",
+      "links": [
+        {
+          "type": "depends-on",
+          "epic": "b"
+        },
+        {
+          "type": "relates-to",
+          "epic": "b",
+          "reason": "because of the schema"
+        }
+      ],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "lane": "openspec",
+      "number": 1000
+    },
+    {
+      "id": "b",
+      "title": "B",
+      "priority": "P2",
+      "status": "queued",
+      "links": [
+        {
+          "type": "relates-to",
+          "epic": "a"
+        }
+      ],
+      "createdAt": "2026-02-01T12:00:00.000Z",
+      "lane": "openspec",
+      "number": 1001
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "priority": "P3",
+      "status": "queued",
+      "lane": "decision",
+      "links": [],
+      "createdAt": "2026-03-01T12:00:00.000Z",
+      "number": 1002
+    }
+  ],
+  "platform": "claude-code",
+  "nextEpicNumber": 1003,
+  "pmVersion": "<current>"
+}

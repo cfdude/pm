@@ -10,6 +10,7 @@ import { ARTIFACT, storeOps } from "./store.mjs";
 import { engineRoot, escapeControls, jsonText } from "./constants.mjs";
 import { die } from "./command-exit.mjs";
 import { errStream, gitOps, outStream } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** `verify-worktrees` — cross-references `git worktree list` against epic status (and, since
  *  the `df-verify-worktrees-merged-not-just-archived` fix, actual merge state) to catch a
@@ -135,7 +136,7 @@ export function changesets() {
  *  depends on which store it was handed. Pure read — never modifies state.json or PROJECT.md
  *  itself. */
 export function verifyState() {
-  if (!isInitialized()) { die("conductor: not initialized (.conductor/state.json missing) — run /pm:init\n"); }
+  if (!isInitialized()) { die("conductor: not initialized (" + repoRel("state.json") + " missing) — run /pm:init\n"); }
   // BOTH READS GO THROUGH THE STORE, and they are the same two lines `render.mjs:382`/`:387` write
   // them with. They used to be raw — `readJSON(renderStampPath(), null)` and
   // `fs.statSync(statePath()).mtimeMs` — which left the WRITER behind the seam and the READER in
@@ -150,14 +151,14 @@ export function verifyState() {
   const hasRevision = !!stamp && Number.isInteger(stamp.stateRevision);
   if (!stamp || (!hasRevision && typeof stamp.stateMtimeMs !== "number")) {
     die(
-      "conductor: no render stamp found (.conductor/render-stamp.json) — state.json has never " +
+      "conductor: no render stamp found (" + repoRel("render-stamp.json") + ") — state.json has never " +
       "been rendered, so an accidental hand-edit can't be ruled out. Run `/pm:status` to render " +
       "and establish a baseline.\n"
     );
   }
   const handEdit =
     "conductor: state.json was modified AFTER the engine last wrote it (its last render or save, as " +
-    "recorded on .conductor/render-stamp.json) at the same revision — this looks like an " +
+    "recorded on " + repoRel("render-stamp.json") + ") at the same revision — this looks like an " +
     "undetected hand-edit (CLAUDE.md forbids hand-editing state.json/PROJECT.md; the state " +
     "of record must go through the engine's subcommands). Run `/pm:status` to re-render, " +
     "review the diff, and reconcile before trusting PROJECT.md again.\n";

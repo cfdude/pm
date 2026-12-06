@@ -29,11 +29,12 @@ import { reportSave, STATE_UNCHANGED } from "./save-report.mjs";
 import { render } from "./render.mjs";
 import { die } from "./command-exit.mjs";
 import { errStream, gitOps } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 /** The state file as a git PATHSPEC — CWD-relative, for the reason differsFromHead()'s is: git
  *  walks UP to find a repository, so a pm-managed project nested inside a larger repo has to be
  *  described in its own terms rather than by an absolute path into someone else's tree. */
-const STATE_PATHSPEC = ".conductor/state.json";
+const STATE_PATHSPEC = repoRel("state.json");
 
 /** The literal text an epic's id occupies in the state file, which is what makes the pickaxe
  *  precise. `JSON.stringify(state, null, 2)` writes `"id": "<id>"`, and no other key spells a
@@ -187,6 +188,6 @@ export function recoverCreatedAt() {
   if (unrecoverable) {
     errStream().write(
       "   Unrecoverable means UNKNOWN, not unknowable: no commit in THIS checkout introduces " +
-      "those ids into .conductor/state.json. Re-run after fetching more history.\n");
+      "those ids into " + repoRel("state.json") + ". Re-run after fetching more history.\n");
   }
 }

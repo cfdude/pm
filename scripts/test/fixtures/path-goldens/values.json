@@ -1,0 +1,156 @@
+{
+  "ENGINE_IGNORED": [
+    ".conductor/detours.log",
+    ".conductor/write-conflicts.log",
+    ".conductor/write-conflicts.log.prev",
+    ".conductor/honcho-memories.log",
+    ".conductor/brief.txt",
+    ".conductor/write-conflicts.latch",
+    ".conductor/commit-watch.json",
+    ".conductor/commit-observe.json*",
+    ".conductor/session-claim.json*",
+    ".conductor/state.json.lock*",
+    ".conductor/state.json.tmp*",
+    ".conductor/activity/",
+    ".conductor/spend/"
+  ],
+  "STATE_DISPLAY_PATH": ".conductor/state.json",
+  "STATE_UNCHANGED": "nothing was written to .conductor/state.json",
+  "paths": {
+    "conductorDir": "/pm-path-goldens/root/.conductor",
+    "statePath": "/pm-path-goldens/root/.conductor/state.json",
+    "briefPath": "/pm-path-goldens/root/.conductor/brief.txt",
+    "renderStampPath": "/pm-path-goldens/root/.conductor/render-stamp.json",
+    "detoursLog": "/pm-path-goldens/root/.conductor/detours.log",
+    "writeConflictsLog": "/pm-path-goldens/root/.conductor/write-conflicts.log",
+    "spendDir": "/pm-path-goldens/root/.conductor/spend",
+    "commitObservePath": "/pm-path-goldens/root/.conductor/commit-observe.json"
+  },
+  "predicates": {
+    ".conductor/state.json": {
+      "conductorOwnFiles": true,
+      "attributionBookkeeping": true
+    },
+    ".conductor/render-stamp.json": {
+      "conductorOwnFiles": true,
+      "attributionBookkeeping": true
+    },
+    ".conductor/commit-watch.json": {
+      "conductorOwnFiles": true,
+      "attributionBookkeeping": true
+    },
+    ".conductor/commit-observe.json": {
+      "conductorOwnFiles": true,
+      "attributionBookkeeping": true
+    },
+    ".conductor/brief.txt": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": true
+    },
+    ".conductor/detours.log": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": true
+    },
+    ".conductor/spend/timeline.jsonl": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": true
+    },
+    ".conductor/": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": true
+    },
+    ".conductor": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": false
+    },
+    "PROJECT.md": {
+      "conductorOwnFiles": true,
+      "attributionBookkeeping": true
+    },
+    "CLAUDE.md": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": false
+    },
+    "docs/.conductor/state.json": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": false
+    },
+    "x.conductor/state.json": {
+      "conductorOwnFiles": false,
+      "attributionBookkeeping": false
+    }
+  },
+  "VERB_EFFECTS": {
+    "brief": null,
+    "changelog": null,
+    "changesets": null,
+    "gate-guard": null,
+    "integrity": null,
+    "lesson-advice": null,
+    "plan-hierarchy": null,
+    "rules": null,
+    "rules-target": null,
+    "profile": null,
+    "suggest-lane": null,
+    "triage": null,
+    "verify-specs": null,
+    "overhead": null,
+    "list": null,
+    "owners": null,
+    "board": null,
+    "activity": null,
+    "verify-state": null,
+    "verify-worktrees": null,
+    "unconsidered-outcomes": null,
+    "init": ".conductor/state.json, .gitignore, CLAUDE.md, PROJECT.md",
+    "render": "PROJECT.md, .conductor/render-stamp.json (both skipped when the content would be identical)",
+    "snapshot": ".conductor/brief.txt, plus render()'s writes",
+    "commit-nudge": ".conductor/commit-observe.json (reflog anchor + reported set, under its .lock), .conductor/detours.log, state.json's archived-epic self-heal, plus render()'s writes",
+    "sync": "state.json — registers newly-found openspec changes and plans as untriaged epics (`--dry-run` writes nothing)",
+    "log-detour": ".conductor/detours.log (append-only)",
+    "retract-detour": ".conductor/detours.log (append-only), PROJECT.md",
+    "push-detour": "state.json (the paused epic's status, the detour-stack frame, both protocol links and the active pointer), .conductor/honcho-memories.log, plus render()'s writes",
+    "drop-detour": "state.json (the named epic's detour-stack frame, the may-invalidate link's arming record and drop stamp, and reconcileNeeded), plus render()'s writes — never the epic's status and never the active pointer",
+    "pop-detour": "state.json (the popped frame, the resumed epic's status and reconcileNeeded, and the active pointer), .conductor/honcho-memories.log, plus render()'s writes",
+    "honcho-memory": ".conductor/honcho-memories.log (append-only)",
+    "add-epic": "state.json, plus render()'s writes",
+    "add-many": "state.json, plus render()'s writes",
+    "update-epic": "state.json, plus render()'s writes",
+    "remove-epic": "state.json, plus render()'s writes",
+    "reorder": "state.json (epic rank), plus render()'s writes",
+    "set-active": "state.json (the active pointer), plus render()'s writes",
+    "clear-active": "state.json (the active pointer), plus render()'s writes",
+    "set-tracker": "state.json (tracker config), CLAUDE.md (the rules block)",
+    "initiative": "state.json (initiatives: the record, its initiative milestones and non-goals, and its ending history), CLAUDE.md (the `## Initiatives` rules-block section, only when its text changed), plus render()'s writes — except initiative show, which writes nothing at all",
+    "mission": "state.json (the mission, its history, the mission milestone and the exit criteria), CLAUDE.md (the `## Mission` rules-block section, only when its text changed), plus render()'s writes — except `mission show`, which writes nothing at all",
+    "set-lane-routing": "state.json (lane-routing overrides)",
+    "set-autonomy": "state.json (an epic's autonomy block and notifications)",
+    "set-review-mode": "state.json (the review-mode dial), CLAUDE.md (the rules block)",
+    "set-profile": "state.json (the project or lane execution-profile layer), CLAUDE.md (the rules block), plus render()'s writes",
+    "set-gate-guard": "state.json (the gate-guard toggle)",
+    "release": "state.json (releases, one-way membership, deferrals and the amendments trail; `release here` writes state.releasePlan), plus render()'s writes — except `release show`, which writes nothing at all",
+    "record-reconcile": "state.json (the reconcile verdict on an epic's detour link)",
+    "record-gate-review": "state.json (gateReview.gateN and, in the same write, the epic's gateRounds tally); a verdict that leaves the recorded rounds signal tripped also prints the STOP block on stderr",
+    "record-cross-spec-review": "state.json (the release-scope verdict and its spec-set hash)",
+    "record-tracker-refresh": "state.json (the externalUpdatedAt watermark and refresh verdict)",
+    "set-activity-log": "state.json (the activityLog toggle)",
+    "dev-log": ".conductor/spend/ in the MAIN working tree: the ingest `spend` runs (rows, cursor, markers, devlog.jsonl, ingest lock; --no-ingest skips it); --clear removes devlog.jsonl only — never state.json and never a transcript",
+    "set-boards": "state.json (the boards switch), CLAUDE.md (the `## Boards` rules-block section), plus render()'s writes (PROJECT.md embeds the brief)",
+    "set-project": "state.json (the project name and key); nothing else — no rules block, no render",
+    "set-dev-log": "state.json (the devLog switch); nothing else — it writes no rules block and no ledger file",
+    "set-spend-tracking": "state.json (the spendTracking switch), CLAUDE.md (the rules block), and the main working tree's .conductor/spend/timeline.jsonl",
+    "spend": ".conductor/spend/ in the MAIN working tree (rows, cursor, markers, ingest lock; with --clear/--rebuild also removes or rewrites them, with --clear --timeline the timeline) — never state.json and never a transcript",
+    "spend-analysis": ".conductor/spend/ in the MAIN working tree, only while tracking is on (the same ingest `spend` runs; --no-ingest skips it) — never state.json and never a transcript",
+    "record-decision": "state.json (an epic's decisions: one appended, or one marked withdrawn and kept), plus render()'s writes",
+    "decisions": ".conductor/spend/ in the MAIN working tree, only while tracking is on and a live decision exists (the same ingest `spend` runs; --no-ingest skips it) — never state.json and never a transcript",
+    "set-spend-guard": "state.json (the project, lane or epic spend-guard layer), CLAUDE.md (the rules block, only when a limit first appears or the last goes), plus render()'s writes",
+    "override-spend-guard": "state.json (an epic's spendGuardOverrides: appended, or the latest marked revoked and kept), plus render()'s writes; an append (not a revoke) first runs the same ingest spend-guard does, into the MAIN working tree's ignored .conductor/spend/, while tracking is on",
+    "spend-guard": ".conductor/spend/ in the MAIN working tree, only while tracking is on (the same ingest `spend` runs; --no-ingest skips it) — never state.json and never a transcript",
+    "purge-logs": "removes .conductor/ log files — activity segments, write-conflicts.log(.prev), detours.log",
+    "claim": "state.json (an epic's advisory claim) — or .conductor/session-claim.json with --repo",
+    "unclaim": "state.json (clears an epic's advisory claim) — or removes .conductor/session-claim.json with --repo",
+    "recover-created-at": "state.json (registration dates recovered from local git history), PROJECT.md and .conductor/render-stamp.json (via render())",
+    "upgrade": "state.json (migrations, pmVersion), the platform rules file (the rules block), PROJECT.md and .conductor/render-stamp.json (via render()), .gitignore",
+    "write-rules": "CLAUDE.md (or the platform's rules file), state.json (the recorded platform)"
+  }
+}

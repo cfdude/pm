@@ -117,7 +117,7 @@ unitTest("246: a queued openspec epic with no change on disk is listed in NEXT U
   engine(["render"]);
   assert.match(projectMd(engine), /no change on disk/);
   const brief = parseBrief(engine);
-  assert.match(brief, /`ghost` \(P1, openspec, queued\).*no change on disk — needs \/opsx:propose/);
+  assert.match(brief, /`ghost` \(P1, openspec, queued\).*no change on disk — needs the `openspec-propose` skill/);
   assert.ok(brief.indexOf("`ghost`") < brief.indexOf("`other`"), "the P1 is listed before the P2");
 });
 unitTest("246: when only change-less epics are queued the lanes rollup is not printed empty", () => {
@@ -133,7 +133,7 @@ unitTest("246: the no-change marker appears only on the epic that lacks its chan
     { id: "sp1", title: "sp1", priority: "P1", status: "queued", role: "epic", lane: "superpowers",
       stories: [{ title: "x", done: false }], links: [] },
   ]});
-  assert.doesNotMatch(parseBrief(engine), /needs \/opsx:propose/);
+  assert.doesNotMatch(parseBrief(engine), /needs the `openspec-propose` skill/);
 });
 unitTest("an archived openspec epic is never flagged as missing its change, even if its change dir is gone", () => {
     const engine = memoryEngine({ version: 1, active: null, detourStack: [], epics: [

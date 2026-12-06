@@ -1,0 +1,23 @@
+RED for task 2.9: scripts/test/unit/checkbox-counter.test.mjs after 2.8 and before epic-progress.mjs exports countCheckboxText with OpenSpec 2.1.0's TASK_LINE_PATTERN.
+
+file:///Users/robsherman/Documents/Repos/pm/scripts/test/unit/checkbox-counter.test.mjs:10
+import { countCheckboxText } from "../../lib/epic-progress.mjs";
+         ^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../../lib/epic-progress.mjs' does not provide an export named 'countCheckboxText'
+
+Node.js v26.13.1
+✖ scripts/test/unit/checkbox-counter.test.mjs (110.777167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.961625
+
+✖ failing tests:
+
+test at scripts/test/unit/checkbox-counter.test.mjs:1:1
+✖ scripts/test/unit/checkbox-counter.test.mjs (110.777167ms)
+  'test failed'

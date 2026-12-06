@@ -71,6 +71,7 @@ import {
   renderStampPath, statePath, writeConflictsLog,
 } from "./constants.mjs";
 import { currentArgv, currentCwd, currentEnv, currentSession, installedInvocation, invocation } from "./invocation.mjs";
+import { recordFile, repoRel } from "./pm-paths.mjs";
 
 // ─────────────────────────────── the artifact names ───────────────────────────────
 //
@@ -100,6 +101,29 @@ export const ARTIFACT = Object.freeze({
    *  named in store-ownership.test.mjs with its reason. */
   SPEND_PREFIX: "spend/",
 });
+
+/** WHICH ARTIFACTS ARE MACHINE-LOCAL (openspec-2-compat 2.8): written per checkout or per machine, listed in `ENGINE_IGNORED`, and never
+ *  something two clones should share. RECORDED, NOT ACTED ON: nothing reads this table to decide a path, a write or an ignore line, and
+ *  a test pins that the tag agrees with `ENGINE_IGNORED` without feeding it. It is a SIDE TABLE rather than a field on each `ARTIFACT`
+ *  entry because the entries are the name strings every caller uses as a value. The two prefixes tag every segment under them;
+ *  `commit-observe.json` is not an `ARTIFACT` (commit-watch.mjs owns its name), so it is tagged by its file name, which a test pins equal
+ *  to commit-watch's `COMMIT_OBSERVE_FILE`. */
+export const ARTIFACT_LOCAL = Object.freeze({
+  [ARTIFACT.DETOURS_LOG]: true,
+  [ARTIFACT.WRITE_CONFLICTS_LOG]: true,
+  [ARTIFACT.WRITE_CONFLICTS_LATCH]: true,
+  [ARTIFACT.HONCHO_MEMORIES_LOG]: true,
+  [ARTIFACT.BRIEF]: true,
+  [ARTIFACT.SESSION_CLAIM]: true,
+  [ARTIFACT.ACTIVITY_PREFIX]: true,
+  [ARTIFACT.SPEND_PREFIX]: true,
+  "commit-observe.json": true,
+});
+
+/** Is `name` (an artifact name, or a segment under a local prefix) machine-local? A prefix is matched whole: `activity/x` is local, `activityx/x` is not. */
+export const isLocalArtifact = (name) =>
+  ARTIFACT_LOCAL[name] === true ||
+  [ARTIFACT.ACTIVITY_PREFIX, ARTIFACT.SPEND_PREFIX].some((prefix) => typeof name === "string" && name.startsWith(prefix));
 
 /** The one artifact that lives at the repository ROOT rather than under `.conductor/`. Named here
  *  because the disk implementation would otherwise have to special-case it twice. */
@@ -159,7 +183,7 @@ export class StatePersistError extends Error {
 
 /** The path every refusal names. Always this, relative to the project root, because STATE_PATH is
  *  always `<root>/.conductor/state.json` and every remedy below is a command run from that root. */
-export const STATE_DISPLAY_PATH = ".conductor/state.json";
+export const STATE_DISPLAY_PATH = repoRel("state.json");
 
 /** The whole refusal, as the top-level catch prints it (design D2). Every remedy is a SHELL command:
  *  gate-guard blocks the editing tools while the file is unreadable, and since the-guard-covers-every-
@@ -670,16 +694,16 @@ export function diskStore(ctx = invocation()) {
     if (name === ARTIFACT.RENDER_STAMP) return renderStampPath(root());
     if (name === ARTIFACT.DETOURS_LOG) return detoursLog(root());
     if (name === ARTIFACT.WRITE_CONFLICTS_LOG) return writeConflictsLog(root());
-    if (name === ARTIFACT.WRITE_CONFLICTS_LATCH) return path.join(conductorDir(root()), "write-conflicts.latch");
+    if (name === ARTIFACT.WRITE_CONFLICTS_LATCH) return recordFile(root(), "write-conflicts.latch");
     // NO CONSTANT DERIVES THIS ONE — it is built inline in subcommands.mjs today, which is why
     // task 5.1's constants sweep (twelve exported paths) does NOT reach it and why it is spelled
     // out here rather than imported. See 5.1's finding: a sweep that starts from the path
     // constants is a superset of nothing, and this artifact is the instance that proves it.
-    if (name === ARTIFACT.HONCHO_MEMORIES_LOG) return path.join(conductorDir(root()), "honcho-memories.log");
+    if (name === ARTIFACT.HONCHO_MEMORIES_LOG) return recordFile(root(), "honcho-memories.log");
     if (name === ARTIFACT.BRIEF) return briefPath(root());
-    if (name === ARTIFACT.SESSION_CLAIM) return path.join(conductorDir(root()), "session-claim.json");
+    if (name === ARTIFACT.SESSION_CLAIM) return recordFile(root(), "session-claim.json");
     if (name === ARTIFACT.PROJECT_MD) return projectMd(root());
-    return path.join(conductorDir(root()), name);   // activity/<segment>
+    return recordFile(root(), name);   // activity/<segment>
   };
 
   return {
@@ -1003,7 +1027,7 @@ export function memoryStore(seed = undefined) {
       const { onConflict = "throw" } = opts;
       const expected = Number.isInteger(state.revision) ? state.revision : 0;
       const disk = readRecord();
-      if (disk.kind === "unreadable") throw new StateUnreadableError(`<memory>.conductor/${ARTIFACT.RECORD}`, disk.reason);
+      if (disk.kind === "unreadable") throw new StateUnreadableError(`<memory>${repoRel()}${ARTIFACT.RECORD}`, disk.reason);
       const diskBody = disk.kind === "ok" ? disk.state : {};
       const found = Number.isInteger(diskBody.revision) ? diskBody.revision : 0;
       const forced = currentArgv(invocation()).includes("--force");

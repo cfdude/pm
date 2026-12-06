@@ -296,7 +296,7 @@ export function reconcileArchived(state) {
  *
  *  The error direction is the whole argument. An undeclared bookkeeping task keeps counting as
  *  outstanding, which is today's behavior and is visible in the rendered record. A text
- *  matcher fails the other way: it cannot tell `run /opsx:archive <this change>` from a real
+ *  matcher fails the other way: it cannot tell `run the archive skill on <this change>` from a real
  *  task that implements archiving, and a false exclusion silently under-reports outstanding
  *  work — the exact over-reporting of completion this release exists to correct.
  *
@@ -314,24 +314,35 @@ export const LIFECYCLE_MARKER = "<!-- pm:lifecycle -->";
  *  Exclusion does NOT depend on the checkbox state: a marked task is out whether ticked or
  *  not. Depending on it would move the count at the instant the marked task is ticked, which
  *  is exactly the silent drift this definition exists to prevent. */
+/** OpenSpec 2.1.0's task-line pattern (dist/utils/task-progress.js TASK_LINE_PATTERN), copied so pm and `openspec archive` count the SAME tasks
+ *  (openspec-2-compat 2.9, found by verification-2x.txt section 7: on an 8-shape probe file OpenSpec counted 8 and pm 4). A list item under
+ *  `-`, `*`, `+`, or `1.` / `1)` (up to nine digits), indented or not, holding one box whose marker is at most one non-space character:
+ *  `[ ]`, `[x]`, `[]`, `[~]`, `[ x ]`. Only x or X is done; every other marker reads as open. A closing bracket followed by `(` or `[` is a
+ *  link, not a box, unless the box is whitespace-only. Deliberately unanchored at the end so a CRLF line still matches. */
+const TASK_LINE = /^\s*(?:[-*+]|\d{1,9}[.)])\s*\[(?:\s*([^\]\s]?)\s*\](?![([])|\s+\])\s*(.*)/;
+
+/** Count the checkbox tasks in `txt`: `{done, total, excluded}`. A task that DECLARES the pm lifecycle marker is excluded (pm's alone). */
+export function countCheckboxText(txt) {
+  let total = 0, done = 0, excluded = 0;
+  for (const line of txt.split("\n")) {
+    const m = line.match(TASK_LINE);
+    if (!m) continue;
+    // A task that DOCUMENTS the marker must not be excluded by it. Found by dogfooding:
+    // this change's own tasks.md names `<!-- pm:lifecycle -->` inside backticks on six task
+    // lines that are real delivery work, and only one line actually declares. Counting those
+    // would have under-reported outstanding work by six and made the release's own self-check
+    // pass falsely. A marker inside a code span is a mention, not a declaration.
+    if (line.replace(/`[^`]*`/g, "").includes(LIFECYCLE_MARKER)) { excluded++; continue; }
+    total++; if ((m[1] ?? "").toLowerCase() === "x") done++;
+  }
+  return { done, total, excluded };
+}
+
 export function countCheckboxes(absPath) {
-  let total = 0, done = 0, excluded = 0, exists = false;
   try {
-    const txt = fs.readFileSync(absPath, "utf8");
-    exists = true;
-    for (const line of txt.split("\n")) {
-      const m = line.match(/^\s*[-*]\s+\[([ xX])\]/);
-      if (!m) continue;
-      // A task that DOCUMENTS the marker must not be excluded by it. Found by dogfooding:
-      // this change's own tasks.md names `<!-- pm:lifecycle -->` inside backticks on six task
-      // lines that are real delivery work, and only one line actually declares. Counting those
-      // would have under-reported outstanding work by six and made the release's own self-check
-      // pass falsely. A marker inside a code span is a mention, not a declaration.
-      if (line.replace(/`[^`]*`/g, "").includes(LIFECYCLE_MARKER)) { excluded++; continue; }
-      total++; if (m[1].toLowerCase() === "x") done++;
-    }
+    return { ...countCheckboxText(fs.readFileSync(absPath, "utf8")), exists: true };
   } catch { /* missing file */ }
-  return { done, total, excluded, exists };
+  return { done: 0, total: 0, excluded: 0, exists: false };
 }
 
 /** Resolve an epic's progress: the UNION of its story part and its checkbox source (planPath, else

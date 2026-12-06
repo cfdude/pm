@@ -26,6 +26,7 @@ import { holdsOwedReconcileRecord, linkTypeVocabulary, mergeLinks, ownedDetours,
 import { isCommitNameShaped, resolveCommits, unresolvedCommitsMessage } from "./git.mjs";
 import { die } from "./command-exit.mjs";
 import { currentArgv, errStream } from "./invocation.mjs";
+import { repoRel } from "./pm-paths.mjs";
 
 // The flags update-epic recognizes, as the registry projects them. Anything else is refused before
 // dispatch by the pre-dispatch command-line check (lib/argv-surface.mjs) — an unrecognized flag (e.g. a typo) used to parse, run, and print
@@ -1094,7 +1095,7 @@ export function updateEpic() {
   // `archived` runs the full gate again on this invocation and records the disposition the
   // agent supplies. Re-archiving is an established shape here — `completedAt` below is already
   // guarded on `!epic.completedAt` precisely because this verb can be run twice — and it is
-  // the only moment the documented `/opsx:archive` -> heal -> record flow can say `delivered`.
+  // the only moment the documented archive-skill -> heal -> record flow can say `delivered`.
   // A REFERENCE THIS DISPOSITION STORES NAMES A REAL, OTHER EPIC — or nothing is written. Runs
   // BEFORE the gate decides, because a self-referential `--carried-to` SATISFIES the handoff
   // obligation: the gate that exists to stop a remainder vanishing reports success while recording
@@ -1237,7 +1238,7 @@ export function updateEpic() {
     if (missing.length) {
       die(
         `conductor: --attribute-commit wrote ${escapeControls(wrote.join(", "))} to '${escapeControls(id)}' and ` +
-        `${escapeControls(missing.join(", "))} ${missing.length === 1 ? "is" : "are"} NOT in .conductor/state.json ` +
+        `${escapeControls(missing.join(", "))} ${missing.length === 1 ? "is" : "are"} NOT in ${repoRel("state.json")} ` +
         "afterwards. NOTHING has been recorded for those commits — do not treat this epic's " +
         "attribution as current. Re-run the attribution, then verify with `git show` against the " +
         "COMMIT rather than against the working tree.\n");
@@ -1257,7 +1258,7 @@ export function updateEpic() {
     if (stillThere.length) {
       die(
         `conductor: --withdraw-commit did NOT land for ${stillThere.join(", ")} on '${escapeControls(id)}' — ` +
-        ".conductor/state.json holds no withdrawal record for them afterwards. Do not treat " +
+        repoRel("state.json") + " holds no withdrawal record for them afterwards. Do not treat " +
         "this epic's attribution as corrected; re-run the withdrawal.\n");
     }
   }
@@ -1270,7 +1271,7 @@ export function updateEpic() {
     if (notLanded.length) {
       die(
         `conductor: --withdraw-gate-review did NOT land for gate ${notLanded.join(", gate ")} on '${escapeControls(id)}' — ` +
-        ".conductor/state.json still holds the verdict, or holds no withdrawal record for it, " +
+        repoRel("state.json") + " still holds the verdict, or holds no withdrawal record for it, " +
         "afterwards. Do not treat this epic's gate record as corrected; re-run the withdrawal.\n");
     }
   }

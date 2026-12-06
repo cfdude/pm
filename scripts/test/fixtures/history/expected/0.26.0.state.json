@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "active": null,
+  "epics": [],
+  "detourStack": [],
+  "revision": 3,
+  "pmVersion": "<current>",
+  "platform": "claude-code"
+}

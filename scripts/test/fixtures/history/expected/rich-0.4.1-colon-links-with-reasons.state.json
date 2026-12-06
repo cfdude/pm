@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "<current>",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "x",
+      "title": "Epic x",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "superpowers",
+      "links": [
+        {
+          "type": "may-invalidate",
+          "epic": "y",
+          "reason": "schema:with:colons",
+          "reconcileOnResume": false
+        },
+        {
+          "type": "supersedes",
+          "epic": "z"
+        }
+      ],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1000
+    },
+    {
+      "id": "y",
+      "title": "Epic y",
+      "priority": "P2",
+      "status": "paused",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1001
+    },
+    {
+      "id": "z",
+      "title": "Epic z",
+      "priority": "P2",
+      "status": "archived",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "completedAt": "2026-03-01T12:00:00.000Z",
+      "disposition": {
+        "outcome": "unknown",
+        "recordedAt": "2026-03-01T12:00:00.000Z",
+        "recordedBy": "migration"
+      },
+      "number": 1002
+    }
+  ],
+  "platform": "claude-code",
+  "nextEpicNumber": 1003
+}

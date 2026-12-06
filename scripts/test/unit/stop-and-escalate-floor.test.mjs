@@ -19,7 +19,7 @@ export const FLOOR_CLAIMS = [
   "the `review` role resolves to",
   "default `opus`",
   "the advisor tool",
-  "Already at that tier: ask the user",
+  "At or above that tier: ask the user",
   "No switch or autonomy grant covers continuing",
   "`record-decision`",
   "floor override: <what/why/who>",
@@ -54,6 +54,16 @@ unitTest("1.1 the rendered item carries every declared claim, on every platform"
       assert.ok(body.includes(norm(claim)), `the ${platform} item 9 is missing "${claim}"`);
     }
   }
+});
+
+unitTest("5.1 no platform's rendered item says \"Already at that tier\" (cfdude/pm#288: an actor ABOVE the review tier must not hand its evidence down)", () => {
+  for (const platform of KNOWN_PLATFORMS) {
+    const body = norm(floorText(platform));
+    assert.ok(!body.includes(norm("Already at that tier")), `the ${platform} item 9 still says "Already at that tier"`);
+    assert.ok(body.includes(norm("At or above that tier: ask the user")), `the ${platform} item 9 must say "At or above that tier: ask the user"`);
+  }
+  const item = GATE_PROCEDURE_ITEMS.find(i => i.title === FLOOR_TITLE);
+  assert.ok(!item.mustSay.some(c => norm(c).includes("already at that tier")), "mustSay must not declare the old wording");
 });
 
 unitTest("1.1 the item declares every claim in mustSay, so a mirror cannot drop it", () => {

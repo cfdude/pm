@@ -20,9 +20,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { engineRoot, gitOps } from "./invocation.mjs";
 import { isDetachedTree } from "./git.mjs";
+import { recordFile } from "./pm-paths.mjs";
 
 /** The spend directory of a main working tree. */
-export const spendDir = (mainRoot) => path.join(mainRoot, ".conductor", "spend");
+export const spendDir = (mainRoot) => recordFile(mainRoot, "spend");
 
 /** The worktree paths in `git worktree list --porcelain -z` output, in listing order (main first). */
 export function worktreePaths(listing) {

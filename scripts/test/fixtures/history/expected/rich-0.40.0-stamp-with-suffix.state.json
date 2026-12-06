@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "<current>",
+  "platform": "claude-code",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "rc1",
+      "title": "Epic rc1",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z",
+      "number": 1000
+    }
+  ],
+  "nextEpicNumber": 1001
+}

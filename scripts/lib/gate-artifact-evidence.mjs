@@ -14,7 +14,7 @@
 //
 // THE DIGEST IS THE ENGINE'S. An agent-supplied hash certifies nothing, so no flag accepts one.
 //
-// CHANGE-RELATIVE, SO THE ARCHIVE MOVE IS NOT STALENESS. `/opsx:archive` relocates
+// CHANGE-RELATIVE, SO THE ARCHIVE MOVE IS NOT STALENESS. The `openspec-archive-change` skill relocates
 // `openspec/changes/<id>/` under `archive/<date>-<id>/`, and a path-keyed record would read every
 // archived change stale forever (the trap gateStaleness() and crossSpecStaleness() both document). A
 // recorded `openspec/changes/<id>/<rest>` is therefore located live first and, when it is gone,
@@ -34,7 +34,7 @@ const LIVE_CHANGE_FILE = /^openspec\/changes\/(?!archive(?:\/|$))([^/]+)(?:\/(.*
 
 const normalize = (p) => String(p).trim().replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/+$/, "");
 
-/** A change's `tasks.md` is a PROGRESS LEDGER, not reviewed content: /opsx:apply ticks it constantly, so
+/** A change's `tasks.md` is a PROGRESS LEDGER, not reviewed content: the `openspec-apply-change` skill ticks it constantly, so
  *  digesting it staled every openspec epic's Gate 1 at the first ticked checkbox. It stays in the recorded
  *  artifact list (the reviewer did read it) but is exempt from the digest — never recorded, never compared,
  *  never unreadable. proposal/design/specs keep their digests. */

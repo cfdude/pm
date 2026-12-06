@@ -1,0 +1,38 @@
+RED for task 4.2: scripts/test/sweeps/openspec-spawn-env.test.mjs with the --version spawn's env reverted to raw currentEnv() (4.1's GREEN fixed both sites in the same commit, so the RED is the sweep against that one reverted site).
+
+✖ 4.2 every execFileSync("openspec" in the engine passes env: openspecSpawnEnv( (10.627708ms)
+✔ 4.2 the engine spawns openspec at exactly two sites, both in tool-currency.mjs, and never update, init or version --check (8.546583ms)
+✔ 4.2 the sweep DISCRIMINATES: a raw currentEnv(), no env, and an aliased spawner are found; a compliant call passes (0.333958ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.796667
+
+✖ failing tests:
+
+test at scripts/test/sweeps/openspec-spawn-env.test.mjs:43:1
+✖ 4.2 every execFileSync("openspec" in the engine passes env: openspecSpawnEnv( (10.627708ms)
+  AssertionError [ERR_ASSERTION]: an openspec spawn without env: openspecSpawnEnv( leaks telemetry: scripts/lib/tool-currency.mjs:148
+  + actual - expected
+  
+  + [
+  +   'scripts/lib/tool-currency.mjs:148'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/sweeps/openspec-spawn-env.test.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'scripts/lib/tool-currency.mjs:148' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

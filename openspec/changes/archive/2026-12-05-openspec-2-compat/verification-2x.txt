@@ -1,0 +1,95 @@
+Task 0.2 verification record: OpenSpec 2.1.0 on a REAL change
+Run 2026-12-05. Installed with `npm install --prefix <scratch>/prefix @fission-ai/openspec@2.1.0` (never the global CLI;
+the global CLI here is 1.17.0). Probed in a scratch repo (`git init`, `openspec init --tools claude --scope project`),
+HOME faked to a scratch dir, never in this repo. The npm `latest` dist-tag is 2.3.0, so "2.1.0" is a pin, not "current".
+Telemetry env for the probe: OPENSPEC_TELEMETRY=0 DO_NOT_TRACK=1 OPENSPEC_NO_UPDATE_CHECK=1 (except the network test).
+
+Legend: CONFIRMED = observed. UNVERIFIED = not observed; carry the mark into 3.1 / 6.2. DIVERGES = differs from the design.
+
+1. Node floor (feeds 6.2)
+   CONFIRMED: package.json of @fission-ai/openspec@2.1.0 has `"engines": {"node": ">=22.20.0"}`
+   (also `npm view @fission-ai/openspec@2.1.0 engines`). The brief's 22.20.0 holds. pm's own floor is NODE_FLOOR_MAJOR (22).
+
+2. The six default skills (feeds 3.1 `skill`)
+   CONFIRMED. `init --tools claude --scope project` writes six skill dirs under `.agents/skills/` with symlinks from
+   `.claude/skills/<name>` (relative link `../../.agents/skills/<name>`):
+     openspec-apply-change, openspec-archive-change, openspec-explore, openspec-propose,
+     openspec-sync-specs, openspec-update-change
+   Operation map: propose -> openspec-propose, apply -> openspec-apply-change, archive -> openspec-archive-change,
+   sync -> openspec-sync-specs, update -> openspec-update-change, explore -> openspec-explore. Matches design D2.
+   Not installed by default (init prints "6 more workflows ... new, continue, ff, bulk-archive, verify, onboard"; they need
+   `openspec config profile`): confirmed absent, matches D2. No `.claude/commands/opsx/` directory is created.
+   Also created: `.agents/skills/.openspec-target` (content `claude own-files`), `openspec/config.yaml`,
+   `openspec/specs/.gitkeep`, `openspec/changes/archive/.gitkeep`.
+
+3. The `invoke` form per operation (feeds 3.1 `invoke`)
+   propose:  CONFIRMED. The init banner prints `Start your first change: /openspec-propose "your idea"`.
+   apply / archive / sync / update / explore: UNVERIFIED. The CLI prints no invoke form for them. The skill `name:` frontmatter
+   equals the directory name, and Claude Code addresses a skill as `/<skill-name>`, so `/openspec-apply-change` etc. is the
+   expected form, but 0.2 observed it for propose only. Mark the other five `invoke` entries UNVERIFIED in 3.1 (design D2).
+   Skill descriptions still say 'Also use when the user says "opsx apply"' (phrases, not slash commands).
+
+4. `status --json` shape (exit 0), `status --change demo-change --json`
+   CONFIRMED keys: changeName, schemaName, planningHome{kind,root,changesDir,defaultSchema}, changeRoot (absolute path),
+   artifactPaths{proposal,specs,design,tasks: {outputPath,resolvedOutputPath,existingOutputPaths[]}}, isPlanningComplete,
+   isComplete, applyRequires, nextSteps, actionContext{mode,sourceOfTruth,planningArtifacts,linkedContext,allowedEditRoots,
+   requiresAffectedAreaSelection,constraints}, artifacts[]. Matches D5 (changeRoot, planningHome, artifactPaths).
+   Unknown change: exit 1, stdout JSON `{"status":[{"severity":"error","code":"change_error","message":"Change 'x' not found..."}]}`.
+
+5. `list --json` (exit 0)
+   CONFIRMED: `{"changes":[{"name","completedTasks","totalTasks","lastModified","status"}],"root":{"path","source":"nearest"}}`.
+   `list --specs --json` -> `{"specs":[],"root":{...}}`.
+   With NO openspec dir: exit 1, stdout `{"changes":[],"root":null,"status":[{"severity":"error","code":"no_openspec_root",...}]}`.
+   The `root` key is new in 2.x (1.x had no `root`).
+
+6. `validate` (exit codes and shapes)
+   CONFIRMED. `validate <change> --strict --json`: exit 0, `{items:[{id,type:"change",valid,issues[],durationMs}],
+   summary:{totals,byType},version:"1.0",root}`. Without --json: stdout `Change 'x' is valid`, exit 0.
+   Invalid change (ADDED requirement with no scenario): exit 1, issue `{"level":"ERROR","path":"q/spec.md","message":"ADDED \"No scenario\"
+   must include at least one scenario"}`; non-JSON prints `Change 'bad' has issues` to stdout and the issue to stderr.
+   Unknown item: exit 1, stderr `Unknown item 'nonexistent'. Did you mean: demo-change?`.
+   NOTE (not in the design): a MODIFIED/REMOVED/RENAMED delta whose main spec does not exist validates `valid:true`, exit 0, with an
+   INFO issue "Archive would refuse this delta: ... target spec does not exist". `validate --strict` therefore does NOT predict archive refusal.
+
+7. pm's parsers against the real change
+   spec-sync.mjs `parseDelta` (run on the real delta files): ADDED read for both capabilities (widget, gadget); a MODIFIED +
+   REMOVED + RENAMED delta read as {modified:["A thing"],removed:["Old thing"],renamed:[{from:"Alpha",to:"Beta"}],unpaired:[]}.
+   CONFIRMED unchanged.
+   epic-progress.mjs `countCheckboxes` on a change whose tasks.md holds `[x]`, `[X]`, `[ ]`, a three-line wrapped task and a marked
+   lifecycle task: pm {done:2,total:4,excluded:1}; `openspec list --json` {completedTasks:2,totalTasks:5}. The wrapped task counts ONCE in both
+   (the 2.0.0 continuation fix does not change the count). The difference of 1 is the lifecycle marker, which pm excludes by design.
+   DIVERGES (new finding, not in the design): OpenSpec 2.1.0 `TASK_LINE_PATTERN` (dist/utils/task-progress.js) accepts any list
+   marker `- * + 1. 1)`, and any single-token box `[ ] [x] [X] [~] []`. pm's counter accepts only `- *` and `[ xX]`. On a tasks.md with
+   eight such forms OpenSpec counted 8 (1 done); pm counted 4 (1 done). pm UNDER-counts every `+ [ ]`, `1. [ ]`, `[~]` and `[]` task, so
+   an epic over such a file can show complete while `openspec archive` still warns. pm's own tasks.md uses `- [ ]` only, so nothing
+   here breaks today. It is a parser-parity gap: the design's "parsers unchanged" (D5) holds for canonical forms only.
+
+8. Telemetry and update-check env vars (feeds D6)
+   Measured with a Node `--require` hook that logs fetch / https.request / dns.lookup / net connect during `openspec validate --strict`:
+     no vars set                       : fetch https://edge.openspec.dev/batch/ (+ dns, connect)  -> network call
+     OPENSPEC_TELEMETRY=0              : zero network events
+     DO_NOT_TRACK=1                    : zero network events
+     OPENSPEC_NO_UPDATE_CHECK=1 alone  : STILL calls https://edge.openspec.dev/batch/ (telemetry)
+     all three                         : zero network events
+   CONFIRMED that the three together stop `validate`'s network call. DIVERGES in detail: OPENSPEC_NO_UPDATE_CHECK does not stop
+   the telemetry call; either of the other two does. `validate` made no update-check call even with no vars set, so the update-check
+   variable's effect on `validate` could not be observed (it governs a different command). Setting all three is still correct.
+
+9. `openspec update` replaces skill folders wholesale
+   CONFIRMED. Appended a marker line to `.agents/skills/openspec-archive-change/SKILL.md` and added `extra.txt` in that folder, ran
+   `openspec update` (exit 0, "Updated: Claude Code (v2.1.0)"): the marker line and the extra file were both gone. Matches D4.
+   `update --help`: flags --force, --dry-run, --json.
+
+10. Archive skill step numbering (feeds 3.4's anchor wording)
+   The 2.1.0 archive skill numbers its steps 1 select, 2 artifact status, 3 task status, 4 "Assess delta spec sync state" (includes the
+   post-sync comparison: "re-run the comparison from the top of this step ... against every capability"), 5 "Perform the archive".
+   CONFIRMED that the comparison lives in step 4, as D4 states. The skill text calls it "the post-sync content comparison"; the
+   design's pinned literal "the archive skill's post-sync comparison" is pm's own phrase, not a quote of the skill.
+
+Verdicts for the build list
+   KEEP: six skill names; propose invoke; Node floor 22.20.0; the three env vars; update-replaces-wholesale; status/list/validate shapes;
+         delta-heading parser; wrapped-task counting.
+   MARK UNVERIFIED: invoke for apply, archive, sync, update, explore (3.1).
+   NEW TASK NEEDED before group 3 (orchestrator to add): checkbox-counter parity with OpenSpec 2.1.0's task-line forms (finding in 7), or an
+   explicit README statement that pm counts only `-` and `*` bullets with `[ ]`/`[x]` boxes.
+   DESIGN NOTE: validate --strict does not predict archive refusal (finding in 6); the design does not rely on it, so no task.

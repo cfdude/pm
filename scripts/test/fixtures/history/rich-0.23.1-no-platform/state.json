@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "active": null,
+  "pmVersion": "0.23.1",
+  "detourStack": [],
+  "epics": [
+    {
+      "id": "p1",
+      "title": "Epic p1",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "claude-code",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "p2",
+      "title": "Epic p2",
+      "priority": "P2",
+      "status": "queued",
+      "role": "epic",
+      "lane": "openspec",
+      "links": [],
+      "createdAt": "2026-01-01T12:00:00.000Z"
+    }
+  ]
+}

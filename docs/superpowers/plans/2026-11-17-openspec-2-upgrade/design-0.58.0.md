@@ -207,7 +207,7 @@ interpolate. It stays `.conductor/` in 0.58.0 (still true) and is rewritten in 0
 
 - Flip `LAYOUT` to `{ current: ".pm", legacy: [".conductor"] }`. Writes always go to `.pm/`; reads try
   `readCandidates`. One read-both rule: `.pm/` wins if present; if only `.conductor/` exists the engine
-  migrates by `git mv` (auto-commit, `.pm/` pathspec only) rather than reading both forever. Recommend
+  migrates by `git mv` (auto-commit covering BOTH pathspecs, `.conductor/` and `.pm/`: a commit of `.pm/` alone leaves the old paths' deletions unstaged, cfdude/pm#288) rather than reading both forever. Recommend
   read-both for ONE release, then drop `legacy`.
 - The history harness (section 4) is the proof: every historical fixture lives under `.conductor/`, so a
   rename that loses a file fails 71 fixtures at once. This is why the harness precedes the resolver.

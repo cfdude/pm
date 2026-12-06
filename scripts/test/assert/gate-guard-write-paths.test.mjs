@@ -46,7 +46,6 @@ test("1.3 REGRESSION GUARD: the closed shape list has exactly one definition sit
     '["cp", "mv", "install", "rsync", "dd", "truncate", "patch"]',
     '["rm", "unlink", "shred"]',
     '["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"]',
-    "\\.conductor(\\*|\\/(state\\.json\\*?|\\*))?",
   ];
   for (const row of rows) {
     const holders = sweptSources().filter(rel => engineCode(rel).includes(row));   // CODE: a comment holding the row is not a holder
@@ -56,6 +55,17 @@ test("1.3 REGRESSION GUARD: the closed shape list has exactly one definition sit
       "of a row in prose goes stale the same way a copy in code does. Say it in other words, or " +
       `import the label. Found in: ${holders.join(", ") || "(nowhere — the guard cannot see its own list)"}`);
   }
+});
+
+test("1.3 REGRESSION GUARD: the record pattern's shape row is defined once, in pm-paths.mjs, and the guard takes it from there", () => {
+  // openspec-2-compat 2.5 moved the record pattern from this guard to pm-paths.mjs's recordPathRegex(): the directory's NAME is
+  // spelled in one module now, so the row that names the shapes after it (a trailing `*`, `state.json`, a `*` glob) is defined there
+  // and nowhere else, and the guard holds only the call. Same one-definition-site property, new site.
+  // As written in pm-paths.mjs: inside a template literal, so each backslash of the pattern is doubled in the source text.
+  const row = "(\\\\*|\\\\/(state\\\\.json\\\\*?|\\\\*))?";
+  const holders = sweptSources().filter(rel => engineCode(rel).includes(row));
+  assert.deepEqual(holders, ["scripts/lib/pm-paths.mjs"], `the record pattern's shape row must be defined once, in pm-paths.mjs. Found in: ${holders.join(", ") || "(nowhere)"}`);
+  assert.ok(engineCode("scripts/lib/gate-guard.mjs").includes("recordPathRegex()"), "gate-guard.mjs takes its record pattern from pm-paths.mjs");
 });
 
 test("1.3 REGRESSION GUARD: the scan reaches real sources — an empty walk would pass vacuously", () => {
