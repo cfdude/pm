@@ -53,6 +53,12 @@ Story counts are derived live from each change's `tasks.md` — the one in the c
 the change is in flight, and its archived copy once the `openspec-archive-change` skill
 has moved it — if they look stale, the tasks.md checkboxes are the source of truth, not the index.
 
+**What counts as a task.** The counter (`epic-progress`) reads a `tasks.md` the way OpenSpec 2.1.0 does, so pm and
+`openspec archive` agree on the total: a list item under `-`, `*`, `+`, `1.` or `1)`, holding one box
+(`[ ]`, `[x]`, `[X]`, `[~]`, `[]`), counts as a task, and **only `x` or `X` is done**; any other marker,
+including `[~]`, reads as open. A wrapped task counts once, and the `<!-- pm:lifecycle -->` exclusion is
+unchanged.
+
 **Progress is the UNION of two parts, and an archived change is still read.** An epic's count sums
 its inline **stories** (a story recorded `--wont-do` leaves both sides of the ratio) and its
 **checkbox source** — its plan file, or for an openspec-lane epic the change's `tasks.md`. Neither

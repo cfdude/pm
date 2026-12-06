@@ -137,7 +137,11 @@ doesn't do itself:
 
 - **[OpenSpec](https://openspec.dev)** — the `openspec` lane's spec-driven proposal workflow
   (`proposal.md` / `design.md` / `tasks.md`). PM tracks the epic; OpenSpec owns *what* gets built
-  and its durable spec record.
+  and its durable spec record. **pm 0.58 and later support OpenSpec 2.x only.** OpenSpec 1.x is not
+  supported: pm's emitted instructions name the 2.x skills (`/openspec-propose`,
+  `openspec-archive-change`, ...), which a 1.x install does not have. OpenSpec 2.1.0's npm install
+  needs Node 22.20.0 or newer. pm does not run `openspec update`, does not edit OpenSpec's files,
+  and does not support OpenSpec stores or a relocated `changes/` root.
 - **[Superpowers](https://github.com/obra/superpowers)** — the `superpowers` lane's execution
   discipline (brainstorming, TDD, subagent-driven development, code review). PM tracks *when*
   and *in what order*; Superpowers drives *how well* each epic gets built.
@@ -150,7 +154,7 @@ doesn't do itself:
 Install OpenSpec:
 
 ```bash
-npm install -g @fission-ai/openspec   # or: brew install openspec
+npm install -g @fission-ai/openspec   # Node 22.20.0+; or: brew install openspec
 cd your-project
 openspec init
 ```
@@ -798,6 +802,12 @@ disposition is never silently replaced.
 This adds **no new archive refusal.** The archive gate already refuses `--outcome delivered`
 while any work is outstanding, and it counts inline stories along with any task source — so
 an epic with an unticked story has been blocked since that gate shipped.
+
+**What counts as a task.** The counter reads a `tasks.md` the way OpenSpec 2.1.0 does, so pm and
+`openspec archive` agree on the total: a list item under `-`, `*`, `+`, `1.` or `1)`, holding one box
+(`[ ]`, `[x]`, `[X]`, `[~]`, `[]`), counts as a task, and **only `x` or `X` is done**; any other marker,
+including `[~]`, reads as open. A wrapped task counts once, and the `<!-- pm:lifecycle -->` exclusion is
+unchanged.
 
 **Stories and a task source count together, and an archived change is still read.** An epic's
 progress is the UNION of its inline stories and its checkbox source — its plan file, or for an
@@ -1919,40 +1929,37 @@ tracking).
 | PreToolUse (lesson advisor) | Calls `lesson-advice` on `Bash`/`Edit`/`Write`/`NotebookEdit`. Matches the pending tool call against every `docs/lessons/*.md` entry that declares a `detect:` matcher in its frontmatter, and injects that lesson's `rule` **before** the mistake. **Advisory only — it never blocks and always exits 0**, which is why it is a separate entry from the gate guard. Silent in a project with no `docs/lessons/`, and dormant until `/pm:init`. Precision is the constraint, not coverage: a lesson that cannot be matched with near-certainty carries no `detect:` and stays retrieval-only, and only the command's **first line** is matched, so a heredoc body or an `echo` that merely names a command is data rather than a trigger. Adding a matcher is a frontmatter edit, never a code change. A matcher that cannot work (not a JSON object, an unknown key, a regex that does not compile or repeats a group whose whole body is one repeated atom, like `(a+)+`) is rejected rather than guessed at. Each regex gets its own 50 ms budget and the whole regex phase at most 1 s, so a pathological matcher costs its own advice, never the tool call's time or another lesson's advice. The hook itself stays silent about a rejected matcher; the SessionStart briefing reports it instead: `⚠ N lesson matcher(s) rejected — the lesson-advice hook never fires it/them; fix the detect: in docs/lessons/:` then `- <file>: <reason>` for up to five and `(+N more in docs/lessons/)` past that, printed only when N is above zero (`PROJECT.md` and the PreCompact snapshot do not carry it). |
 
 **Tool currency.** `pm` and `superpowers` are plugins that update themselves, but **OpenSpec is a
-CLI you upgrade by hand** — and `openspec update`, which regenerates the per-project instruction
-files, slash commands and skills the whole OpenSpec lane runs on, is a *separate* manual
-per-project step. So a machine can sit on OpenSpec 1.10 while a project still runs 1.6's generated
-artifacts, indefinitely, with nothing saying so. (Measured in this repo: four minor versions
-stale, while actively running an OpenSpec change.)
+CLI you upgrade by hand**, and `openspec update`, which regenerates the per-project skills the whole
+OpenSpec lane runs on, is a *separate* manual per-project step.
 
-The session brief and `/pm:upgrade` now both report that drift, from one shared emitter so the two
-can never disagree. Three things about how it behaves:
+pm 0.58 and later support **OpenSpec 2.x only**. There is no 1.x compatibility: pm no longer compares
+the installed CLI against the version stamped in a project's generated skills, and the drift line, its
+`--dry-run` nudge, and the hold-while-a-change-is-open wording are gone. What is left is one line:
 
-- **pm's engine never runs `openspec update`.** It emits the instruction and whoever reads it —
-  agent or human — runs the command; pm instructs, it does not integrate. That is a property of
-  the engine, not a permission boundary, so an agent reading the nudge may run the update itself.
-  A source scan in the test suite fails the build if any engine file ever passes the `openspec`
-  binary an argv other than `--version`.
-- **It holds rather than suppressing itself mid-change.** `openspec update` rewrites the
-  instruction files an in-flight change is being authored against, so with an active change the
-  drift is still reported but the imperative becomes *review before running it*: update on a branch and
-  read the diff, or archive the change first.
-  Suppressing outright would silence it permanently in any repo that usually has a change open —
-  which is precisely how the drift above accumulated unseen.
-- **It tells you whether a diff will exist.** Where the generated files are git-tracked,
-  `git diff` after the run *is* your review; where they are not, it says to run
-  `openspec update --dry-run` first, because the rewrite destroys local edits to
-  `.claude/skills/openspec-…` with no diff and no trace. Run `openspec update` first and `/pm:upgrade`
-  second.
+- **A support line, only when the installed major is below 2.** The session brief and `/pm:upgrade`
+  print it, from one shared emitter so the two cannot disagree: it names the installed version and
+  says pm needs OpenSpec 2.x. A major of 2 or higher, no `openspec` on `PATH`, an unreadable version,
+  or a repo without an `openspec/` directory prints nothing: *cannot tell* is never reported as
+  stale or as current, and a repo without `openspec/` spawns no process at all.
+- **pm's engine never runs `openspec update`.** It emits the instruction and whoever reads it, agent
+  or human, runs the command; pm instructs, it does not integrate. That is a property of the engine,
+  not a permission boundary, so an agent reading a nudge may run the update itself. A source scan in
+  the test suite fails the build if any engine file passes the `openspec` binary an argv beyond the
+  read-only pair it pins.
 - **pm's own clause lives in the managed block, never in a generated file.** In a repo with `openspec/`,
-  the managed rules block carries an `## OpenSpec addenda` section (about 260 bytes, plus a bullet per
-  generated skill that exists for the `openspec-onboard`, `openspec-verify-change` and `openspec-bulk-archive-change` guardrails;
-  0 bytes without `openspec/`). The brief and `/pm:upgrade` report `OpenSpec addenda RESIDUAL` when pm text
-  is found inside a generated file and `OpenSpec addenda MISSING` when the block lacks the section; both
-  are read-only, and the engine never writes a generated file.
-
-Either version being undeterminable is reported as *cannot tell*, never as stale, and nothing is
-spawned at all unless the repo has an `openspec/` directory and a readable generated stamp.
+  the managed rules block carries an `## OpenSpec addenda` section (a few hundred bytes: the archive
+  clause plus a guardrail bullet for each of the `openspec-onboard`, `openspec-verify-change` and
+  `openspec-bulk-archive-change` skills, each worded "if the skill is installed"; 0 bytes without
+  `openspec/`). `openspec update` replaces the built-in `openspec-*` skill folders wholesale, so pm
+  never edits them. The brief and `/pm:upgrade` report `OpenSpec addenda MISSING` when the block lacks
+  the section; that check reads only the managed block, and the engine never writes a generated file.
+  The RESIDUAL detector that scanned generated files for pm text is gone with the drift check.
+- **Spawned `openspec` commands run with telemetry and update checks off.** The engine's two spawns
+  (`--version` and `validate <id> --strict`) set `OPENSPEC_TELEMETRY=0`, `DO_NOT_TRACK=1` and
+  `OPENSPEC_NO_UPDATE_CHECK=1` over whatever environment they inherit. Commands an agent runs itself
+  are outside the engine and are **not** covered: run without those variables, OpenSpec 2.x posts
+  telemetry to its endpoint. pm's guidance deliberately carries no environment prefix for them, so set
+  the variables in your shell if you want them off there too.
 
 **Agents** (`agents/`) — dispatched by name, run in a clean context:
 
