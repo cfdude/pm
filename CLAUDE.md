@@ -277,9 +277,9 @@ measured across one audited repository, a rule carried by a mandatory task secti
    them where you cannot — the engine says so when an attribution turns the verdict stale, and
    `--withdraw-commit` undoes it.
 5. **Review a release's specs against each other.** Gate 1 and Gate 2 each take ONE CHANGE
-   as their unit, so nothing above them asks whether a release's specs AGREE. Before
-   `/opsx:apply` on any release holding two or more spec files — counted FLAT across its
-   member changes, so one change carrying six specs qualifies — and again after any round
+   as their unit, so nothing above them asks whether a release's specs AGREE. Before the
+   `openspec-apply-change` skill runs on any release holding two or more spec files — counted FLAT
+   across its member changes, so one change carrying six specs qualifies — and again after any round
    of concurrent amendment, dispatch FRESH-CONTEXT reviewers at the release's whole spec
    set (one under `standard`, two with different lenses under `thorough`) and ask the six
    questions: contradiction, double ownership, unmeetable requirements, gaps against the
@@ -620,11 +620,11 @@ The `project-boards` skill and `/pm:boards` draw the backlog and release boards 
 
 ## OpenSpec addenda
 
-`openspec update` rewrites `.claude/skills/openspec-*` and `.claude/commands/opsx/*`; keep any pm clause here, never there.
-- Archive: in the generated archive skill's step 6, a spec the sync deliberately kept and reported is also a match.
-- Never run `/opsx:onboard`: it archives with no gate or disposition.
-- `/opsx:verify` flags `<!-- pm:lifecycle -->` tasks as CRITICAL: a false positive (#261). Never tick or unmark one.
-- `/opsx:bulk-archive` records no dispositions: afterwards run `update-epic <id> --status archived --outcome <outcome> --reason "<why>"` per member, with a deferral assertion (`--no-deferrals` only if there are none).
+`openspec update` replaces the built-in `openspec-*` skill folders wholesale and pm never edits them; keep any pm clause here, never there.
+- Archive: in the archive skill's post-sync comparison, a spec the sync deliberately kept and reported is also a match.
+- If the `openspec-onboard` skill is installed, never run it: it archives with no gate or disposition.
+- If the `openspec-verify-change` skill is installed, it flags `<!-- pm:lifecycle -->` tasks as CRITICAL: a false positive (#261). Never tick or unmark one.
+- If the `openspec-bulk-archive-change` skill is installed, it records no dispositions: afterwards run `update-epic <id> --status archived --outcome <outcome> --reason "<why>"` per member, with a deferral assertion (`--no-deferrals` only if there are none).
 
 ## Re-read the source before an epic becomes the work
 
@@ -648,11 +648,12 @@ building against a partial plan. This is an obligation and not a command: pm nam
 invocation for it, because how to check belongs to the OpenSpec you have installed.
 <!-- END pm-conductor rules -->
 
-### ⛔ OpenSpec 1.15 workflows that fight pm's gates
+### OpenSpec addenda live in the managed block
 
-These guardrails now ship in the managed block's "OpenSpec addenda" section above (gh#262), gated
-on the generated skills being present. A conflict between OpenSpec's generated files and pm's
-rules is fixed there, never by editing a generated file: `openspec update` rewrites them.
+The guardrails for OpenSpec's built-in skills ship in the managed block's "OpenSpec addenda" section
+above (gh#262), in conditional wording that holds whether or not a given skill is installed. A conflict
+between an OpenSpec skill and pm's rules is fixed there, never by editing OpenSpec's files: pm supports
+OpenSpec 2.x only and `openspec update` replaces its skill folders wholesale.
 
 ### 🔗 Cross-spec review — now a shipped gate, not a repo practice
 
@@ -661,7 +662,7 @@ skill and in the emitted rules block as a NUMBERED REQUIRED TASK ITEM — the fo
 measured at 14/14 adoption against 3/15 for a prose bullet. The old `.claude/skills/` copy is now
 a stub redirecting there, so repo practice and product cannot drift apart.
 
-**Invoke the `cross-spec-review` skill** before `/opsx:apply` on any release holding two or more
+**Invoke the `cross-spec-review` skill** before the `openspec-apply-change` skill runs on any release holding two or more
 spec files, and after any round of concurrent amendment. Record the outcome:
 `record-cross-spec-review <releaseId> --verdict pass|fail --reviewer "<who>"`. The engine
 enumerates the spec set from disk and hashes each file it read, so the verdict goes stale on its
