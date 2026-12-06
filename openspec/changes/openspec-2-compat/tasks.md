@@ -154,37 +154,37 @@
 
 ## R. Required task items (CLAUDE.md "The gate procedure", items 1 to 9)
 
-- [ ] R.1 **Call-site completeness sweep** (item 1), derived mechanically with `rg`, never from this list, then compared with design.md "Call sites". Per capability:
+- [x] R.1 **Call-site completeness sweep** (item 1), derived mechanically with `rg`, never from this list, then compared with design.md "Call sites". Per capability:
       `rg -n "/opsx:" scripts commands skills agents README.md`; `rg -n "\.conductor" scripts/lib scripts/conductor.mjs` and `rg -n 'path\.join\([^)]*"\.conductor"' scripts`;
       `rg -n "pmVersion" scripts/lib`; `rg -n 'execFileSync\("openspec"' scripts/lib`; `rg -n "isDirectory\(\)" scripts/lib/tool-currency.mjs scripts/lib/openspec-addenda.mjs`
       (the symlink defect; the `openspec-addenda.mjs:112` `hasOpenspecDir` hit is a different call and stays); `rg -n "Already at that tier" .` (expect the `CLAUDE.md:348` managed-block hit);
       `rg -n "validateSpawnEnv" .`; `rg -n "\.pmVersion" scripts/lib` against 1.7's named allowlist. State where each rule holds and justify each omission (shipped markdown keeps
       `.conductor/` until 0.59.0; `openspec/specs/` keeps historical `/opsx:archive`). Name each inverse and justify the unshipped ones (design "Inverses"). A DATA reference
       is a call site too: for every field this change adds that holds another record's id (none expected), enumerate write, read and remove.
-- [ ] R.2 **Verify against the commit** (item 2): `git show --stat <sha>` per task; every file the task claims is in THAT commit. Group 2 routes about 9 sites in
+- [x] R.2 **Verify against the commit** (item 2): `git show --stat <sha>` per task; every file the task claims is in THAT commit. Group 2 routes about 9 sites in
       separate commits, which is where an aborted `git add` would hide a missing file.
-- [ ] R.3 **Lifecycle marker** (item 3): the marker is the HTML-comment form `pm:lifecycle` and must start the task text, so match it ANCHORED to a task line:
+- [x] R.3 **Lifecycle marker** (item 3): the marker is the HTML-comment form `pm:lifecycle` and must start the task text, so match it ANCHORED to a task line:
       `rg -n "^- \[.\] [A-Z][.0-9]* <!-- pm:lifecycle" openspec/changes/openspec-2-compat/tasks.md` lists R.6 and C.1 only. (An unanchored `rg "pm:lifecycle"` also matches this R.3 line,
       which is why R.3 never writes the marker's closing characters: the engine reads the literal marker anywhere on a line.)
-- [ ] R.4 **Attribute every commit** (item 4): `update-epic openspec-2-compat --attribute-commit <sha>` in landing order (the orchestrator records it); never the archive
+- [x] R.4 **Attribute every commit** (item 4): `update-epic openspec-2-compat --attribute-commit <sha>` in landing order (the orchestrator records it); never the archive
       move, and not a lifecycle commit made after Gate 2 is recorded.
-- [ ] R.5 **Cross-spec review** (item 5): this release holds FIVE delta spec files (three new, two modified), so the threshold is met. Before `/opsx:apply`-equivalent
+- [x] R.5 **Cross-spec review** (item 5): this release holds FIVE delta spec files (three new, two modified), so the threshold is met. Before `/opsx:apply`-equivalent
       work on group 1 and after any concurrent amendment, run the `cross-spec-review` skill with fresh-context reviewers (one under `standard`, two under
       `thorough`); split findings into BLOCKS and POLISH; then `record-cross-spec-review <releaseId> --verdict pass|fail --reviewer "<identity>"` with release id `0.58.0` (registered in `state.json` `releases[]`).
 - [ ] R.6 <!-- pm:lifecycle --> **Disposition** (item 6): satisfied by C.1. Deferrals to name: the prose and test-literal rewrite and the scripted-sequence fixture generator are 0.59.0
       and later work, held by their registered epics: `pm-folder-consolidation` (0.59.0, planned) and `pm-global-install` (0.60.0, planned), verified with `node scripts/conductor.mjs list`. The
       scripted-sequence fixture generator has NO registered epic today: register it (`add-epic ... --status later`) at closeout or declare it with `--declined-deferral "<what>:<why not>"`.
-- [ ] R.7 **Route what the work taught you** (item 7), naming each as a practice, tooling friction or process failure, with evidence. Known candidate (tooling friction):
+- [x] R.7 **Route what the work taught you** (item 7), naming each as a practice, tooling friction or process failure, with evidence. Known candidate (tooling friction):
       no verb lists historical versions from `plugin.json` history, so the version list was hand-built; file it with `/pm:feedback`. A practice candidate: the
       "generate fixtures once, commit, no old engines" harness, if it earns a place in `release-checklist` beyond 1.8.
-- [ ] R.8 **Prove every guard can fail** (item 8, `mutation-pass` skill). Mutate and see a test go red, saving the runs as `openspec/changes/openspec-2-compat/mutation-evidence.txt`:
+- [x] R.8 **Prove every guard can fail** (item 8, `mutation-pass` skill). Mutate and see a test go red, saving the runs as `openspec/changes/openspec-2-compat/mutation-evidence.txt`:
       reader throws on a bad file; reader reads `version` instead of `pmVersion`; reader gains an import; `applyMigrations` made non-idempotent; one golden byte changed;
       `openspecSpawnEnv` drops one variable; the `--version` spawn reverted to `currentEnv()`; the `/opsx:` sweep (reintroduce one literal); the `.conductor` sweep
       (reintroduce one spelling); a path function returning a different directory; the support line firing on major 2; the addenda caps; the floor claim reverted to
       "Already at that tier"; the byte cap; the default-tier 2 s budget (1.6: inflate the twin past 2 s); the `ARTIFACT_LOCAL` table made to change a path (2.8); the 5.3 mirror assertion (revert one mirror);
       the stamp reader on a `shapeProblem`-refusing file (1.1: make it call `loadState`); the post-sync comparison literal (3.4: reword it); the support-line guard order (3.3: probe before the
       `openspec/` check); the BRIEF_BYTE_CAP assertion (3.7). A surviving mutant is a finding to fix, not a test to delete.
-- [ ] R.9 **Stop and escalate at the second failure** (item 9): at closeout state each stop that fired (what failed twice, who it went to, the override record if any), or "none".
+- [x] R.9 **Stop and escalate at the second failure** (item 9): at closeout state each stop that fired (what failed twice, who it went to, the override record if any), or "none".
 
 ## G. Gate 2
 
