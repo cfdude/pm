@@ -1137,3 +1137,33 @@ result: KILLED (exit 1)
 ✖ failing tests:
 ✖ 3.5 the OpenSpec drift step is absent from the /pm:upgrade procedure (1.469958ms)
 ✖ 3.5 the commit step is step 4 and the status step is step 5, with the numbered list unbroken (0.213625ms)
+
+## 3.7 the support line grows past the cap (BRIEF_BYTE_CAP assertion)
+file: scripts/lib/tool-currency.mjs
+mutation: '"Upgrade the OpenSpec CLI to 2.x; pm' -> '"X".repeat(17000) + "Upgrade the OpenSpec CLI to 2.x; pm'
+command: node --test scripts/test/assert/openspec-brief-cap.test.mjs
+result: KILLED (exit 1)
+✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (54.348917ms)
+ℹ fail 1
+✖ failing tests:
+✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (54.348917ms)
+
+## 3.7 the support line is dropped from the brief wiring
+file: scripts/lib/briefing.mjs
+mutation: 'const openspecLines = [...(supportLine ? [supportLine] : []),' -> 'const openspecLines = ['
+command: node --test scripts/test/assert/openspec-brief-cap.test.mjs
+result: KILLED (exit 1)
+✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (52.537875ms)
+ℹ fail 1
+✖ failing tests:
+✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (52.537875ms)
+
+## 3.7 the fitter cap is raised so lists are never shortened (premise lost)
+file: scripts/lib/session-cost.mjs
+mutation: 'export const BRIEF_BYTE_CAP = 16384;' -> 'export const BRIEF_BYTE_CAP = 160000;'
+command: node --test scripts/test/assert/openspec-brief-cap.test.mjs
+result: KILLED (exit 1)
+✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (53.472625ms)
+ℹ fail 1
+✖ failing tests:
+✖ 3.7b the brief with the OpenSpec support line, over a record big enough to be shortened, is within BRIEF_BYTE_CAP and carries the line whole (53.472625ms)

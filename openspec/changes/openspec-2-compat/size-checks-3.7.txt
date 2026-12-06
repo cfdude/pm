@@ -1,0 +1,21 @@
+Task 3.7 size checks and golden re-baseline for group 3 (openspec-2-compat). Measured 2026-12-05.
+Before = engine at b05bd043 (group 2 done), extracted with `git archive` and run with PM_ENGINE_DELEGATION unset.
+After  = engine at 6ca95a45 (3.3-3.6 landed).
+
+(a) The WHOLE managed rules block (`node scripts/conductor.mjs rules`, stdout bytes), in THIS repo (all three optional OpenSpec skills installed):
+      before 41,524   after 41,682   delta +158
+    of which: rules:the-gate-procedure 13,285 -> 13,310 (+25, every repo: the cross-spec-review trigger names the skill, not `/opsx:apply`)
+              rules:openspec-addenda   667 -> 800 (+133, this repo; the overhead surface counts the section plus its blank separator)
+    A repo with openspec/ and NONE of the optional skills (the 2.1.0 default install): the section grows 260 -> 798 bytes (+538), so the block grows +563.
+    A repo with no openspec/ directory: +25 (the gate-procedure line only); no addenda section is emitted.
+    Caps (exported constants in openspec-addenda.mjs): section 900 (measured 798), bullet 300 (longest 257).
+
+(b) Session brief vs BRIEF_BYTE_CAP (scripts/lib/session-cost.mjs:25, 16384): scripts/test/assert/openspec-brief-cap.test.mjs builds the fullest
+    fixture (300 releases with long intents, so the fitter shortens lists), PM_OPENSPEC_VERSION=1.17.0 and an openspec/ directory: the support line
+    is present whole and the SENT brief is within the cap. Mutated (3.7 entries in mutation-evidence.txt) it fails.
+
+(c) Golden re-baseline: `node scripts/test/fixtures/history/generate.mjs --update-golden` wrote 87 goldens with a ZERO diff (no history fixture holds an
+    openspec/ directory, so none of the group-3 wording reaches them). `node scripts/test/fixtures/path-goldens.mjs --update-golden` wrote 36 files with a
+    zero diff after 3.2's re-baseline. The 3.2 re-baseline of the 33 rules/*.md goldens changed exactly three lines per file: the cross-spec-review
+    trigger sentence ("Before `/opsx:apply` on any release ..." -> "Before the `openspec-apply-change` skill runs on any release ..."), rewrapped; no path-bearing
+    line moved. The hand-regenerated scripts/test/fixtures/rules-0.5*.txt and rules-0.26.0-*.txt captures hold no `/opsx:` and no addenda text, so they did not change.
