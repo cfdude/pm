@@ -85,24 +85,24 @@
 
 ## 3. OpenSpec 2.x (spec: openspec-2-support, emitted-instructions)
 
-- [ ] 3.1 RED then GREEN (UNIT): `openspec-ops.mjs` frozen map for `propose`, `apply`, `archive`, `sync`, `update`, `explore`; unit test per entry
+- [x] 3.1 RED then GREEN (UNIT): `openspec-ops.mjs` frozen map for `propose`, `apply`, `archive`, `sync`, `update`, `explore`; unit test per entry
       (`skill` from 0.2's record; `invoke` from 0.2's record, or marked UNVERIFIED in the entry's comment where 0.2 could not confirm it; 0.2 confirmed only `/openspec-propose`, so the other five `invoke` entries are marked UNVERIFIED). Save `red-3.1.txt`.
-- [ ] 3.2 RED then GREEN (UNIT, plus a SWEEP over `scripts/`): every engine emitter interpolates the map (`rules.mjs:369`, `briefing.mjs:283`, `subcommands.mjs:604,715`, `openspec-addenda.mjs:44-46`);
+- [x] 3.2 RED then GREEN (UNIT, plus a SWEEP over `scripts/`): every engine emitter interpolates the map (`rules.mjs:369`, `briefing.mjs:283`, `subcommands.mjs:604,715`, `openspec-addenda.mjs:44-46`);
       comments that only describe archiving are reworded. Add the `scripts/` sweep (`scripts/test/sweeps/`): the SLASH-FORM PATTERN is `/opsx:[a-z-]+` (any `opsx` slash command, not only
       `archive`); it scans `scripts/` EXCLUDING `scripts/test/`, comments INCLUDED, and its ALLOWLIST is exactly `scripts/lib/openspec-ops.mjs` (the one home of the slash form). Engine hits today:
       the emitters above plus the comments listed in design "Call sites". Update the 35 test lines that name `/opsx:` in `scripts/test/` (a test fixture that feeds task text to the marker
       logic may keep the literal; each such line is listed by derivation at this task, with its reason). Save `red-3.2.txt`.
-- [ ] 3.3 RED then GREEN (UNIT): `openspecSupportLine()` branches (major 1, major 2, absent, unparseable) and its GUARD ORDER: no `openspec/` directory means NO `openspec --version` probe and NO support
+- [x] 3.3 RED then GREEN (UNIT): `openspecSupportLine()` branches (major 1, major 2, absent, unparseable) and its GUARD ORDER: no `openspec/` directory means NO `openspec --version` probe and NO support
       line (the existence check runs before the version question, the order `briefing.mjs:175-181` and `tool-currency.mjs:266-272` have today); wired where the drift line was.
       Delete `generatedByOf`, `projectOpenspecVersion`, `generatedArtifactsTracked`, `OPENSPEC_GENERATED_PATHS` and the HOLD/diff text, and the now-dead `activeChangeIds` import
       (`tool-currency.mjs:40`); reword the stale comments `git.mjs:330,339,350` and `openspec-validate.mjs:12`. A symlinked-skills fixture emits no drift line. Save `red-3.3.txt`.
-- [ ] 3.4 RED then GREEN (UNIT): addenda rewrite (unconditional bullets in conditional wording; re-anchored clause with the literal text `the archive skill's post-sync comparison` and no step number;
+- [x] 3.4 RED then GREEN (UNIT): addenda rewrite (unconditional bullets in conditional wording; re-anchored clause with the literal text `the archive skill's post-sync comparison` and no step number;
       the 2.x `update` sentence; byte caps recomputed AS NAMED, EXPORTED CONSTANTS in `openspec-addenda.mjs` (the section cap and the per-bullet cap), with the test importing them AND pinning their numeric
       values); delete RESIDUAL and `PM_OPENSPEC_ADDENDA`; keep MISSING, and drop the `openspec update --dry-run` line `openspec-addenda.mjs:106` appends to it. Save `red-3.4.txt`.
-- [ ] 3.5 RED then GREEN (assert rung): `commands/upgrade.md` loses step 4 (the drift step) and steps 5 and 6 renumber to 4 and 5 (the "BEFORE step 6" and "step 4" cross-references inside it are fixed);
+- [x] 3.5 RED then GREEN (assert rung): `commands/upgrade.md` loses step 4 (the drift step) and steps 5 and 6 renumber to 4 and 5 (the "BEFORE step 6" and "step 4" cross-references inside it are fixed);
       rewrite `scripts/test/assert/upgrade-order-doc.test.mjs`, which slices the document between "4. **Act on any OpenSpec drift line" and "5. **Commit what the upgrade just rewrote": it either
       pins that the drift step is ABSENT and the renumbered commit step is present, or is deleted if nothing else in it survives (decide at task start and say which). Save `red-3.5.txt`.
-- [ ] 3.6 **Test inventory for the deleted drift and RESIDUAL code.** Decide per file, at task start, deleted / rewritten / kept, and record it here. Expected dispositions (the task confirms each from the file):
+- [x] 3.6 **Test inventory for the deleted drift and RESIDUAL code.** Decide per file, at task start, deleted / rewritten / kept, and record it here. Expected dispositions (the task confirms each from the file):
       `scripts/test/functional/tool-currency.test.mjs` (19 tests, about 10 touching drift/RESIDUAL/HOLD) rewritten down to the support line and the two spawn sites, and its twin
       `scripts/test/assert/tool-currency.test.mjs` (same id: the drift script refuses a functional id with no twin, so the PAIR is edited in ONE commit, or both are deleted in one commit if the whole id
       goes); `scripts/test/assert/openspec-addenda.test.mjs` and `scripts/test/unit/openspec-addenda.test.mjs` rewritten (RESIDUAL cases deleted, MISSING and emission kept);
@@ -110,13 +110,13 @@
       `.claude/skills/openspec-bulk-archive-change/SKILL.md` fixture (~:3055) removed or repointed, since no engine path reads that file any more; the fixtures
       `scripts/test/fixtures/git-gateway-repo.mjs` (the `.claude/skills` and `.claude/commands/opsx` lsFiles op, :284) and `scripts/test/fixtures/git-gateway-capture.json` (the matching
       capture, :385) lose that op TOGETHER, and the capture is regenerated, never hand-edited. Also key a judged entry for `openspecSupportLine` in `scripts/test/sweeps/output-interpolations.judged.mjs` (:832 keys the deleted `openspecCurrencyLines()`). `openspecSupportLine` and the addenda use ONE directory predicate (`statSync().isDirectory()`), and each caller of the stamp reader keeps its own `absent` fallback (`changelog.mjs:25` null, `board.mjs:433` `pluginVersion()`, the migration gate `0.0.0`). Run the drift script after each deletion.
-- [ ] 3.7 **Size checks and golden re-baseline (group 3).** (a) Run `node scripts/conductor.mjs overhead --json` and record the WHOLE rules block bytes before and after group 3 (the unconditional
+- [x] 3.7 **Size checks and golden re-baseline (group 3).** (a) Run `node scripts/conductor.mjs overhead --json` and record the WHOLE rules block bytes before and after group 3 (the unconditional
       addenda section grows every `openspec/` repo's block); (b) assert the session brief stays within `BRIEF_BYTE_CAP` (`scripts/lib/session-cost.mjs:25`, 16384) in the fullest brief fixture with the
       support line present; (c) re-baseline the 2.1 goldens (`generate.mjs --update-golden` for the history goldens; the hand-regenerated `scripts/test/fixtures/rules-0.5*.txt` captures per their
       assertion messages) and REVIEW the diff: only wording the group-3 specs name may differ (skill names for `/opsx:`, the addenda section, the drift line removed); a changed path-bearing line is a defect.
-- [ ] 3.8 Refresh this repo's managed `CLAUDE.md` block with the `rules` verb, never by hand; the `CLAUDE.md:651` heading "OpenSpec 1.15
+- [x] 3.8 Refresh this repo's managed `CLAUDE.md` block with the `rules` verb, never by hand; the `CLAUDE.md:651` heading "OpenSpec 1.15
       workflows that fight pm's gates" is reworded or removed (user-edited area, outside the managed block).
-- [ ] 3.9 **Lesson and skill text that name RESIDUAL.** Amend `docs/lessons/a-clause-kept-in-a-tool-generated-file-has-no-home.md` (its `rule:` line 6 and `enforced_in:` line 7 cite the RESIDUAL report; its
+- [x] 3.9 **Lesson and skill text that name RESIDUAL.** Amend `docs/lessons/a-clause-kept-in-a-tool-generated-file-has-no-home.md` (its `rule:` line 6 and `enforced_in:` line 7 cite the RESIDUAL report; its
       `detect:` matcher on `openspec-archive-change/SKILL.md` is re-decided: keep it only if that file can still be edited in a 2.x repo), `docs/lessons/README.md:26` (the table row) and
       `skills/dogfooding/SKILL.md:41` (the sentence that says `openspec update` overwrites them). Re-run the lessons index check the repo uses.
 
