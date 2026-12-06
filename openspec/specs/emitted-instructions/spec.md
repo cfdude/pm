@@ -214,7 +214,7 @@ No shipped instruction SHALL describe a Gate 1 pass as requiring a commit range.
 ### Requirement: Shipped instructions name an OpenSpec change's location as OpenSpec resolves it
 
 Shipped instruction text SHALL name a change's location as the `changeRoot` that
-`openspec status --change <id> --json` reports, and an archived change as the directory `/opsx:archive`
+`openspec status --change <id> --json` reports, and an archived change as the directory the `openspec-archive-change` skill
 moved it to. The literal `openspec/changes/` MAY appear only as a stated default, immediately preceded
 by `by default `. The population is the one this capability already derives, plus the rendered rules
 block and brief.
@@ -238,6 +238,11 @@ block and brief.
 
 - **WHEN** `agents/reconciler.md` tells the reconciler where to read the paused change's proposal and tasks
 - **THEN** it names `changeRoot` from `openspec status --change <paused> --json`
+
+#### Scenario: The archive operation is named by skill
+
+- **WHEN** a shipped document or the rules block says where an archived change went
+- **THEN** it names the `openspec-archive-change` skill and does not contain `/opsx:archive`
 
 #### Scenario: The population is derived, not listed
 
