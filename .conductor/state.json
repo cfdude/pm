@@ -17598,7 +17598,7 @@
       ],
       "createdAt": "2026-11-23T04:23:01.633Z",
       "number": 1209,
-      "touchedAt": "2026-12-06T01:38:45.291Z",
+      "touchedAt": "2026-12-06T03:00:23.285Z",
       "whyNow": "OpenSpec 2.x is the new baseline; the other two releases build on its path resolver and version reader.",
       "release": "0.58.0",
       "releaseJoinedAt": "2026-11-23T04:23:13.756Z",
@@ -17697,10 +17697,17 @@
         },
         "gate2": {
           "verdict": "pass",
-          "reviewedAt": "2026-12-06T01:36:52.461Z",
+          "reviewedAt": "2026-12-06T03:00:23.280Z",
           "baseSha": "7adaab2c372a47746f53b06e5a5064566e094e3e",
           "headSha": "9fc57016c8bbbd2d1e3ec2974d1b56f6283de58c",
-          "reviewer": "thorough: two opus fresh-context lenses (A spec alignment, B law/test quality/missed sites), 0 Critical, 2 Important fixed, minors fixed; Twin-Unchanged trailers read: 2, both true"
+          "reviewer": "thorough: two opus fresh-context lenses (A spec alignment, B law/test quality/missed sites), 0 Critical, 2 Important fixed, minors fixed; Twin-Unchanged trailers read: 2, both true. Re-recorded unchanged, same range, to clear the 60s gate-proximity finding left by the #286 Gate 1 re-record",
+          "superseded": {
+            "verdict": "pass",
+            "reviewedAt": "2026-12-06T01:36:52.461Z",
+            "baseSha": "7adaab2c372a47746f53b06e5a5064566e094e3e",
+            "headSha": "9fc57016c8bbbd2d1e3ec2974d1b56f6283de58c",
+            "reviewer": "thorough: two opus fresh-context lenses (A spec alignment, B law/test quality/missed sites), 0 Critical, 2 Important fixed, minors fixed; Twin-Unchanged trailers read: 2, both true"
+          }
         }
       },
       "gateRounds": {
@@ -17713,10 +17720,10 @@
         },
         "gate2": {
           "fails": 0,
-          "passes": 1,
+          "passes": 2,
           "failStreak": 0,
-          "lastVerdictAt": "2026-12-06T01:36:52.461Z",
-          "lastPassAt": "2026-12-06T01:36:52.461Z"
+          "lastVerdictAt": "2026-12-06T03:00:23.280Z",
+          "lastPassAt": "2026-12-06T03:00:23.280Z"
         }
       },
       "disposition": {
@@ -17886,7 +17893,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2589,
+  "revision": 2590,
   "reviewMode": "standard",
   "releases": [
     {
