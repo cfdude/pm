@@ -138,8 +138,8 @@ doesn't do itself:
 - **[OpenSpec](https://openspec.dev)** — the `openspec` lane's spec-driven proposal workflow
   (`proposal.md` / `design.md` / `tasks.md`). PM tracks the epic; OpenSpec owns *what* gets built
   and its durable spec record. **pm 0.58 and later support OpenSpec 2.x only.** OpenSpec 1.x is not
-  supported: pm's emitted instructions name the 2.x skills (`/openspec-propose`,
-  `openspec-archive-change`, ...), which a 1.x install does not have. OpenSpec 2.1.0's npm install
+  supported: pm's emitted instructions name the 2.x skills (`openspec-propose`,
+  `openspec-archive-change`, ...; the confirmed invoke form is `/openspec-propose`), which a 1.x install does not have. OpenSpec 2.1.0's npm install
   needs Node 22.20.0 or newer. pm does not run `openspec update`, does not edit OpenSpec's files,
   and does not support OpenSpec stores or a relocated `changes/` root.
 - **[Superpowers](https://github.com/obra/superpowers)** — the `superpowers` lane's execution

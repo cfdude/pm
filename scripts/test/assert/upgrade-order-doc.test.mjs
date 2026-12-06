@@ -20,7 +20,7 @@ test("3.5 the OpenSpec drift step is absent from the /pm:upgrade procedure", () 
   assert.ok(procedure.length > 1000, "the procedure section was located");
   assert.doesNotMatch(procedure, /Act on any OpenSpec drift line/);
   assert.doesNotMatch(procedure, /openspec update/);
-  assert.doesNotMatch(procedure, /OpenSpec addenda (RESIDUAL|MISSING)|HOLD|--dry-run|generatedBy/);
+  assert.doesNotMatch(procedure, /OpenSpec addenda RESIDUAL|HOLD|--dry-run|generatedBy/);
 });
 
 test("3.5 the commit step is step 4 and the status step is step 5, with the numbered list unbroken", () => {
@@ -35,4 +35,12 @@ test("3.5 the commit step's cross-reference points at the renumbered status step
   assert.match(procedure, /BEFORE step 5: `\/pm:status` re-renders `PROJECT\.md`/);
   assert.doesNotMatch(procedure, /BEFORE step 6/);
   assert.doesNotMatch(procedure, /OpenSpec branch of step 4/);
+});
+
+test("the two lines `upgrade` still prints each have guidance inside step 4: the OpenSpec-major-1 support line and the MISSING line", () => {
+  const step4 = procedure.slice(procedure.search(/^4\. \*\*Commit/m), procedure.search(/^5\. Show/m));
+  assert.match(step4, /OpenSpec 1\./);
+  assert.match(step4, /upgrade the OpenSpec CLI to 2\.x yourself/);
+  assert.match(step4, /OpenSpec addenda MISSING/);
+  assert.match(step4, /run `write-rules`/);
 });

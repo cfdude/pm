@@ -32,25 +32,6 @@ export function hasOpenspecDir(root = engineRoot()) {
   try { return fs.statSync(path.join(root, "openspec")).isDirectory(); } catch { return false; }
 }
 
-/** The OpenSpec CLI version installed on this machine — or `null`, meaning CANNOT TELL.
- *
- *  `null` is a THIRD answer and not a disguised "current", exactly as git.mjs's `isAncestor`
- *  returns `null` rather than `false`: no CLI on PATH, a binary that fails, or output carrying
- *  no version. Every caller treats it as "this check does not apply", because a nudge derived
- *  from a comparison that never happened would be asserting drift it did not measure.
- *
- *  `PM_OPENSPEC_VERSION` is the test seam, env-first in the same shape `PM_CACHE_ROOT` is for
- *  `newestInstalledVersion()`. Set-but-empty deliberately forces the cannot-tell branch, so a
- *  suite can pin that branch on a machine that DOES have the CLI installed.
- *
- *  execFileSync with an argv array, never a shell string, and never any argv but `--version` —
- *  see this file's header. The timeout matters: this runs on the SessionStart hook, and a child
- *  that hangs there hangs every session start. */
-export function installedOpenspecVersion() {
-  const r = installedOpenspec();
-  return r.version === undefined ? null : r.version;
-}
-
 /** The OpenSpec package's published name — the package.json a resolved `openspec` binary sits in. */
 const OPENSPEC_PACKAGE = "@fission-ai/openspec";
 /** How long the spawn FALLBACK waits. Was 3000, which a loaded machine exceeded (60 concurrent
@@ -123,7 +104,7 @@ function versionFromPackage(binary) {
   return null;
 }
 
-/** The three-way answer behind `installedOpenspecVersion()` and `openspecSupportLine()`:
+/** The three-way answer behind `openspecSupportLine()`:
  *    `{ version }`  — read.
  *    `{ absent }`   — no `openspec` on PATH: nothing to compare against, and silence is right.
  *    `{ unknown }`  — the CLI IS on PATH and its version could not be read (a slow or failing

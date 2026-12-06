@@ -31,6 +31,10 @@ function fixtureRepo(name) {
   return cwd;
 }
 
+test("history-fixtures: the committed fixture set is not silently shrunk (72 historical versions plus the hand-built ones)", () => {
+  assert.ok(fixtureNames().length >= 87, `expected at least 87 fixtures, found ${fixtureNames().length}`);
+});
+
 for (const name of fixtureNames()) {
   test(`history-fixtures: ${name} upgrades twice and the second run is diff-empty, then verify-state passes`, () => {
     const cwd = fixtureRepo(name);

@@ -21,8 +21,8 @@ const engineFiles = () => [
   ...fs.readdirSync(LIB).filter((f) => f.endsWith(".mjs")).sort().map((f) => `scripts/lib/${f}`),
 ];
 
-/** A read of the stamp: `.pmVersion` or a bracketed key. A WRITE (`x.pmVersion = v`) is the writer's, listed separately. */
-const READ = /\.pmVersion\b(?!\s*=[^=])|\[\s*["']pmVersion["']\s*\]/;
+/** A read of the stamp: `.pmVersion`, a bracketed key, or a destructuring (`const { pmVersion: v } = state`). A WRITE (`x.pmVersion = v`) is the writer's, listed separately. */
+const READ = /\.pmVersion\b(?!\s*=[^=])|\[\s*["']pmVersion["']\s*\]|\{[^}]*\bpmVersion\b[^}]*\}\s*=[^=]/;
 
 /** THE ALLOWLIST, named by file and by a distinctive substring of the line (not a line number, which moves). Every entry reads the stamp `upgrade`
  *  JUST WROTE from the in-memory state, for message text, or is the writer. `count` is how many lines carry it; a count that no
@@ -34,6 +34,7 @@ export const ALLOWLIST = [
   { file: "scripts/lib/migrations.mjs", text: "`${state.pmVersion || \"unknown\"} — ${STATE_UNCHANGED} ` +", count: 1, why: "upgrade's idempotent-rerun line, after stampVersion" },
   { file: "scripts/lib/migrations.mjs", text: "const delta = changelogBetween(stamped, state.pmVersion || null);", count: 1, why: "the changelog range's upper bound: the stamp just written" },
   { file: "scripts/lib/migrations.mjs", text: "const boardsNote = boardsAnnouncement(stamped, state.pmVersion || null);", count: 1, why: "the boards announcement's upper bound: the stamp just written" },
+  { file: "scripts/lib/board.mjs", text: "const { pmVersion = null, asOf =", count: 1, why: "an OPTION of renderBoard, handed in by the caller (already read through readStamp); not a read of state" },
   { file: "scripts/lib/migrations.mjs", text: "upgrade conductor to ${state.pmVersion || \"unknown\"}", count: 1, why: "the commit nudge's message, after stampVersion" },
 ];
 
@@ -85,6 +86,15 @@ test("a reintroduced read of state.pmVersion is a finding, and so is a bracketed
   const files = Object.fromEntries(engineFiles().map((rel) => [rel, engineCode(rel)]));
   files["scripts/lib/briefing.mjs"] += '\nconst stamped = state.pmVersion || "0.0.0";\n';
   files["scripts/lib/board.mjs"] += '\nconst v = state["pmVersion"];\n';
+  const found = sweepStampReads(files);
+  assert.ok(found.some((f) => f.startsWith("scripts/lib/briefing.mjs:")), found.join("\n"));
+  assert.ok(found.some((f) => f.startsWith("scripts/lib/board.mjs:")), found.join("\n"));
+});
+
+test("a destructured read of the stamp is a finding", () => {
+  const files = Object.fromEntries(engineFiles().map((rel) => [rel, engineCode(rel)]));
+  files["scripts/lib/briefing.mjs"] += '\nconst { pmVersion: pv } = state;\n';
+  files["scripts/lib/board.mjs"] += '\nconst { name, pmVersion } = state;\n';
   const found = sweepStampReads(files);
   assert.ok(found.some((f) => f.startsWith("scripts/lib/briefing.mjs:")), found.join("\n"));
   assert.ok(found.some((f) => f.startsWith("scripts/lib/board.mjs:")), found.join("\n"));

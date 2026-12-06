@@ -67,6 +67,10 @@ test("history-fixtures: every historical version has its rules file, content-add
   }
 });
 
+/** THE golden comparison, shared by the every-fixture test and the one-byte test: `golden` defaults to the committed file. */
+const checkGolden = (name, state, golden = readGolden(name)) =>
+  assert.equal(goldenText(state), golden, `${name}: the migrated state differs from its golden (regenerate with generate.mjs --update-golden and review the diff)`);
+
 test("history-fixtures: each fixture migrates to the current release, passes shapeProblem, equals its golden", async () => {
   const current = pluginVersion();
   assert.ok(current, "the plugin's own version is readable");
@@ -74,7 +78,7 @@ test("history-fixtures: each fixture migrates to the current release, passes sha
     const { state } = await migrateFixture(fixtureText(name));
     assert.equal(state.pmVersion, current, `${name}: does not reach the current pmVersion`);
     assert.equal(shapeProblem(state), null, `${name}: the migrated state fails shapeProblem`);
-    assert.equal(goldenText(state), readGolden(name), `${name}: the migrated state differs from its golden (regenerate with generate.mjs --update-golden and review the diff)`);
+    checkGolden(name, state);
   }
 });
 
@@ -104,7 +108,8 @@ test("history-fixtures: a golden that differs by one byte is a failure that name
   const golden = readGolden(name);
   const flipped = golden.slice(0, 20) + (golden[20] === "x" ? "y" : "x") + golden.slice(21);
   assert.notEqual(goldenText(state), flipped);
-  assert.throws(() => assert.equal(goldenText(state), flipped, `${name}: the migrated state differs from its golden`), /rich-/);
+  assert.doesNotThrow(() => checkGolden(name, state, golden), "the unmutated golden passes the same comparison");
+  assert.throws(() => checkGolden(name, state, flipped), (e) => e.name === "AssertionError" && e.message.includes(name), "one flipped byte fails and the failure names its fixture");
   assert.ok(goldenText(state).includes("pmVersion") === false || goldenText(state).includes(CURRENT_TOKEN), "the stamp is a token, so a release bump moves no golden");
 });
 

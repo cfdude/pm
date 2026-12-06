@@ -93,6 +93,13 @@ anytime; idempotent. Use it when the briefing shows a "pm <old> → <new>" upgra
    *If an upgrade goes wrong* below — the two are complementary. That commit is the rollback
    point; this one publishes the rewrite.
 
+   **Two more lines `upgrade` can print, both on stderr, and what each asks of you.** A line
+   beginning `⚠ OpenSpec 1.` says the installed OpenSpec is below 2.x and that pm 0.58 and later
+   support OpenSpec 2.x only: upgrade the OpenSpec CLI to 2.x yourself (pm never runs it). A line
+   beginning `⚠ OpenSpec addenda MISSING` says this repo uses OpenSpec but the managed rules block
+   has no OpenSpec addenda section: run `write-rules` (see the rules-authoring surface below) and
+   commit the result. Neither line appears when OpenSpec is absent, 2.x or higher, or unknown.
+
 5. Show the result with `/pm:status`.
 
 ## The rules-authoring surface — `write-rules`, `rules-target`, `rules`, and `--platform`
