@@ -17851,7 +17851,7 @@
       "id": "release-0-58-0-cut",
       "title": "Cut pm 0.58.0: version bump, CHANGELOG from .changesets, README and one Mintlify pass (OpenSpec 2.x only, Node floor, tool currency, telemetry gap, task counter), release PR, close issues, fleet upgrade",
       "priority": "P1",
-      "status": "queued",
+      "status": "archived",
       "role": "epic",
       "lane": "claude-code",
       "links": [],
@@ -17862,7 +17862,18 @@
       ],
       "createdAt": "2026-12-06T01:37:50.176Z",
       "number": 1213,
-      "touchedAt": "2026-12-06T03:06:30.138Z"
+      "touchedAt": "2026-12-06T03:27:09.710Z",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-12-06T03:27:09.707Z",
+        "reason": "0.58.0 shipped: PR #293 squash-merged as 2f6a97e2, tag presquash/pr-293, docs PR cfdude/pm-docs#72 merged and verified live"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-06T03:27:09.706Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-06T03:27:09.707Z"
     },
     {
       "id": "scripted-sequence-fixture-generator",
@@ -17895,7 +17906,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2591,
+  "revision": 2592,
   "reviewMode": "standard",
   "releases": [
     {
