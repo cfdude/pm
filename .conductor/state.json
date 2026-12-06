@@ -17857,10 +17857,12 @@
       "links": [],
       "reconcileNeeded": false,
       "summary": "Release cut for 0.58.0; carries openspec-2-compat D.1, V.1, V.2",
-      "attributedCommits": [],
+      "attributedCommits": [
+        "f927e41046460308797ee78c3c11dd376a0b5fb1"
+      ],
       "createdAt": "2026-12-06T01:37:50.176Z",
       "number": 1213,
-      "touchedAt": "2026-12-06T01:37:50.181Z"
+      "touchedAt": "2026-12-06T03:06:30.138Z"
     },
     {
       "id": "scripted-sequence-fixture-generator",
@@ -17893,7 +17895,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2590,
+  "revision": 2591,
   "reviewMode": "standard",
   "releases": [
     {
