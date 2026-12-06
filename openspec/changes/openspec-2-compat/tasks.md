@@ -122,24 +122,24 @@
 
 ## 4. Spawn env (spec: openspec-2-support)
 
-- [ ] 4.1 RED then GREEN (UNIT): rename `validateSpawnEnv` to `openspecSpawnEnv`, set the three variables over any input (0.2: `OPENSPEC_NO_UPDATE_CHECK=1` alone does NOT stop the telemetry call; `OPENSPEC_TELEMETRY=0` or `DO_NOT_TRACK=1` does, so all three stay set), apply at the validate site and the
+- [x] 4.1 RED then GREEN (UNIT): rename `validateSpawnEnv` to `openspecSpawnEnv`, set the three variables over any input (0.2: `OPENSPEC_NO_UPDATE_CHECK=1` alone does NOT stop the telemetry call; `OPENSPEC_TELEMETRY=0` or `DO_NOT_TRACK=1` does, so all three stay set), apply at the validate site and the
       `--version` fallback; update `scripts/test/assert/gate1-validate-guard.test.mjs` (no alias). Save `red-4.1.txt`.
-- [ ] 4.2 RED then GREEN (sweep, via `fixtures/spawn-derivation.mjs`): every `execFileSync("openspec"` passes `env: openspecSpawnEnv(`; the existing
+- [x] 4.2 RED then GREEN (sweep, via `fixtures/spawn-derivation.mjs`): every `execFileSync("openspec"` passes `env: openspecSpawnEnv(`; the existing
       "exactly two spawn sites" assert in `tool-currency.test.mjs` stays green. Save `red-4.2.txt`.
 
 ## 5. Floor wording, issue cfdude/pm#288 (spec: failure-floor)
 
-- [ ] 5.1 RED (UNIT, `scripts/test/unit/stop-and-escalate-floor.test.mjs`): the claim list line 22 and a new assertion require
+- [x] 5.1 RED (UNIT, `scripts/test/unit/stop-and-escalate-floor.test.mjs`): the claim list line 22 and a new assertion require
       "At or above that tier: ask the user" and forbid "Already at that tier" on every platform; the 750-byte cap test stays. Save `red-5.1.txt`.
-- [ ] 5.2 GREEN: `scripts/lib/rules.mjs` (the `mustSay` entry at line 479 and the text at line 486); re-measure the rendered item with the unit test's own helper
+- [x] 5.2 GREEN: `scripts/lib/rules.mjs` (the `mustSay` entry at line 479 and the text at line 486); re-measure the rendered item with the unit test's own helper
       (`itemBody(gateProcedureLines(platform).join("\n"), 9)` plus the trailing newline, `scripts/test/unit/stop-and-escalate-floor.test.mjs:32-41`): 748 bytes on every platform before,
       749 expected after, cap 750 (the 750 cap test is :69-73). The 748 is the ITEM; the 0.57.0 changeset's "+748" is the `rules:the-gate-procedure` SURFACE growth 12,537 to 13,285 that
       happens to equal it. If the new figure is not 749 on all three platforms, stop and raise it. Refresh the managed `CLAUDE.md` block with the `rules` verb.
-- [ ] 5.3 Mirrors, found with `rg -n "Already at that tier" .` (not from memory). Today it lists `skills/conductor/SKILL.md:635`, `commands/epic.md:1120`, `commands/status.md:599`,
+- [x] 5.3 Mirrors, found with `rg -n "Already at that tier" .` (not from memory). Today it lists `skills/conductor/SKILL.md:635`, `commands/epic.md:1120`, `commands/status.md:599`,
       `scripts/lib/rules.mjs:479,486`, the unit test claim list `:22`, and `CLAUDE.md:348`, which is INSIDE the managed block and changes only through 5.2's `rules` refresh, never by hand
       (it is the managed-block mirror the spec names). A FILE-rung assertion that each of the three shipped mirrors and the managed block carries the claim and none keeps the old wording. Re-run `node scripts/conductor.mjs overhead` and update the README surface row if it moved.
-- [ ] 5.4 Fix `design-0.58.0.md` line 210's 0.59.0 note: the `.conductor/` to `.pm/` migration commit covers BOTH pathspecs (the issue's second half).
-- [ ] 5.5 **Golden re-baseline (group 5).** Re-run `generate.mjs --update-golden` and regenerate the `rules-0.5*.txt` captures that contain item 9; REVIEW the diff: the only changed line
+- [x] 5.4 Fix `design-0.58.0.md` line 210's 0.59.0 note: the `.conductor/` to `.pm/` migration commit covers BOTH pathspecs (the issue's second half).
+- [x] 5.5 **Golden re-baseline (group 5).** Re-run `generate.mjs --update-golden` and regenerate the `rules-0.5*.txt` captures that contain item 9; REVIEW the diff: the only changed line
       is the item-9 sentence ("Already at" to "At or above"); anything else is a defect to explain.
 
 ## 6. Prose, README, docs (after group 3 is green)
