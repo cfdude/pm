@@ -478,14 +478,14 @@ export const GATE_PROCEDURE_ITEMS = [
     // makes a per-action habit a gate obligation (design D1). 750-byte cap, held by unit/stop-and-escalate-floor.test.mjs.
     title: "Stop and escalate at the second failure.",
     mustSay: ["One retry is iteration", "the second failure of the same kind", "`certify` included",
-      "the `review` role resolves to", "default `opus`", "the advisor tool", "Already at that tier: ask the user",
+      "the `review` role resolves to", "default `opus`", "the advisor tool", "At or above that tier: ask the user",
       "No switch or autonomy grant covers continuing", "`record-decision`", "floor override: <what/why/who>",
       "escalate once, to the stricter target (the user outranks a model tier)", "each stop that fired, or \"none\""],
     lines: [
       "One retry is iteration; the second failure of the same kind (same test, finding or error, any role,",
       "   `certify` included) is a STOP. Stop same-tier retries, hand the evidence (output, tries, diff)",
       "   to the model the `review` role resolves to (`profile`; default `opus`; the advisor tool if",
-      "   present) and ask what is wrong. Already at that tier: ask the user. No switch or autonomy grant",
+      "   present) and ask what is wrong. At or above that tier: ask the user. No switch or autonomy grant",
       "   covers continuing; note a person's go-ahead (`record-decision`, or `update-epic <id> --notes \"floor",
       "   override: <what/why/who>\"` while tracking is off). A `spend-guard` STOP too: escalate once, to the",
       "   stricter target (the user outranks a model tier). At closeout state each stop that fired, or \"none\".",

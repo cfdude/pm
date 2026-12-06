@@ -1239,3 +1239,65 @@ result: KILLED (exit 1)
 ℹ fail 1
 ✖ failing tests:
 ✖ 4.1 all three variables are set over any input, and the input is unmodified (0.605208ms)
+
+## 5.1 the floor claim reverted to Already at that tier (rules.mjs mustSay and text)
+file: scripts/lib/rules.mjs
+mutation: 'At or above that tier' -> 'Already at that tier'
+command: node --test scripts/test/unit/stop-and-escalate-floor.test.mjs
+result: KILLED (exit 1)
+✖ 5.1 no platform's rendered item says "Already at that tier" (cfdude/pm#288: an actor ABOVE the review tier must not hand its evidence down) (0.506291ms)
+✖ 1.1 the item declares every claim in mustSay, so a mirror cannot drop it (0.126417ms)
+ℹ fail 2
+✖ failing tests:
+✖ 5.1 no platform's rendered item says "Already at that tier" (cfdude/pm#288: an actor ABOVE the review tier must not hand its evidence down) (0.506291ms)
+✖ 1.1 the item declares every claim in mustSay, so a mirror cannot drop it (0.126417ms)
+
+## 5.1 the floor text grows past 750 bytes
+file: scripts/lib/rules.mjs
+mutation: 'At or above that tier: ask the user. No switch' -> 'At or above that tier: ask the user now, please. No switch'
+command: node --test scripts/test/unit/stop-and-escalate-floor.test.mjs
+result: KILLED (exit 1)
+✖ 1.3 the rendered item (number and title included) is at most 750 bytes on every platform (0.359417ms)
+ℹ fail 1
+✖ failing tests:
+✖ 1.3 the rendered item (number and title included) is at most 750 bytes on every platform (0.359417ms)
+
+## 5.3 mirror reverted: skills/conductor/SKILL.md
+file: skills/conductor/SKILL.md
+mutation: 'At or above that tier' -> 'Already at that tier'
+command: node --test scripts/test/assert/floor-mirrors.test.mjs
+result: KILLED (exit 1)
+✖ 5.3 skills/conductor/SKILL.md carries the claim and not the old wording (2.112542ms)
+ℹ fail 1
+✖ failing tests:
+✖ 5.3 skills/conductor/SKILL.md carries the claim and not the old wording (2.112542ms)
+
+## 5.3 mirror reverted: commands/epic.md
+file: commands/epic.md
+mutation: 'At or above that tier' -> 'Already at that tier'
+command: node --test scripts/test/assert/floor-mirrors.test.mjs
+result: KILLED (exit 1)
+✖ 5.3 commands/epic.md carries the claim and not the old wording (1.152334ms)
+ℹ fail 1
+✖ failing tests:
+✖ 5.3 commands/epic.md carries the claim and not the old wording (1.152334ms)
+
+## 5.3 mirror reverted: commands/status.md
+file: commands/status.md
+mutation: 'At or above that tier' -> 'Already at that tier'
+command: node --test scripts/test/assert/floor-mirrors.test.mjs
+result: KILLED (exit 1)
+✖ 5.3 commands/status.md carries the claim and not the old wording (0.96025ms)
+ℹ fail 1
+✖ failing tests:
+✖ 5.3 commands/status.md carries the claim and not the old wording (0.96025ms)
+
+## 5.3 mirror reverted: CLAUDE.md
+file: CLAUDE.md
+mutation: 'At or above that tier' -> 'Already at that tier'
+command: node --test scripts/test/assert/floor-mirrors.test.mjs
+result: KILLED (exit 1)
+✖ 5.3 the managed CLAUDE.md block carries the claim and not the old wording (0.702458ms)
+ℹ fail 1
+✖ failing tests:
+✖ 5.3 the managed CLAUDE.md block carries the claim and not the old wording (0.702458ms)

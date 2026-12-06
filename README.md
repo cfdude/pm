@@ -1867,7 +1867,7 @@ turn them on. Spend tracking adds its own cost, listed below: `set-spend-trackin
 | --- | --- | --- | --- |
 | `rules:pm-conductor` | core | ~1,485 tokens | no switch: the detour, reconcile and state-of-record rules |
 | `rules:getting-help-with-pm` | core | ~181 tokens | no switch: below the threshold |
-| `rules:the-gate-procedure` | core | ~3,322 tokens | no switch: the required gate items are a record-integrity rule |
+| `rules:the-gate-procedure` | core | ~3,328 tokens | no switch: the required gate items are a record-integrity rule |
 | `rules:intake` | core | ~834 tokens | no switch: below the threshold after the shrink (it was ~1,006), and held under 900 by a test |
 | `rules:reporting` | core | ~714 tokens | no switch: below the threshold, and it forbids dropping a recorded fact |
 | `rules:epic-level-autonomy` | core | ~785 tokens, emitted only while a non-archived epic has an autonomy record | no switch: below the threshold, and it holds the safety stops; absent (not switched) while unused |
