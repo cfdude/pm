@@ -188,7 +188,7 @@
 
 ## G. Gate 2
 
-- [ ] G.1 **Gate 2** over `BASE..HEAD`: spec alignment (five specs), byte-identity of the refactor, the instruction-layer law (no network or tracker call in the engine, the
+- [x] G.1 **Gate 2** over `BASE..HEAD`: spec alignment (five specs), byte-identity of the refactor, the instruction-layer law (no network or tracker call in the engine, the
       only spawns are the two sanctioned), zero runtime dependencies, mirrors in step. Record with `--base-sha`/`--head-sha` reaching every attributed commit.
 
 ## D. Docs (after Gate 2 only)
