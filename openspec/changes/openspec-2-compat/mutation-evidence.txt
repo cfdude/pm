@@ -1301,3 +1301,33 @@ result: KILLED (exit 1)
 ℹ fail 1
 ✖ failing tests:
 ✖ 5.3 the managed CLAUDE.md block carries the claim and not the old wording (0.702458ms)
+
+## R.8 audit addendum (dispatched agent, 2026-12-05): guards on the R.8 list with no recorded mutant above
+
+## 2.8 local: true made to change a path (R.8 item "local: true made to change a path (2.8)")
+file: scripts/lib/store.mjs
+mutation: in the disk store's pathOf, first line added: 'if (isLocalArtifact(name)) return recordFile(root(), "local/" + name);'
+command: node --test scripts/test/unit/*.test.mjs scripts/test/assert/*.test.mjs   (the assertion half; the tag's own unit test pins the table, not path behaviour)
+result: KILLED (exit 1; 64 failing, 3137 passing). First failures: "1.1 --no-ingest opens no transcript path", "2.1 golden messages.json is byte-identical to the committed capture",
+  the spend ledger and decision-window tests. The tag is data only; making it steer a path turns the path-bearing goldens and ledger tests red.
+reverted: yes (scripts/lib/store.mjs restored byte for byte from a copy; git diff empty)
+
+## 6.1 the shipped-surface /opsx: sweep (guard added by 6.1, not on the R.8 list): one literal reintroduced in a shipped command doc
+file: commands/sync.md
+mutation: appended a line containing `/opsx:archive`
+command: node --test scripts/test/sweeps/opsx-slash-shipped.test.mjs
+result: KILLED (exit 1)
+  ✖ 6.1 no shipped document names an /opsx: command
+reverted: yes (commands/sync.md restored from a copy; git status clean)
+
+## 6.1 the shipped-surface sweep's pattern narrowed (its discrimination test)
+file: scripts/test/sweeps/opsx-slash-shipped.test.mjs
+mutation: 'const OPSX = /\/opsx:[a-z-]+/g;' -> 'const OPSX = /\/opsx:archiveX/g;' with `/opsx:archive` appended to commands/sync.md
+command: node --test scripts/test/sweeps/opsx-slash-shipped.test.mjs
+result: KILLED (exit 1)
+  ✖ 6.1 the sweep DISCRIMINATES: any /opsx: command is found, a skill name is not
+reverted: yes (both files restored from copies)
+
+## Note on the 1.1 "shapeProblem" entry above
+The R.8 item is "the stamp reader on a shapeProblem-refusing file (1.1: make it call loadState)". The 1.1 entry is recorded as a proxy; the real
+reversion is covered by the 1.7 entries "the changelog reverts to loadState().pmVersion" and "the migration gate reverts to state.pmVersion". Not re-run.
