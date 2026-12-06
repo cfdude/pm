@@ -76,7 +76,7 @@
 - [x] 2.6 **CHARACTERIZATION.** Kind C and D (about 70 message and `verb-effects` strings): interpolate `repoRel(...)`. Output bytes identical against 2.1's goldens. No `red-2.6.txt`.
 - [x] 2.7 **CHARACTERIZATION.** Kind E (10 rules-text lines in `rules.mjs`): interpolate. The rendered block is byte-identical to 2.1's golden; `upgrade` on a current repo writes no diff.
       No `red-2.7.txt`.
-- [x] 2.8 Tag machine-local `ARTIFACT` entries `local: true` (logs, brief, session claim, `spend/`, `commit-observe.json`, activity segments) with no effect;
+- [x] 2.8 Record machine-local artifacts in the `ARTIFACT_LOCAL` side table / `isLocalArtifact` (logs, brief, session claim, `spend/`, `commit-observe.json`, activity segments) with no effect;
       a test pins that the tag changes nothing (path, write and git-ignore treatment). RED `red-2.8.txt`.
 - [x] 2.9 **Checkbox-counter parity (found by 0.2, `verification-2x.txt`).** OpenSpec 2.1.0 counts `+`, `1.` and `1)` bullets and `[~]` and `[]` boxes as tasks;
       pm's `epic-progress.mjs` counts only `-`/`*` bullets with `[ xX]` (on an 8-task probe file OpenSpec counted 8 and pm 4). Decide at task start, from the 0.2 record: either match
@@ -181,7 +181,7 @@
       reader throws on a bad file; reader reads `version` instead of `pmVersion`; reader gains an import; `applyMigrations` made non-idempotent; one golden byte changed;
       `openspecSpawnEnv` drops one variable; the `--version` spawn reverted to `currentEnv()`; the `/opsx:` sweep (reintroduce one literal); the `.conductor` sweep
       (reintroduce one spelling); a path function returning a different directory; the support line firing on major 2; the addenda caps; the floor claim reverted to
-      "Already at that tier"; the byte cap; the default-tier 2 s budget (1.6: inflate the twin past 2 s); `local: true` made to change a path (2.8); the 5.3 mirror assertion (revert one mirror);
+      "Already at that tier"; the byte cap; the default-tier 2 s budget (1.6: inflate the twin past 2 s); the `ARTIFACT_LOCAL` table made to change a path (2.8); the 5.3 mirror assertion (revert one mirror);
       the stamp reader on a `shapeProblem`-refusing file (1.1: make it call `loadState`); the post-sync comparison literal (3.4: reword it); the support-line guard order (3.3: probe before the
       `openspec/` check); the BRIEF_BYTE_CAP assertion (3.7). A surviving mutant is a finding to fix, not a test to delete.
 - [ ] R.9 **Stop and escalate at the second failure** (item 9): at closeout state each stop that fired (what failed twice, who it went to, the override record if any), or "none".

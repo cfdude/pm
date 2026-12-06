@@ -29,7 +29,7 @@ guardrail bullets, in conditional wording ("if the `openspec-onboard` skill is i
 claim). The global lockfile is not read (outside the project, OpenSpec-internal, against the distance principle). No
 `openspec update --dry-run` hint (Q2: no), including the line `openspec-addenda.mjs:106` appends to every MISSING finding ("Run `openspec update --dry-run` ..."):
 it is dropped with the nudge it belongs to. **Call-site order (no `openspec/` directory):** the guard stays FIRST. `openspecSupportLine()` checks
-`fs.existsSync(openspecDir())` before it asks for the installed version, so a repo without `openspec/` spawns nothing and emits no support line
+`hasOpenspecDir()` (a `statSync().isDirectory()` check) before it asks for the installed version, so a repo without `openspec/` spawns nothing and emits no support line
 (today `briefing.mjs:175-181` and `tool-currency.mjs:266-272` carry the same order; the addenda section is likewise absent).
 
 **D4 Addenda (DD §1.3).** Guardrail bullets emitted unconditionally when `openspec/` exists, reworded to skill names, caps
@@ -52,7 +52,7 @@ records that gap (Q8: no prefix in guidance).
 **D7 Path resolver (DD §2).** Leaf module `pm-paths.mjs` with `LAYOUT = { current: ".conductor", legacy: [] }` and the API
 `recordDirName`, `recordDir`, `recordFile`, `repoRel`, `recordPathRegex`, `readCandidates`, `hasRecordDir`. `constants.mjs`
 re-exports its six existing names as thin wrappers (about 100 importers untouched). Per-call roots only (0.47.0: no module-level
-capture). Artifacts that are machine-local get a `local: true` field in the `ARTIFACT` table with NO effect (Q4: now). Tests and
+capture). Artifacts that are machine-local are recorded in a side table `ARTIFACT_LOCAL` (queried by `isLocalArtifact`, both in `scripts/lib/store.mjs`) with NO effect (Q4: now); a side table because the `ARTIFACT` entries are the name strings every caller uses as a value. Tests and
 shipped prose keep the `.conductor` literal in 0.58.0.
 **Byte-identity is scoped.** The refactor (group 2) changes no PATH-BEARING byte: every refusal, warning, ignore line, pathspec and
 rules-text line that names a record path is byte-identical to the engine at the start of group 2. It does NOT freeze unrelated wording: groups 3

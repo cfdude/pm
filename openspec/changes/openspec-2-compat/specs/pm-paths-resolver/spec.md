@@ -31,7 +31,7 @@ entry or a historical fixture. It SHALL be a leaf module taking the root per cal
 
 Every file the engine writes SHALL keep its path and bytes, and every PATH-BEARING refusal, warning, brief line, ignore line, pathspec and
 rules-text line (text that spells a record path) SHALL be byte-identical to the engine before the path refactor (goldens captured at task 2.1).
-`constants.mjs` SHALL keep its six path exports as wrappers over `pm-paths.mjs`. Machine-local artifacts SHALL carry `local: true` with no behavioural effect.
+`constants.mjs` SHALL keep its six path exports as wrappers over `pm-paths.mjs`. Machine-local artifacts SHALL be listed in the `ARTIFACT_LOCAL` side table (`store.mjs`), with no effect.
 
 #### Scenario: The byte-identity claim is scoped to the refactor
 
@@ -60,7 +60,7 @@ rules-text line (text that spells a record path) SHALL be byte-identical to the 
 
 #### Scenario: The local tag has no effect
 
-- **WHEN** an `ARTIFACT` entry carries `local: true`
+- **WHEN** an artifact is listed in the `ARTIFACT_LOCAL` side table (`isLocalArtifact` answers true for it)
 - **THEN** its path, its write and its git-ignore treatment are those it had before the change
 
 ### Requirement: Every record-path call site routes through the resolver
