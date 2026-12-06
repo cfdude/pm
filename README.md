@@ -638,14 +638,14 @@ unrelated branch, and a legacy stored value that is not a hexadecimal commit nam
 `unverifiable`.
 
 **Which evidence a `pass` requires depends on the gate.** Gate 2 is the implementation review and
-requires the sha pair. Gate 1 is the **spec** review and runs before `/opsx:apply`, so there is no
+requires the sha pair. Gate 1 is the **spec** review and runs before the `openspec-apply-change` skill, so there is no
 implementation range in existence when its verdict is truthful — it requires `--artifact <path>`
 (repeatable), the proposal, design, specs and tasks the reviewer actually read. Demanding a range
 there produced a required field satisfiable only with a value of the wrong kind, and the artifact
 commits typed into it read as an implementation range to every consumer that treats the field as
 one. The sha pair is still accepted on Gate 1 (every prior invocation and every recorded verdict
 keeps working); a Gate 1 pass carrying a range and no artifacts says so on stderr. A Gate 1 `fail` needs
-neither; a Gate 2 `fail` requires `--base-sha` and `--head-sha`. `--gate 1 --artifact` also stores a sha-256 per readable artifact as `artifactDigests`: amending a reviewed artifact reads `⚠ stale` on `/pm:status` and the brief, and an unreadable one reads `⚠ unverifiable`. A live change's `tasks.md` stays in the list but is never digested, because `/opsx:apply` ticks it constantly; a verdict recorded before this carries no digests and renders as before, and the archive move never reads as staleness.
+neither; a Gate 2 `fail` requires `--base-sha` and `--head-sha`. `--gate 1 --artifact` also stores a sha-256 per readable artifact as `artifactDigests`: amending a reviewed artifact reads `⚠ stale` on `/pm:status` and the brief, and an unreadable one reads `⚠ unverifiable`. A live change's `tasks.md` stays in the list but is never digested, because the `openspec-apply-change` skill ticks it constantly; a verdict recorded before this carries no digests and renders as before, and the archive move never reads as staleness.
 
 An archive that reached `archived` without any review at all now records **`verdict: "ungated"`**
 instead of nothing. That is a standing condition, reported by the brief and by `integrity` until a
@@ -671,7 +671,7 @@ list typed by the party being reviewed goes stale in exactly the way this gate e
 spec **added** to the release afterwards, or a reviewed spec **amended**, marks the verdict
 `⚠ stale` on `PROJECT.md` and the session brief; a spec the engine cannot read reads
 `⚠ unverifiable` and a `pass` is refused rather than recorded against absent evidence. The record
-is keyed change-relative, so the `/opsx:archive` move never reads as staleness, and re-recording
+is keyed change-relative, so the `openspec-archive-change` skill's move never reads as staleness, and re-recording
 supersedes the prior verdict while keeping it readable.
 
 The gate applies at **two or more spec files counted flat** across the release, so one change
@@ -690,7 +690,7 @@ reviewed as a set.
 <summary><code>/pm:sync</code> — Register new proposals and plans</summary>
 
 Picks up any new OpenSpec proposals or Superpowers plans not yet tracked as epics, and
-reconciles the archived changes directory (where `/opsx:archive` moves a change; by default `openspec/changes/archive/`) — an archived change the conductor never knew about is
+reconciles the archived changes directory (where the `openspec-archive-change` skill moves a change; by default `openspec/changes/archive/`) — an archived change the conductor never knew about is
 registered as an epic already in `archived` status. That backfill is announced once and marked by
 `archiveBackfilledAt`, never a silent side effect. A change directory, plan file or archive
 directory whose name is not an id `add-epic` would accept (`^[a-z0-9][a-z0-9._-]*$` — so `x|y`,
@@ -803,7 +803,7 @@ an epic with an unticked story has been blocked since that gate shipped.
 progress is the UNION of its inline stories and its checkbox source — its plan file, or for an
 openspec-lane epic the change's `tasks.md`. Neither hides the other: before 0.50.0 one
 `--add-story` on an epic with a `tasks.md` at 1/3 made the tasks unread, and an archive recorded
-`delivered` at `1/1` with two tasks open. And once `/opsx:archive` has moved
+`delivered` at `1/1` with two tasks open. And once the `openspec-archive-change` skill has moved
 the change's directory, the checkbox source is the ARCHIVED `tasks.md` for every epic, not only a
 backfilled one — so the archive gate's handoff demand no longer reads `0/0` at exactly the moment it
 asks (two epics in pm's own record had been recorded `delivered` at 53/54 and 46/47 that way). Where
@@ -1271,7 +1271,7 @@ repaired: which legal status an undefined one should become is a judgment about 
 the work.
 
 **Expect a burst of `heal-archived-epic-passed-gate-2` on your first run after upgrading.** Every
-repo that followed the documented `/opsx:archive` → heal flow lands on `outcome: unknown` rather
+repo that followed the documented `openspec-archive-change` skill → heal flow lands on `outcome: unknown` rather
 than `delivered` — the migration only stamps epics already `archived` in state, and the heal flips
 the rest afterwards — so they miss it by one step. That is expected, not a bug; run the step the
 finding prints — a stories source's `update-epic <id> --story <n> --done` first where a story is
@@ -1946,7 +1946,7 @@ can never disagree. Three things about how it behaves:
   second.
 - **pm's own clause lives in the managed block, never in a generated file.** In a repo with `openspec/`,
   the managed rules block carries an `## OpenSpec addenda` section (about 260 bytes, plus a bullet per
-  generated skill that exists for the `/opsx:onboard`, `/opsx:verify` and `/opsx:bulk-archive` guardrails;
+  generated skill that exists for the `openspec-onboard`, `openspec-verify-change` and `openspec-bulk-archive-change` guardrails;
   0 bytes without `openspec/`). The brief and `/pm:upgrade` report `OpenSpec addenda RESIDUAL` when pm text
   is found inside a generated file and `OpenSpec addenda MISSING` when the block lacks the section; both
   are read-only, and the engine never writes a generated file.

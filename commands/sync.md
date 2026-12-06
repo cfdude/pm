@@ -99,7 +99,7 @@ registers it.
 
 ## The archive backfill — the archived changes directory
 
-`sync` also walks the archived changes directory (where `/opsx:archive` moves a change; by default `openspec/changes/archive/`). An archived change the conductor holds no epic for
+`sync` also walks the archived changes directory (where the `openspec-archive-change` skill moves a change; by default `openspec/changes/archive/`). An archived change the conductor holds no epic for
 is registered as an epic **already in `archived` status**, so the record covers what a repository
 actually shipped rather than only what it happened to register while the work was in flight. The
 audit that motivated this release measured the gap: the conductor saw **49 of 87** archived
@@ -116,7 +116,7 @@ checks exclude it for the same reason.
 
 ## An archive older than the epic is not its archive
 
-The drift heal archives an epic whose change sits in its archived directory (where `/opsx:archive` moved it) — but a
+The drift heal archives an epic whose change sits in its archived directory (where the `openspec-archive-change` skill moved it) — but a
 **name is not an identity**. An archive directory dated (`YYYY-MM-DD-<id>`) more than a day before
 a LIVE epic's `createdAt` is some older, unrelated change that happens to share the name, so it
 **neither ends the epic nor clears its active pointer**, and `set-active` still accepts the epic.

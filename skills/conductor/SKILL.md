@@ -21,7 +21,7 @@ description: >
   external). Never copy these into `state.json` manually unless using inline `stories[]`.
   Inline stories and a checkbox source are COUNTED TOGETHER (neither hides the other), and an
   archived openspec change is read from its archived `tasks.md` — so outstanding work never reads
-  zero merely because `/opsx:archive` moved the change.
+  zero merely because the `openspec-archive-change` skill moved the change.
 - The conductor owns ONLY what no lane-specific tool can: cross-epic **priority/ordering**,
   the **detour stack**, and **epic links** (especially the reconcile relationship).
 - State of record is `.conductor/state.json`. `PROJECT.md` is a generated view — never
@@ -551,7 +551,7 @@ bullet reached 3/15.
    `--withdraw-commit` undoes it.
 
 5. **Review a release's specs against each other.** Gate 1 and Gate 2 each take ONE CHANGE as
-   their unit, so nothing above them asks whether a release's specs AGREE. Before `/opsx:apply`
+   their unit, so nothing above them asks whether a release's specs AGREE. Before the `openspec-apply-change` skill runs
    on any release holding **two or more spec files** — counted FLAT across its member changes, so
    one change carrying six specs qualifies — and again after any round of concurrent amendment,
    dispatch FRESH-CONTEXT reviewers at the release's whole spec set (one under `standard`, two

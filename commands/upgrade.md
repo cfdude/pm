@@ -243,7 +243,7 @@ different commit.
 **Then expect a burst of `heal-archived-epic-passed-gate-2` on your first `node "$ENGINE" integrity`.** The
 migration only stamps epics that are already `archived` in state; the archive-drift heal flips the
 rest to `archived` *afterwards* and stamps them `unknown` at that moment. So every repo that
-followed the documented `/opsx:archive` → heal flow lands on `unknown` rather than `delivered`,
+followed the documented `openspec-archive-change` skill → heal flow lands on `unknown` rather than `delivered`,
 by one step. That is the expected shape, not a bug. Run the step each finding prints rather than a
 bare `update-epic <id> --status archived --outcome delivered --no-deferrals`: the step consults what
 `delivered` requires of that epic, naming a stories source's `update-epic <id> --story <n> --done`

@@ -128,7 +128,7 @@ A withdrawn Gate 2 counts as no verdict, so `release show` names that member as 
 ## Where this sits
 
 - Gate 1 (spec review) is still per change, and the cross-spec review (`/pm:cross-spec-review`)
-  still runs against the whole release's specs before `/opsx:apply`. This procedure replaces
+  still runs against the whole release's specs before the `openspec-apply-change` skill. This procedure replaces
   per-change GATE 2 rounds only.
 - A member change's own tasks.md Gate 2 task is satisfied by the converged review when the change is
   built inside a candidate.

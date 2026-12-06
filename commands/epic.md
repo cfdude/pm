@@ -292,7 +292,7 @@ of them are declared once in `EPIC_FLAGS` (`scripts/lib/constants.mjs`), which i
 | `--add-non-goal "<line>"` | `nonGoals` | a thing this epic will not do (`add-epic`, `update-epic`; `add-many` takes a `nonGoals` array of strings). **Repeatable**, appended in order as `{id, text, addedAt}` with per-record ids `n1`, `n2`, ...; one line of at most 300 characters, and one bad value refuses the whole invocation. Inverse: `update-epic <id> --remove-non-goal "nN:<why>"` (marks it removed, with the time and reason, split at the first colon; not repeatable; the record is kept). the board export lists the active ones as `nonGoals` |
 | `--external-id <KEY>` | `externalId` | |
 | `--external-url <url>` | `externalUrl` | the globally unique dedup key — one tracker item, one epic: setting a URL another epic holds (archived included) is refused naming it; `--clear external-url` on the holder frees it. Compared exactly after trimming surrounding whitespace — a trailing `/`, the host's case or a query string make a different URL, so record the tracker's canonical URL |
-| `--spec-deltas-waived "<why>"` | `specDeltasWaived` | records that a delivered change's archived spec deltas were **deliberately not applied** to the main specs (a change archived without applying its specs); the value IS the reason, so a blank one is refused. **Refused unless the epic is in the check's scope**: a delivered, openspec-lane epic whose change directory is archived (moved by `/opsx:archive` into its archived directory) (the refusal names that scope and writes nothing). A waiver is listed, never silent: the briefing and the `render` verb's output print `SPEC DELTAS WAIVED (N)` with the epic ids. `integrity`'s `delivered-epic-spec-deltas-absent` and the briefing's spec-sync block then stop reporting the epic. It removes the epic from that report only: its archived change still discharges other epics' obligations. Inverse: `--clear spec-deltas-waived` (the epic is reported again; the clear is announced) |
+| `--spec-deltas-waived "<why>"` | `specDeltasWaived` | records that a delivered change's archived spec deltas were **deliberately not applied** to the main specs (a change archived without applying its specs); the value IS the reason, so a blank one is refused. **Refused unless the epic is in the check's scope**: a delivered, openspec-lane epic whose change directory is archived (moved by the `openspec-archive-change` skill into its archived directory) (the refusal names that scope and writes nothing). A waiver is listed, never silent: the briefing and the `render` verb's output print `SPEC DELTAS WAIVED (N)` with the epic ids. `integrity`'s `delivered-epic-spec-deltas-absent` and the briefing's spec-sync block then stop reporting the epic. It removes the epic from that report only: its archived change still discharges other epics' obligations. Inverse: `--clear spec-deltas-waived` (the epic is reported again; the clear is announced) |
 | `--gate1-waived "<why>"` | `gate1Waived` | records that an openspec-lane epic was **deliberately activated without a passing Gate 1** (spec review); the value IS the reason, so a blank one is refused, and it is refused on a non-openspec epic. Read by the activation guard (see "Set the active epic"); pass it WITH `--status active` and one call waives and activates. Inverse: `--clear gate1-waived` re-arms the guard (a `--clear` in the same call as the activation also removes it before the check) |
 | `--external-updated-at <iso>` | `externalUpdatedAt` | the **tracker's own** timestamp, never a local clock — an ISO-8601 date-time WITH a zone (`…Z`, `…+00:00`, or Jira's `…+0000`); a bare date, a zoneless time or an impossible date is refused |
 | `--attribute-commit <sha>` | `attributedCommits` | **repeatable**, append-only, in landing order. Resolved at write time and stored as the FULL object name (`HEAD`, a short sha or an annotated tag records the commit it names now); a value that is not a commit in this clone refuses the whole invocation. A commit the array already holds (or one given twice in the call) is a **no-op**: exit 0, said on stderr, nothing written for it. Attributing a commit that turns a passing Gate 2 stale prints that, and names `--withdraw-commit` for lifecycle bookkeeping |
@@ -703,7 +703,7 @@ did) and never `3/5` (which would leave the archive gate refusing forever with n
 
 > **Stories and a task source count TOGETHER.** An epic's progress is the sum of its inline stories
 > and its checkbox source (a plan file, or an openspec change's `tasks.md` — the ARCHIVED one once
-> `/opsx:archive` has moved it); neither hides the other, so adding a story to an epic that has a
+> the `openspec-archive-change` skill has moved it); neither hides the other, so adding a story to an epic that has a
 > `tasks.md` leaves every task counted (the ratio then reads `items`). Where both parts hold open
 > work, the archive refusal names each part's remedy and says BOTH must be done — `--story <n>
 > --done` / `--wont-do` for the stories, ticking or the `<!-- pm:lifecycle -->` declaration for the
@@ -834,7 +834,7 @@ and `pop-detour` print a warning instead of refusing, because refusing would lea
 The refusal names `record-gate-review <id> --gate 1 --verdict pass --artifact <path>` and the deliberate way
 past it, `update-epic <id> --status active --gate1-waived "<why>"`. A STALE Gate 1 is not refused here;
 `integrity` reports it (`gate1-verdict-stale`). The engine has no "apply started" event, so activation is the
-nearest mechanical door; `/opsx:apply` itself is OpenSpec's and is not intercepted.
+nearest mechanical door; the `openspec-apply-change` skill itself is OpenSpec's and is not intercepted.
 
 **Moving the pointer off an epic that owes a reconcile warns and keeps the obligation.** Every verb
 that moves `.active` — `set-active`, `clear-active`, `update-epic`, `add-epic`/`add-many` creating
@@ -936,7 +936,7 @@ hold reads `unverifiable`, as before.
 
 **A `pass` requires evidence, and WHICH evidence depends on the gate.** Gate 2 requires both
 shas. Gate 1 requires `--artifact <path>` (repeatable) instead: Gate 1 is the spec review and runs
-*before* `/opsx:apply`, so at the moment its verdict is truthful there is no implementation range
+*before* the `openspec-apply-change` skill, so at the moment its verdict is truthful there is no implementation range
 in existence — demanding one produced a required field satisfiable only with a value of the wrong
 kind, and the artifact commits that got typed into it then read as an implementation range to
 every consumer that treats the field as one. A Gate 2 `fail` requires both too (a failing retrospective review still covered a range; the refusal names the missing flag), while a Gate 1 `fail` may omit them. A Gate 2 `fail` recorded without a range before this rule still loads unchanged.
@@ -951,7 +951,7 @@ reviewed artifact afterwards and the rendered Gate 1 cell reads `⚠ stale`; an 
 at record time gets no digest (said on stderr) and reads `⚠ unverifiable`; a verdict recorded before
 digests existed renders as it always did (never stale, never `⚠ unverifiable`) — absence of evidence is
 never staleness. A live change's `tasks.md` is a progress ledger: listed, never digested, so ticking a
-checkbox does not stale the verdict. `/opsx:archive` moving the
+checkbox does not stale the verdict. The `openspec-archive-change` skill moving the
 change under `archive/` is not an amendment: a recorded `<changeRoot>/<file>` path is found under
 its archive directory. Gate 1 staleness is a signal on `/pm:status` and the brief; it does not
 block an archive (only Gate 2 does). A verdict is corrected by RECORDING IT AGAIN — the write
@@ -1047,7 +1047,7 @@ bullet reached 3/15.
    where you cannot — the engine says so when an attribution turns the verdict stale, and
    `--withdraw-commit` undoes it.
 5. **Review a release's specs against each other.** Gate 1 and Gate 2 each take ONE CHANGE as
-   their unit, so nothing above them asks whether a release's specs AGREE. Before `/opsx:apply`
+   their unit, so nothing above them asks whether a release's specs AGREE. Before the `openspec-apply-change` skill runs
    on any release holding **two or more spec files** — counted FLAT across its member changes, so
    one change carrying six specs qualifies — and again after any round of concurrent amendment,
    dispatch FRESH-CONTEXT reviewers at the release's whole spec set (one under `standard`, two

@@ -20,7 +20,7 @@ Procedure:
    `proposal.md` and `tasks.md` in the paused change's directory (`changeRoot` from
    `openspec status --change <paused> --json`; by default `openspec/changes/<paused>/`), and its delta specs if present.
 2. Determine what the detour actually changed:
-   - the detour's archived delta specs (in its archived directory, where `/opsx:archive` moved it) (or its
+   - the detour's archived delta specs (in its archived directory, where the `openspec-archive-change` skill moved it) (or its
      proposal if not yet archived),
    - the real diff: `git log` and `git diff` for the detour's commits; inspect the touched
      source files and any shared interfaces/contracts.

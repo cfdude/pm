@@ -1,6 +1,6 @@
 ---
 name: cross-spec-review
-description: Review a release's specs AGAINST EACH OTHER before implementation — contradictions, double ownership, unmeetable requirements, gaps, vocabulary forks, and shared chokepoints. Gate 1 reviews one change at a time and structurally cannot find these. Use BEFORE /opsx:apply on any release holding 2+ spec files, after any concurrent amendment of several specs, and whenever a release bundles more than one capability. Triggers: "cross-spec review", "do the specs agree", "release-level gate", "review the specs together", "we have more than one spec".
+description: Review a release's specs AGAINST EACH OTHER before implementation — contradictions, double ownership, unmeetable requirements, gaps, vocabulary forks, and shared chokepoints. Gate 1 reviews one change at a time and structurally cannot find these. Use BEFORE the openspec-apply-change skill on any release holding 2+ spec files, after any concurrent amendment of several specs, and whenever a release bundles more than one capability. Triggers: "cross-spec review", "do the specs agree", "release-level gate", "review the specs together", "we have more than one spec".
 ---
 
 # Cross-spec review — the release-scope gate
@@ -14,7 +14,7 @@ reader can check what it covered.
 
 ## When this fires
 
-**Any release holding two or more spec files, before `/opsx:apply`.** The count is FLAT across the
+**Any release holding two or more spec files, before the `openspec-apply-change` skill.** The count is FLAT across the
 release's member changes: one change carrying six specs qualifies exactly as six changes carrying
 one spec each do. Also after any round of **concurrent amendment** — several agents editing
 interdependent specs in parallel is a distinct failure generator, and it is the case this gate was

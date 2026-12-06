@@ -1,0 +1,65 @@
+✖ 6.1 no shipped document names an /opsx: command (4.595709ms)
+✔ 6.1 the sweep DISCRIMINATES: any /opsx: command is found, a skill name is not (0.103208ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.874417
+
+✖ failing tests:
+
+test at scripts/test/sweeps/opsx-slash-shipped.test.mjs:45:1
+✖ 6.1 no shipped document names an /opsx: command (4.595709ms)
+  AssertionError [ERR_ASSERTION]: name the operation and its openspec-* skill (e.g. the openspec-archive-change skill), never /opsx:<op>
+  + actual - expected
+  
+  + [
+  +   'README.md:641  /opsx:apply',
+  +   'README.md:648  /opsx:apply',
+  +   'README.md:674  /opsx:archive',
+  +   'README.md:693  /opsx:archive',
+  +   'README.md:806  /opsx:archive',
+  +   'README.md:1274  /opsx:archive',
+  +   'README.md:1949  /opsx:onboard',
+  +   'README.md:1949  /opsx:verify',
+  +   'README.md:1949  /opsx:bulk-archive',
+  +   'agents/reconciler.md:23  /opsx:archive',
+  +   'commands/cross-spec-review.md:21  /opsx:apply',
+  +   'commands/epic.md:295  /opsx:archive',
+  +   'commands/epic.md:706  /opsx:archive',
+  +   'commands/epic.md:837  /opsx:apply',
+  +   'commands/epic.md:939  /opsx:apply',
+  +   'commands/epic.md:954  /opsx:archive',
+  +   'commands/epic.md:1050  /opsx:apply',
+  +   'commands/status.md:53  /opsx:archive',
+  +   'commands/status.md:60  /opsx:archive',
+  +   'commands/status.md:166  /opsx:archive',
+  +   'commands/status.md:194  /opsx:sync',
+  +   'commands/status.md:228  /opsx:archive',
+  +   'commands/status.md:529  /opsx:apply',
+  +   'commands/sync.md:102  /opsx:archive',
+  +   'commands/sync.md:119  /opsx:archive',
+  +   'commands/upgrade.md:246  /opsx:archive',
+  +   'skills/conductor/SKILL.md:24  /opsx:archive',
+  +   'skills/conductor/SKILL.md:554  /opsx:apply',
+  +   'skills/cross-spec-review/SKILL.md:3  /opsx:apply',
+  +   'skills/cross-spec-review/SKILL.md:17  /opsx:apply',
+  +   'skills/release-candidate/SKILL.md:131  /opsx:apply'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/robsherman/Documents/Repos/pm/scripts/test/sweeps/opsx-slash-shipped.test.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'README.md:641  /opsx:apply', 'README.md:648  /opsx:apply', 'README.md:674  /opsx:archive', 'README.md:693  /opsx:archive', 'README.md:806  /opsx:archive', 'README.md:1274  /opsx:archive', 'README.md:1949  /opsx:onboard', 'README.md:1949  /opsx:verify', 'README.md:1949  /opsx:bulk-archive', 'agents/reconciler.md:23  /opsx:archive', 'commands/cross-spec-review.md:21  /opsx:apply', 'commands/epic.md:295  /opsx:archive', 'commands/epic.md:706  /opsx:archive', 'commands/epic.md:837  /opsx:apply', 'commands/epic.md:939  /opsx:apply', 'commands/epic.md:954  /opsx:archive', 'commands/epic.md:1050  /opsx:apply', 'commands/status.md:53  /opsx:archive', 'commands/status.md:60  /opsx:archive', 'commands/status.md:166  /opsx:archive', 'commands/status.md:194  /opsx:sync', 'commands/status.md:228  /opsx:archive', 'commands/status.md:529  /opsx:apply', 'commands/sync.md:102  /opsx:archive', 'commands/sync.md:119  /opsx:archive', 'commands/upgrade.md:246  /opsx:archive', 'skills/conductor/SKILL.md:24  /opsx:archive', 'skills/conductor/SKILL.md:554  /opsx:apply', 'skills/cross-spec-review/SKILL.md:3  /opsx:apply', 'skills/cross-spec-review/SKILL.md:17  /opsx:apply', 'skills/release-candidate/SKILL.md:131  /opsx:apply' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
