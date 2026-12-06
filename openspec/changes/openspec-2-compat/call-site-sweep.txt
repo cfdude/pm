@@ -84,3 +84,4 @@ No unguarded sibling call site found. No code fixed under R.1.
 1. POLISH: retained /opsx: test literals have no recorded per-line reason (task 3.2 asked for it). Section 1 above is the derivation.
 2. POLISH: design/tasks line numbers (pmVersion, spawn, isDirectory, CLAUDE.md:348 expectation) are stale; the sets are right.
 3. NOTE: the design's "openspec-addenda.mjs:112 hasOpenspecDir stays" is superseded by 3.6's single predicate in tool-currency.mjs.
+4. DELIBERATE OMISSION (Gate 2 round 1): the shell scripts spell the record directory themselves and do not route through the resolver, e.g. scripts/agent-log.sh:15 (`dir="$root/.conductor/agent-logs"`). A shell script cannot import pm-paths.mjs; the .conductor literal is correct under the only layout 0.58.0 supports. Held for 0.59.0, with the layout-aware resolver work.
