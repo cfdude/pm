@@ -17899,14 +17899,14 @@
     }
   ],
   "detourStack": [],
-  "pmVersion": "0.57.0",
+  "pmVersion": "0.58.0",
   "tracker": {
     "system": "github-issues",
     "repo": "cfdude/pm",
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2592,
+  "revision": 2593,
   "reviewMode": "standard",
   "releases": [
     {
