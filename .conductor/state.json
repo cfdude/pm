@@ -14558,14 +14558,14 @@
       "id": "openspec-1-14-workflows-evaluation",
       "title": "Evaluate OpenSpec 1.14 workflows (new, continue, ff, bulk-archive, verify, onboard) against pm: where they overlap its gates, sync and archive handling, and what pm should instruct or leave alone",
       "priority": "P2",
-      "status": "paused",
+      "status": "archived",
       "role": "epic",
       "lane": "openspec",
       "links": [],
       "reconcileNeeded": false,
       "attributedCommits": [],
       "createdAt": "2026-10-07T00:23:56.798Z",
-      "touchedAt": "2026-12-03T21:19:51.590Z",
+      "touchedAt": "2026-12-11T23:56:53.565Z",
       "notes": [
         {
           "at": "2026-10-07T00:23:57.541Z",
@@ -14597,7 +14597,18 @@
         }
       ],
       "number": 1188,
-      "summary": "Check OpenSpec 1.14's new workflows against pm's gates, sync and archive, and decide what pm should instruct and what it should leave alone."
+      "summary": "Check OpenSpec 1.14's new workflows against pm's gates, sync and archive, and decide what pm should instruct and what it should leave alone.",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-11T23:56:53.557Z",
+        "reason": "pm 0.58.0 (PR #293, 2026-12-06) supports OpenSpec 2.x only; evaluating 1.14 workflows no longer applies. The narrowed scope (new/continue/ff workflows) moves with pm's own move to OpenSpec 2.x skills. Archived on Rob's instruction 2026-12-11."
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-11T23:56:53.556Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-11T23:56:53.557Z"
     },
     {
       "id": "gh-cfdude-pm-239",
@@ -18020,7 +18031,14 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:19.496Z",
       "number": 290,
-      "touchedAt": "2026-12-11T23:49:58.086Z"
+      "touchedAt": "2026-12-11T23:57:24.028Z",
+      "notes": [
+        {
+          "at": "2026-12-11T23:57:24.009Z",
+          "actor": "agent",
+          "text": "2026-12-11: retract-detour 57897e85 --reason ... (WITHOUT --minimal) retracted the AUTO-DETOUR row. The real gap is narrower: the --minimal refusal does not say that dropping --minimal retracts automatic rows. Second ask (hook skips commits attributed in-session) stands; see gh-cfdude-pm-264."
+        }
+      ]
     },
     {
       "id": "gh-cfdude-pm-289",
@@ -18379,7 +18397,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2624,
+  "revision": 2629,
   "reviewMode": "standard",
   "releases": [
     {
@@ -19495,6 +19513,9 @@
           ],
           "reviewer": "opus fresh-context 2026-11-12, round 2 over this change's 4 specs and the 9 project-boards specs; one Critical (round 1) and all Important fixed, no unresolved contradiction"
         }
+      },
+      "delivered": {
+        "recordedAt": "2026-12-11T23:56:54.948Z"
       }
     },
     {
@@ -19620,6 +19641,9 @@
           ],
           "reviewer": "Round 2 cross-spec re-review of the five 0.58.0 openspec-2-compat specs: both round-1 BLOCKS resolved, no new contradiction, item 9 748 bytes now and 749 after against the 750 cap; pass with six POLISH items folded into tasks.md"
         }
+      },
+      "delivered": {
+        "recordedAt": "2026-12-11T23:56:56.314Z"
       }
     },
     {
@@ -19683,8 +19707,8 @@
     "nextCriterion": 1
   },
   "releasePlan": {
-    "here": "0.55.0",
-    "hereText": "0.55.0: project-boards is built and past Gate 2 (mission, milestone, release plan fields, boards). Docs, version bump, changelog and archive remain.",
-    "nextText": "Finish docs and V.1-V.4, archive project-boards, cut 0.55.0, then settle 0.54.0 after its section 7 re-check; 0.56.0 is the taxonomy."
+    "here": "0.58.0",
+    "hereText": "0.58.0 shipped 2026-12-06 (OpenSpec 2.x only). State re-verified after the history loss; 23 issues mirrored 2026-12-11.",
+    "nextText": "Triage untriaged epics; move pm's own repo to OpenSpec 2.x skills; then 0.59.0 pm-folder-consolidation (.conductor/ to .pm/)."
   }
 }
