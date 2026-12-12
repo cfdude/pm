@@ -10931,7 +10931,7 @@
       "id": "gh-cfdude-pm-208",
       "title": "Offer the pm:refused <class> marker convention to repos using pm, so their quoted pm commands are checked against the engine",
       "priority": "P3",
-      "status": "untriaged",
+      "status": "later",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -10941,9 +10941,17 @@
       "externalUpdatedAt": "2026-09-17T11:31:30Z",
       "attributedCommits": [],
       "createdAt": "2026-09-17T11:31:38.757Z",
-      "touchedAt": "2026-11-12T19:09:19.595Z",
+      "touchedAt": "2026-12-12T00:09:16.339Z",
       "number": 208,
-      "summary": "Offer repos using pm the pm:refused <class> marker so their quoted pm commands are checked against the engine."
+      "summary": "Offer repos using pm the pm:refused <class> marker so their quoted pm commands are checked against the engine.",
+      "kind": "initiative-work",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:16.325Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): later, backlog"
+        }
+      ]
     },
     {
       "id": "registry-bound-poison-sweep-practice",
@@ -15255,9 +15263,9 @@
       "id": "gh-cfdude-pm-253",
       "title": "Conductor-level concurrency guard: serialise test-running hooks across agents in one repo",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "later",
       "role": "epic",
-      "lane": "superpowers",
+      "lane": "openspec",
       "links": [],
       "reconcileNeeded": false,
       "externalId": "253",
@@ -15265,16 +15273,22 @@
       "externalUpdatedAt": "2026-10-17T07:44:57Z",
       "attributedCommits": [],
       "createdAt": "2026-10-17T12:41:39.273Z",
-      "touchedAt": "2026-11-12T19:08:59.414Z",
+      "touchedAt": "2026-12-12T00:09:21.602Z",
       "notes": [
         {
           "at": "2026-10-17T12:41:40.170Z",
           "actor": "agent",
           "text": "lane: superpowers not (none) — suggest-lane returned null; engine behaviour change, tie-break away from claude-code"
+        },
+        {
+          "at": "2026-12-12T00:09:21.597Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): later, backlog"
         }
       ],
       "number": 253,
-      "summary": "Serialise hooks that run tests across agents in one repo, so parallel agents do not all run the suite at once."
+      "summary": "Serialise hooks that run tests across agents in one repo, so parallel agents do not all run the suite at once.",
+      "kind": "health"
     },
     {
       "id": "gh-cfdude-pm-252",
@@ -15489,7 +15503,7 @@
       "id": "gh-cfdude-pm-250",
       "title": "Spend guard: distinguish converging review loops and support a scoped confirmation round",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "later",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -15499,16 +15513,22 @@
       "externalUpdatedAt": "2026-10-14T22:56:08Z",
       "attributedCommits": [],
       "createdAt": "2026-10-17T12:41:44.228Z",
-      "touchedAt": "2026-11-12T19:08:58.347Z",
+      "touchedAt": "2026-12-12T00:09:20.262Z",
       "notes": [
         {
           "at": "2026-10-17T12:41:45.057Z",
           "actor": "agent",
           "text": "lane: superpowers not (none) — suggest-lane returned null; engine behaviour change, tie-break away from claude-code"
+        },
+        {
+          "at": "2026-12-12T00:09:20.258Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): later, backlog"
         }
       ],
       "number": 250,
-      "summary": "The spend guard should tell a converging review loop from a stuck one and allow one scoped confirmation round."
+      "summary": "The spend guard should tell a converging review loop from a stuck one and allow one scoped confirmation round.",
+      "kind": "initiative-work"
     },
     {
       "id": "gh-cfdude-pm-249",
@@ -15802,8 +15822,8 @@
     {
       "id": "gh-cfdude-pm-247",
       "title": "Record what a blocked epic waits on when it is not another epic",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "later",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -15813,16 +15833,22 @@
       "externalUpdatedAt": "2026-10-14T22:02:30Z",
       "attributedCommits": [],
       "createdAt": "2026-10-17T12:41:49.147Z",
-      "touchedAt": "2026-11-12T19:08:57.291Z",
+      "touchedAt": "2026-12-12T00:09:18.997Z",
       "notes": [
         {
           "at": "2026-10-17T12:41:49.973Z",
           "actor": "agent",
           "text": "lane: superpowers not (none) — suggest-lane returned null; engine behaviour change, tie-break away from claude-code"
+        },
+        {
+          "at": "2026-12-12T00:09:18.990Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): later, backlog"
         }
       ],
       "number": 247,
-      "summary": "Let an epic record what it is blocked on when that is not another epic."
+      "summary": "Let an epic record what it is blocked on when that is not another epic.",
+      "kind": "initiative-work"
     },
     {
       "id": "gh-cfdude-pm-246",
@@ -15895,8 +15921,8 @@
     {
       "id": "gh-cfdude-pm-245",
       "title": "rename-epic verb (and accept notes in add-many entries)",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "later",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -15906,16 +15932,22 @@
       "externalUpdatedAt": "2026-10-14T22:02:27Z",
       "attributedCommits": [],
       "createdAt": "2026-10-17T12:41:52.437Z",
-      "touchedAt": "2026-11-12T19:08:56.234Z",
+      "touchedAt": "2026-12-12T00:09:17.748Z",
       "notes": [
         {
           "at": "2026-10-17T12:41:53.240Z",
           "actor": "agent",
           "text": "lane: superpowers not (none) — suggest-lane returned null; engine behaviour change, tie-break away from claude-code"
+        },
+        {
+          "at": "2026-12-12T00:09:17.744Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): later, backlog"
         }
       ],
       "number": 245,
-      "summary": "Add a rename-epic verb, and let add-many entries carry notes."
+      "summary": "Add a rename-epic verb, and let add-many entries carry notes.",
+      "kind": "initiative-work"
     },
     {
       "id": "gh-cfdude-pm-243",
@@ -16092,10 +16124,10 @@
     {
       "id": "gh-cfdude-pm-241",
       "title": "Parallel epic branches conflict on state.json / PROJECT.md / render-stamp.json; no verb or merge driver to resolve",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P1",
+      "status": "queued",
       "role": "epic",
-      "lane": "superpowers",
+      "lane": "openspec",
       "links": [],
       "reconcileNeeded": false,
       "externalId": "241",
@@ -16103,16 +16135,24 @@
       "externalUpdatedAt": "2026-10-13T14:02:17Z",
       "attributedCommits": [],
       "createdAt": "2026-10-17T12:41:57.292Z",
-      "touchedAt": "2026-11-12T19:08:55.169Z",
+      "touchedAt": "2026-12-12T00:08:19.230Z",
       "notes": [
         {
           "at": "2026-10-17T12:41:58.097Z",
           "actor": "agent",
           "text": "lane: superpowers not (none) — suggest-lane returned null; engine behaviour change, tie-break away from claude-code"
+        },
+        {
+          "at": "2026-12-12T00:08:17.850Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
         }
       ],
       "number": 241,
-      "summary": "Parallel epic branches conflict on state.json, PROJECT.md and render-stamp.json, and there is no verb or merge driver to resolve it."
+      "summary": "Parallel epic branches conflict on state.json, PROJECT.md and render-stamp.json, and there is no verb or merge driver to resolve it.",
+      "kind": "health",
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:19.224Z"
     },
     {
       "id": "release-0-53-0-cut",
@@ -16237,7 +16277,7 @@
       "id": "gh-cfdude-pm-254",
       "title": "Release close step does not follow a superseded epic to the epic that delivered it, leaving tracker issues open",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16247,22 +16287,30 @@
       "externalUpdatedAt": "2026-10-17T12:43:17Z",
       "attributedCommits": [],
       "createdAt": "2026-10-23T04:24:32.655Z",
-      "touchedAt": "2026-11-12T19:09:00.544Z",
+      "touchedAt": "2026-12-12T00:08:49.962Z",
       "notes": [
         {
           "at": "2026-10-23T04:24:40.502Z",
           "actor": "agent",
           "text": "lane: superpowers not (no route) — engine behavior change, 2-8h, single subsystem; triage found no duplicate"
+        },
+        {
+          "at": "2026-12-12T00:08:48.601Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
         }
       ],
       "number": 254,
-      "summary": "When a release closes, follow a superseded epic to the epic that delivered it, so its tracker issues do not stay open."
+      "summary": "When a release closes, follow a superseded epic to the epic that delivered it, so its tracker issues do not stay open.",
+      "kind": "health",
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:08:49.956Z"
     },
     {
       "id": "gh-cfdude-pm-255",
       "title": "gate-guard re-arms 'owes a tracker refresh' after every attribute-commit on a tracker-linked epic, and blocks the next write",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P1",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16272,22 +16320,35 @@
       "externalUpdatedAt": "2026-10-20T06:26:11Z",
       "attributedCommits": [],
       "createdAt": "2026-10-23T04:24:34.688Z",
-      "touchedAt": "2026-11-12T19:09:01.659Z",
+      "touchedAt": "2026-12-12T00:09:34.762Z",
       "notes": [
         {
           "at": "2026-10-23T04:24:42.587Z",
           "actor": "agent",
           "text": "lane: superpowers not (no route) — engine behavior change, 2-8h, single subsystem; triage found no duplicate"
+        },
+        {
+          "at": "2026-12-12T00:08:20.651Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        },
+        {
+          "at": "2026-12-12T00:09:34.750Z",
+          "actor": "agent",
+          "text": "unverified on 0.58.0: reproduce first; if it reproduces it may justify a patch before 0.59.0"
         }
       ],
       "number": 255,
-      "summary": "gate-guard asks for a tracker refresh again after every attribute-commit on a tracker-linked epic, and then blocks the next write."
+      "summary": "gate-guard asks for a tracker refresh again after every attribute-commit on a tracker-linked epic, and then blocks the next write.",
+      "kind": "health",
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:22.021Z"
     },
     {
       "id": "gh-cfdude-pm-256",
       "title": "An openspec epic can build for a week with no Gate 1 verdict on record; nothing flags it until set-active",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16297,16 +16358,24 @@
       "externalUpdatedAt": "2026-10-20T22:07:02Z",
       "attributedCommits": [],
       "createdAt": "2026-10-23T04:24:38.029Z",
-      "touchedAt": "2026-11-12T19:09:02.781Z",
+      "touchedAt": "2026-12-12T00:08:24.787Z",
       "notes": [
         {
           "at": "2026-10-23T04:24:44.404Z",
           "actor": "agent",
           "text": "lane: superpowers not (no route) — engine behavior change, 2-8h, single subsystem; triage found no duplicate"
+        },
+        {
+          "at": "2026-12-12T00:08:23.414Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
         }
       ],
       "number": 256,
-      "summary": "An openspec epic can build for a week with no Gate 1 verdict recorded; nothing flags it until set-active."
+      "summary": "An openspec epic can build for a week with no Gate 1 verdict recorded; nothing flags it until set-active.",
+      "kind": "health",
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:24.770Z"
     },
     {
       "id": "fresh-session-and-model-per-role-dispatch",
@@ -16515,7 +16584,7 @@
       "id": "gh-cfdude-pm-266",
       "title": "OpenSpec drift HOLD names every unarchived change, including ones with no build progress, so the update is held indefinitely",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16525,51 +16594,104 @@
       "externalUpdatedAt": "2026-11-02T17:30:45Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:15.560Z",
-      "touchedAt": "2026-11-12T19:09:11.817Z",
+      "touchedAt": "2026-12-12T00:06:55.749Z",
       "number": 266,
-      "summary": "The OpenSpec drift hold lists every unarchived change, even ones with no build progress, so the update is held indefinitely."
+      "summary": "The OpenSpec drift hold lists every unarchived change, even ones with no build progress, so the update is held indefinitely.",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:06:55.736Z",
+        "reason": "The OpenSpec drift check and its HOLD were removed in 0.58.0 (scripts/lib/tool-currency.mjs header, openspec-2-compat 3.3)."
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:06:55.735Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:06:55.736Z"
     },
     {
       "id": "gh-cfdude-pm-265",
       "title": "add-epic accepts repeated --notes but silently keeps only the last one",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P1",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
-      "links": [],
+      "links": [
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-289",
+          "reason": "same parser root cause: a repeated value flag keeps only the last value"
+        }
+      ],
       "reconcileNeeded": false,
       "externalId": "265",
       "externalUrl": "https://github.com/cfdude/pm/issues/265",
       "externalUpdatedAt": "2026-11-01T15:49:37Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:16.627Z",
-      "touchedAt": "2026-11-12T19:09:10.700Z",
+      "touchedAt": "2026-12-12T00:08:30.304Z",
       "number": 265,
-      "summary": "add-epic accepts repeated --notes but silently keeps only the last."
+      "summary": "add-epic accepts repeated --notes but silently keeps only the last.",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:28.899Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:30.298Z"
     },
     {
       "id": "gh-cfdude-pm-264",
       "title": "Auto-detour logs an epic's own fix commits (already attributed or naming an epic task) as detours; retracted 6 times in one epic",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P1",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
-      "links": [],
+      "links": [
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-260",
+          "reason": "same auto-detour classifier: dedupes same-kind rows only"
+        },
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-274",
+          "reason": "same bookkeeping predicate decides attribution nudges and auto-detours"
+        },
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-290",
+          "reason": "auto-detour mislabels; retract works without --minimal, the --minimal refusal should say so"
+        }
+      ],
       "reconcileNeeded": false,
       "externalId": "264",
       "externalUrl": "https://github.com/cfdude/pm/issues/264",
       "externalUpdatedAt": "2026-11-17T20:05:38Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:17.569Z",
-      "touchedAt": "2026-12-11T23:50:01.924Z",
+      "touchedAt": "2026-12-12T00:08:27.535Z",
       "number": 264,
-      "summary": "Auto-detour logs an epic's own fix commits as detours; one epic had to retract it 6 times."
+      "summary": "Auto-detour logs an epic's own fix commits as detours; one epic had to retract it 6 times.",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:26.140Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:27.513Z"
     },
     {
       "id": "gh-cfdude-pm-263",
       "title": "Delta authoring: a MODIFIED block that drops a scenario is refused; pm guidance never mentions REMOVED plus ADDED under a new name",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16579,9 +16701,19 @@
       "externalUpdatedAt": "2026-10-31T13:24:54Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:18.505Z",
-      "touchedAt": "2026-11-12T19:09:08.477Z",
+      "touchedAt": "2026-12-12T00:08:55.415Z",
       "number": 263,
-      "summary": "A MODIFIED delta that drops a scenario is refused, and pm guidance never mentions the REMOVED-plus-ADDED route under a new name."
+      "summary": "A MODIFIED delta that drops a scenario is refused, and pm guidance never mentions the REMOVED-plus-ADDED route under a new name.",
+      "kind": "initiative-work",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:54.039Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:08:55.406Z"
     },
     {
       "id": "gh-cfdude-pm-262",
@@ -16670,7 +16802,7 @@
       "id": "gh-cfdude-pm-261",
       "title": "The pm:lifecycle marker now collides with /opsx:verify too, not just openspec validate --archived",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16680,15 +16812,26 @@
       "externalUpdatedAt": "2026-10-28T17:28:06Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:20.352Z",
-      "touchedAt": "2026-11-12T19:09:06.139Z",
+      "touchedAt": "2026-12-12T00:06:54.239Z",
       "number": 261,
-      "summary": "The pm:lifecycle task marker now also trips /opsx:verify, not only openspec validate --archived."
+      "summary": "The pm:lifecycle task marker now also trips /opsx:verify, not only openspec validate --archived.",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-12-12T00:06:54.235Z",
+        "reason": "Fixed: the OpenSpec addenda guardrail in scripts/lib/openspec-addenda.mjs:37 tells agents the verify skill's CRITICAL on pm:lifecycle tasks is a false positive (shipped 0.57.0, #262)."
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:06:54.234Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:06:54.235Z"
     },
     {
       "id": "gh-cfdude-pm-260",
       "title": "Auto-detour re-logs a commit already recorded by a manual log-detour",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16698,15 +16841,26 @@
       "externalUpdatedAt": "2026-10-27T15:14:43Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:21.307Z",
-      "touchedAt": "2026-11-12T19:09:05.026Z",
+      "touchedAt": "2026-12-12T00:07:32.363Z",
       "number": 260,
-      "summary": "The auto-detour hook logs a commit again when a manual log-detour already recorded it."
+      "summary": "The auto-detour hook logs a commit again when a manual log-detour already recorded it.",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:32.355Z",
+        "reason": "Consolidated into gh-cfdude-pm-264 (#264): same auto-detour classifier: dedupes same-kind rows only"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:32.354Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:32.355Z"
     },
     {
       "id": "gh-cfdude-pm-259",
       "title": "feature: update-epic --unlink <type>:<epic> to remove one link",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -16716,9 +16870,19 @@
       "externalUpdatedAt": "2026-10-23T15:57:39Z",
       "attributedCommits": [],
       "createdAt": "2026-11-03T16:08:22.247Z",
-      "touchedAt": "2026-11-12T19:09:03.896Z",
+      "touchedAt": "2026-12-12T00:08:52.671Z",
       "number": 259,
-      "summary": "Add update-epic --unlink <type>:<epic> so a single link can be removed."
+      "summary": "Add update-epic --unlink <type>:<epic> so a single link can be removed.",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:51.324Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:08:52.666Z"
     },
     {
       "id": "mission-anti-spawn-rule",
@@ -17539,15 +17703,21 @@
           "at": "2026-11-23T04:23:05.007Z",
           "actor": "agent",
           "text": "release 2 of 3 (.conductor/ -> .pm/, engine reads both, writes new, rename auto-committed)"
+        },
+        {
+          "at": "2026-12-12T00:09:36.083Z",
+          "actor": "agent",
+          "text": "0.58.0 did not mark machine-local paths local:true in scripts/lib/pm-paths.mjs as design-0.58.0 recommended; do it here. Also carry #288 part 2 (stage .conductor/ deletions in the rename commit) and treat #241 (state.json conflicts across branches) as a design input: the rename commit conflicts with every branch cut before it."
         }
       ],
       "attributedCommits": [],
       "createdAt": "2026-11-12T19:07:37.024Z",
       "number": 1208,
-      "touchedAt": "2026-11-23T04:28:49.696Z",
+      "touchedAt": "2026-12-12T00:09:45.226Z",
       "planPath": "docs/superpowers/plans/2026-11-17-openspec-2-upgrade/plan.md",
       "release": "0.59.0",
-      "releaseJoinedAt": "2026-11-23T04:23:15.015Z"
+      "releaseJoinedAt": "2026-11-23T04:23:15.015Z",
+      "kind": "initiative-work"
     },
     {
       "id": "openspec-2-compat",
@@ -17790,10 +17960,11 @@
       "attributedCommits": [],
       "createdAt": "2026-11-23T04:23:02.851Z",
       "number": 1210,
-      "touchedAt": "2026-11-23T04:23:16.081Z",
+      "touchedAt": "2026-12-12T00:09:46.610Z",
       "whyNow": "Per-repo copies of pm cause the fleet-upgrade problem; global install removes it.",
       "release": "0.60.0",
-      "releaseJoinedAt": "2026-11-23T04:23:16.076Z"
+      "releaseJoinedAt": "2026-11-23T04:23:16.076Z",
+      "kind": "initiative-work"
     },
     {
       "id": "pm-session-start-maintenance",
@@ -17822,10 +17993,11 @@
       "attributedCommits": [],
       "createdAt": "2026-11-23T04:23:03.912Z",
       "number": 1211,
-      "touchedAt": "2026-11-23T04:23:16.081Z",
+      "touchedAt": "2026-12-12T00:09:47.952Z",
       "whyNow": "Manual /pm:upgrade across 26 repos is the measured cost this removes.",
       "release": "0.60.0",
-      "releaseJoinedAt": "2026-11-23T04:23:16.076Z"
+      "releaseJoinedAt": "2026-11-23T04:23:16.076Z",
+      "kind": "initiative-work"
     },
     {
       "id": "release-0-57-0-cut",
@@ -17912,7 +18084,7 @@
       "id": "gh-cfdude-pm-296",
       "title": "triage/suggest-lane return lane: null without laneRouting; fall back to default routing",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -17924,13 +18096,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:12.860Z",
       "number": 296,
-      "touchedAt": "2026-12-11T23:49:12.866Z"
+      "touchedAt": "2026-12-12T00:09:14.968Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:13.523Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:09:14.955Z"
     },
     {
       "id": "gh-cfdude-pm-295",
       "title": "Archive gate counts a review checklist in planPath as outstanding tasks",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -17942,13 +18124,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:14.230Z",
       "number": 295,
-      "touchedAt": "2026-12-11T23:49:14.235Z"
+      "touchedAt": "2026-12-12T00:09:12.144Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:10.692Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:09:12.128Z"
     },
     {
       "id": "gh-cfdude-pm-294",
       "title": "update-epic archive reports a recorded outcome as both present and absent (.disposition vs .outcome)",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P1",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -17960,13 +18152,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:15.580Z",
       "number": 294,
-      "touchedAt": "2026-12-11T23:49:15.585Z"
+      "touchedAt": "2026-12-12T00:08:47.283Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:45.926Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:47.275Z"
     },
     {
       "id": "gh-cfdude-pm-292",
       "title": "integrity: gate-recorded-as-bookkeeping ARM 2 fires on a legitimate Gate 1 re-record after tasks.md ticks (#286)",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -17989,13 +18191,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:16.922Z",
       "number": 292,
-      "touchedAt": "2026-12-11T23:49:53.077Z"
+      "touchedAt": "2026-12-12T00:07:57.428Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:57.422Z",
+        "reason": "Consolidated into gh-cfdude-pm-280 (#280): same integrity ARM 2 60s rule with no batch exemption"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:57.422Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:57.423Z"
     },
     {
       "id": "gh-cfdude-pm-291",
       "title": "No verb lists historical pm versions from plugin.json history (version list hand-built)",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18007,13 +18220,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:18.218Z",
       "number": 291,
-      "touchedAt": "2026-12-11T23:49:18.223Z"
+      "touchedAt": "2026-12-12T00:09:09.388Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:07.988Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:09:09.373Z"
     },
     {
       "id": "gh-cfdude-pm-290",
       "title": "retract-detour cannot retract an AUTO-DETOUR row (only MINIMAL rows)",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -18031,20 +18254,31 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:19.496Z",
       "number": 290,
-      "touchedAt": "2026-12-11T23:57:24.028Z",
+      "touchedAt": "2026-12-12T00:07:41.809Z",
       "notes": [
         {
           "at": "2026-12-11T23:57:24.009Z",
           "actor": "agent",
           "text": "2026-12-11: retract-detour 57897e85 --reason ... (WITHOUT --minimal) retracted the AUTO-DETOUR row. The real gap is narrower: the --minimal refusal does not say that dropping --minimal retracts automatic rows. Second ask (hook skips commits attributed in-session) stands; see gh-cfdude-pm-264."
         }
-      ]
+      ],
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:41.804Z",
+        "reason": "Consolidated into gh-cfdude-pm-264 (#264): auto-detour mislabels; retract works without --minimal, the --minimal refusal should say so"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:41.803Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:41.805Z"
     },
     {
       "id": "gh-cfdude-pm-289",
       "title": "release --unmember (repeatable) applies only the last value",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -18062,13 +18296,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:20.755Z",
       "number": 289,
-      "touchedAt": "2026-12-11T23:49:56.831Z"
+      "touchedAt": "2026-12-12T00:07:46.762Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:46.757Z",
+        "reason": "Consolidated into gh-cfdude-pm-265 (#265): same parser root cause: a repeated value flag keeps only the last value"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:46.756Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:46.757Z"
     },
     {
       "id": "gh-cfdude-pm-288",
       "title": "Floor item 9: actors above the review tier should escalate to the user; 0.59.0 migration commit pathspec",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -18086,20 +18331,33 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:22.028Z",
       "number": 288,
-      "touchedAt": "2026-12-11T23:49:55.579Z",
+      "touchedAt": "2026-12-12T00:09:32.151Z",
       "notes": [
         {
           "at": "2026-12-11T23:49:55.574Z",
           "actor": "agent",
           "text": "part 1 (floor item 9 'at or above that tier') shipped in 0.58.0 per CHANGELOG; part 2 open"
+        },
+        {
+          "at": "2026-12-12T00:08:43.173Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        },
+        {
+          "at": "2026-12-12T00:09:32.144Z",
+          "actor": "agent",
+          "text": "part 1 shipped 0.58.0 (scripts/lib/rules.mjs:481,488); part 2 = the rename auto-commit must stage the .conductor/ deletions (design-0.58.0.md:210) — build inside pm-folder-consolidation, close #288 when 0.59.0 ships"
         }
-      ]
+      ],
+      "kind": "health",
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:44.586Z"
     },
     {
       "id": "gh-cfdude-pm-286",
       "title": "Ticking a tasks.md checkbox stales the Gate 1 verdict and blocks certify",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18111,13 +18369,28 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:23.290Z",
       "number": 286,
-      "touchedAt": "2026-12-11T23:49:23.295Z"
+      "touchedAt": "2026-12-12T00:09:33.466Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:40.362Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        },
+        {
+          "at": "2026-12-12T00:09:33.459Z",
+          "actor": "agent",
+          "text": "likely already fixed: tasks.md exempt from Gate 1 artifact hashing since 0.51.0 (scripts/lib/gate-artifact-evidence.mjs:41,114); a probe showed no stale finding. Verify with certify 9.14, then close."
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:41.774Z"
     },
     {
       "id": "gh-cfdude-pm-285",
       "title": "update-epic / record-gate-review rewrite the managed block of CLAUDE.md on every write verb, leaving an unrelated working-tree change to revert before each commit",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18129,15 +18402,25 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:24.588Z",
       "number": 285,
-      "touchedAt": "2026-12-11T23:49:24.593Z"
+      "touchedAt": "2026-12-12T00:09:06.574Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:05.148Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:09:06.567Z"
     },
     {
       "id": "gh-cfdude-pm-284",
       "title": "Release candidate: no attribution rule for cross-member regenerated-docs, tick and lessons commits",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
-      "lane": "superpowers",
+      "lane": "decision",
       "links": [
         {
           "type": "relates-to",
@@ -18148,6 +18431,11 @@
           "type": "relates-to",
           "epic": "gh-cfdude-pm-274",
           "reason": "attribution exclusions"
+        },
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-279",
+          "reason": "who attributes which commits; agent-startup.md already says the orchestrator does"
         }
       ],
       "reconcileNeeded": false,
@@ -18158,13 +18446,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:25.912Z",
       "number": 284,
-      "touchedAt": "2026-12-11T23:50:00.618Z"
+      "touchedAt": "2026-12-12T00:09:03.812Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:02.419Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:09:03.804Z"
     },
     {
       "id": "gh-cfdude-pm-281",
       "title": "feature: drift check compares only generatedBy stamps, so an edited-but-current repo gets no report",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18176,13 +18474,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:27.187Z",
       "number": 281,
-      "touchedAt": "2026-12-11T23:49:27.192Z"
+      "touchedAt": "2026-12-12T00:06:57.167Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:06:57.158Z",
+        "reason": "The generatedBy drift check this extends was removed in 0.58.0 (scripts/lib/tool-currency.mjs header); pm no longer reads OpenSpec-generated files."
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:06:57.157Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:06:57.158Z"
     },
     {
       "id": "gh-cfdude-pm-280",
       "title": "bug: integrity gate-recorded-as-bookkeeping fires when gates were recorded in one batch after reviews hours apart",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -18190,6 +18499,11 @@
           "type": "relates-to",
           "epic": "gh-cfdude-pm-286",
           "reason": "Gate 1 re-record pressure comes from #286"
+        },
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-292",
+          "reason": "same integrity ARM 2 60s rule with no batch exemption"
         }
       ],
       "reconcileNeeded": false,
@@ -18200,13 +18514,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:28.534Z",
       "number": 280,
-      "touchedAt": "2026-12-11T23:49:54.282Z"
+      "touchedAt": "2026-12-12T00:08:38.931Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:37.455Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:38.918Z"
     },
     {
       "id": "gh-cfdude-pm-279",
       "title": "bug: .claude/agent-startup.md says an agent never runs update-epic, but briefs need --attribute-commit after each commit",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "decision",
       "links": [],
@@ -18218,13 +18542,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:29.896Z",
       "number": 279,
-      "touchedAt": "2026-12-11T23:49:29.901Z"
+      "touchedAt": "2026-12-12T00:08:02.545Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:08:02.539Z",
+        "reason": "Consolidated into gh-cfdude-pm-284 (#284): who attributes which commits; agent-startup.md already says the orchestrator does"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:08:02.538Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:08:02.539Z"
     },
     {
       "id": "gh-cfdude-pm-278",
       "title": "feature: a docs-only commit costs a full functional certify (about 8 minutes)",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18236,13 +18571,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:31.164Z",
       "number": 278,
-      "touchedAt": "2026-12-11T23:49:31.169Z"
+      "touchedAt": "2026-12-12T00:09:00.987Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:59.602Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:09:00.969Z"
     },
     {
       "id": "gh-cfdude-pm-276",
       "title": "project-boards skill: no method to seed more than 50 artifact-database docs",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "later",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18254,16 +18599,30 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:32.446Z",
       "number": 276,
-      "touchedAt": "2026-12-11T23:49:32.452Z"
+      "touchedAt": "2026-12-12T00:09:22.994Z",
+      "kind": "initiative-work",
+      "notes": [
+        {
+          "at": "2026-12-12T00:09:22.989Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): later, backlog"
+        }
+      ]
     },
     {
       "id": "gh-cfdude-pm-275",
       "title": "Cross-spec review resolves an epic's OpenSpec change by epic id and ignores specPath",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P1",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
-      "links": [],
+      "links": [
+        {
+          "type": "supersedes",
+          "epic": "gh-cfdude-pm-273",
+          "reason": "same OpenSpec change-resolution root (epic id vs specPath vs change dir)"
+        }
+      ],
       "reconcileNeeded": false,
       "summary": "Cross-spec review and sync resolve an epic's OpenSpec change by epic id and ignore specPath: 0 specs found and a phantom epic re-added each sync.",
       "externalId": "275",
@@ -18272,13 +18631,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:33.683Z",
       "number": 275,
-      "touchedAt": "2026-12-11T23:49:33.688Z"
+      "touchedAt": "2026-12-12T00:08:36.022Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:34.605Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:36.016Z"
     },
     {
       "id": "gh-cfdude-pm-274",
       "title": "PostToolUse commit hook asks to attribute commits that are excluded by design (docs, lessons, archive)",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18290,13 +18659,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:34.938Z",
       "number": 274,
-      "touchedAt": "2026-12-11T23:49:34.943Z"
+      "touchedAt": "2026-12-12T00:07:37.451Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:37.442Z",
+        "reason": "Consolidated into gh-cfdude-pm-264 (#264): same bookkeeping predicate decides attribution nudges and auto-detours"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:37.441Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:37.442Z"
     },
     {
       "id": "gh-cfdude-pm-273",
       "title": "friction: update-epic --spec refuses an OpenSpec change directory",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18308,13 +18688,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:36.199Z",
       "number": 273,
-      "touchedAt": "2026-12-11T23:49:36.204Z"
+      "touchedAt": "2026-12-12T00:07:51.374Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:51.361Z",
+        "reason": "Consolidated into gh-cfdude-pm-275 (#275): same OpenSpec change-resolution root (epic id vs specPath vs change dir)"
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:51.360Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:51.361Z"
     },
     {
       "id": "gh-cfdude-pm-272",
       "title": "bug: set-active bypasses the Gate 1 check that update-epic --status active enforces",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "superpowers",
       "links": [
@@ -18332,13 +18723,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:37.430Z",
       "number": 272,
-      "touchedAt": "2026-12-11T23:49:59.354Z"
+      "touchedAt": "2026-12-12T00:06:58.808Z",
+      "disposition": {
+        "outcome": "delivered",
+        "recordedAt": "2026-12-12T00:06:58.802Z",
+        "reason": "Fixed: set-active refuses an openspec epic with no Gate 1 verdict (scripts/lib/active-pointer.mjs:125-127, gate1ActivationRefusal). Remaining gap (attribute-commit with no Gate 1) is gh-cfdude-pm-256."
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:06:58.801Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:06:58.802Z"
     },
     {
       "id": "gh-cfdude-pm-271",
       "title": "release ids reject uppercase; error should suggest the lowercase form and docs should say so",
-      "priority": "P2",
-      "status": "untriaged",
+      "priority": "P3",
+      "status": "queued",
       "role": "epic",
       "lane": "claude-code",
       "links": [],
@@ -18350,13 +18752,23 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:38.695Z",
       "number": 271,
-      "touchedAt": "2026-12-11T23:49:38.701Z"
+      "touchedAt": "2026-12-12T00:08:58.183Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:56.791Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.60.0"
+        }
+      ],
+      "release": "0.60.0",
+      "releaseJoinedAt": "2026-12-12T00:08:58.177Z"
     },
     {
       "id": "gh-cfdude-pm-268",
       "title": "release records lack planning fields (theme, scope, exit, size, status) and a 'we are here' marker",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "archived",
       "role": "epic",
       "lane": "openspec",
       "links": [],
@@ -18368,13 +18780,24 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:39.982Z",
       "number": 268,
-      "touchedAt": "2026-12-11T23:49:39.987Z"
+      "touchedAt": "2026-12-12T00:07:04.869Z",
+      "disposition": {
+        "outcome": "superseded",
+        "recordedAt": "2026-12-12T00:07:04.863Z",
+        "reason": "Built under other epics: project-boards (0.55.0) and release-planning-taxonomy (0.56.0) added release --theme/--rationale/--exit/--size/--order, derived plan status, and release here --text/--next (the we-are-here marker)."
+      },
+      "deferralAssertion": {
+        "assertedAt": "2026-12-12T00:07:04.862Z",
+        "deferrals": [],
+        "declined": []
+      },
+      "completedAt": "2026-12-12T00:07:04.863Z"
     },
     {
       "id": "gh-cfdude-pm-267",
       "title": "init writes .conductor/* lines to the tracked .gitignore even when already ignored (pollutes fork PRs)",
       "priority": "P2",
-      "status": "untriaged",
+      "status": "queued",
       "role": "epic",
       "lane": "superpowers",
       "links": [],
@@ -18386,7 +18809,17 @@
       "attributedCommits": [],
       "createdAt": "2026-12-11T23:49:41.255Z",
       "number": 267,
-      "touchedAt": "2026-12-11T23:49:41.261Z"
+      "touchedAt": "2026-12-12T00:08:33.204Z",
+      "kind": "health",
+      "notes": [
+        {
+          "at": "2026-12-12T00:08:31.727Z",
+          "actor": "agent",
+          "text": "triaged 2026-12-11 (post-recovery): queued, release 0.59.0"
+        }
+      ],
+      "release": "0.59.0",
+      "releaseJoinedAt": "2026-12-12T00:08:33.200Z"
     }
   ],
   "detourStack": [],
@@ -18397,7 +18830,7 @@
     "direction": "inward"
   },
   "platform": "claude-code",
-  "revision": 2629,
+  "revision": 2706,
   "reviewMode": "standard",
   "releases": [
     {
@@ -19650,13 +20083,16 @@
       "id": "0.59.0",
       "intent": "Consolidate .conductor/ into .pm/ (reads both, writes new, rename auto-committed).",
       "deferred": [],
-      "size": "minor"
+      "size": "minor",
+      "rationale": "80/20 by effort, not epic count: the folder move is most of the effort; the health epics ride along because they touch paths the move rewrites or silently lose records.",
+      "splitReason": "Counted by epic the split reads health-heavy; by effort the .conductor-to-.pm move dominates. The health fixes are path-coupled to the move or silently lose records, so they ship with it rather than as a separate release."
     },
     {
       "id": "0.60.0",
       "intent": "Global install for pm and OpenSpec, plus session-start maintenance replacing manual /pm:upgrade.",
       "deferred": [],
-      "size": "minor"
+      "size": "minor",
+      "splitReason": "Counted by epic the split reads health-heavy; by effort global install and session-start maintenance dominate. The small fixes touch the upgrade/rules surfaces 0.60.0 rewrites."
     }
   ],
   "archiveBackfilledAt": "2026-08-27T04:52:42.658Z",
